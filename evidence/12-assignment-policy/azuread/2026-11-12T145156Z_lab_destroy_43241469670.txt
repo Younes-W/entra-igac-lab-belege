@@ -1,0 +1,115 @@
+Resource:   12-assignment-policy
+Provider:   azuread
+Account:    lab
+Command:    destroy
+Expected:   Step 7 teardown: Privileged Identity cleans up the state as in B12.9: refresh gets 404 for both policies, objects are removed from state, destroy complete.
+Debug:      true
+Time (UTC): 2026-11-12T14:51:15Z
+Commit:     2d4a1cd5d586b1652ddff09bc1950c79ce3a20d6
+Run:        https://github.com/Younes-W/entra-igac-lab/actions/runs/43241469670
+terragrunt version v1.2.1
+======================================== init
+14:51:24.670 INFO   Downloading OpenTofu/Terraform configurations from /home/runner/work/entra-igac-lab/entra-igac-lab/infra/catalog/units/12-assignment-policy/azuread into ./.terragrunt-cache/Mh-x5iSIJaCcKlZGUVu-CtJNKX4/MN2BA3ceNk0wFdMqSn3_frcLBKo
+14:51:24.725 STDOUT tofu: Initializing the backend...
+14:51:26.256 STDOUT tofu: Successfully configured the backend "azurerm"! OpenTofu will automatically
+14:51:26.256 STDOUT tofu: use this backend unless the backend configuration changes.
+14:51:26.529 STDOUT tofu: Initializing provider plugins...
+14:51:26.529 STDOUT tofu: - Reusing previous version of hashicorp/azuread from the dependency lock file
+14:51:26.996 STDOUT tofu: - Installing hashicorp/azuread v3.10.0 to the shared cache directory...
+14:51:28.129 STDOUT tofu: - Installed hashicorp/azuread v3.10.0 (signed, key ID 0C0AF313E5FD9F80)
+14:51:28.129 STDOUT tofu: - Using hashicorp/azuread v3.10.0 from the shared cache directory
+14:51:28.129 STDOUT tofu: Providers are signed by their developers.
+14:51:28.129 STDOUT tofu: If you'd like to know more about provider signing, you can read about it here:
+14:51:28.129 STDOUT tofu: https://opentofu.org/docs/cli/plugins/signing/
+14:51:28.129 STDOUT tofu: OpenTofu has been successfully initialized!
+14:51:28.129 STDOUT tofu: You may now begin working with OpenTofu. Try running "tofu plan" to see
+14:51:28.129 STDOUT tofu: any changes that are required for your infrastructure. All OpenTofu commands
+14:51:28.129 STDOUT tofu: should now work.
+14:51:28.129 STDOUT tofu: If you ever set or change modules or backend configuration for OpenTofu,
+14:51:28.129 STDOUT tofu: rerun this command to reinitialize your working directory. If you forget, other
+14:51:28.129 STDOUT tofu: commands will detect it and remind you to do so if necessary.
+======================================== versions
+OpenTofu v1.13.2
+on linux_amd64
++ provider registry.opentofu.org/hashicorp/azuread v3.10.0
+======================================== destroy
+14:51:42.069 STDOUT tofu: Acquiring state lock. This may take a few moments...
+14:51:43.126 STDOUT tofu: azuread_access_package_assignment_policy.direct: Refreshing state... [id=ad4719d3-39df-4896-9755-eb73dbc92049]
+14:51:43.127 STDOUT tofu: azuread_access_package_assignment_policy.this: Refreshing state... [id=ca7817b1-91c9-4e9b-a6b2-7aa25ba8ee3c]
+14:51:43.942 STDOUT tofu: No changes. No objects need to be destroyed.
+14:51:43.942 STDOUT tofu: Either you have not created any objects yet or the existing objects were
+14:51:43.942 STDOUT tofu: already deleted outside of OpenTofu.
+14:51:44.612 STDOUT tofu: Releasing state lock. This may take a few moments...
+14:51:44.743 STDOUT tofu: Destroy complete! Resources: 0 destroyed.
+======================================== guardrail G1
+Access package: c538fab6-9a46-44cf-8e5f-515673f8f4b5
+14:51:46Z attempt 1: 0 assignment(s), 0 not expired
+Guardrail G1: passed, no active assignments
+======================================== outcome
+Outcome:    success
+======================================== debug log
+2026-11-12T14:51:42.572Z [WARN]  ValidateProviderConfig from "registry.opentofu.org/hashicorp/azuread" changed the config value, but that value is unused
+2026-11-12T14:51:43.129Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 14:51:43 [DEBUG] ============================ Begin AzureAD Request ============================
+Request ID: bcf44022-004f-0cae-918a-490608452480
+
+GET /beta/identityGovernance/entitlementManagement/accessPackageAssignmentPolicies/ca7817b1-91c9-4e9b-a6b2-7aa25ba8ee3c HTTP/1.1
+Host: graph.microsoft.com
+User-Agent: HashiCorp Terraform/1.13.0 (+https://www.terraform.io) Terraform Plugin SDK/2.40.1 terraform-provider-azuread/dev HashiCorp/go-azure-sdk (Go-http-Client/1.1 MicrosoftGraph-entitlementmanagementaccesspackageassignmentpolicy/beta) pid-222c6c49-1b0a-5959-a213-6608f9eb8820
+Accept: application/json; charset=utf-8; IEEE754Compatible=false
+Content-Type: application/json; charset=utf-8
+Odata-Maxversion: 4.0
+Odata-Version: 4.0
+Accept-Encoding: gzip
+
+
+============================= End AzureAD Request =============================: timestamp=2026-11-12T14:51:43.129Z
+2026-11-12T14:51:43.130Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 14:51:43 [DEBUG] ============================ Begin AzureAD Request ============================
+Request ID: 3198de43-9427-3c09-b341-1380b6f1c89a
+
+GET /beta/identityGovernance/entitlementManagement/accessPackageAssignmentPolicies/ad4719d3-39df-4896-9755-eb73dbc92049 HTTP/1.1
+Host: graph.microsoft.com
+User-Agent: HashiCorp Terraform/1.13.0 (+https://www.terraform.io) Terraform Plugin SDK/2.40.1 terraform-provider-azuread/dev HashiCorp/go-azure-sdk (Go-http-Client/1.1 MicrosoftGraph-entitlementmanagementaccesspackageassignmentpolicy/beta) pid-222c6c49-1b0a-5959-a213-6608f9eb8820
+Accept: application/json; charset=utf-8; IEEE754Compatible=false
+Content-Type: application/json; charset=utf-8
+Odata-Maxversion: 4.0
+Odata-Version: 4.0
+Accept-Encoding: gzip
+
+
+============================= End AzureAD Request =============================: timestamp=2026-11-12T14:51:43.130Z
+2026-11-12T14:51:43.610Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 14:51:43 [DEBUG] ============================ Begin AzureAD Response ===========================
+GET https://graph.microsoft.com/beta/identityGovernance/entitlementManagement/accessPackageAssignmentPolicies/ca7817b1-91c9-4e9b-a6b2-7aa25ba8ee3c
+Request ID: bcf44022-004f-0cae-918a-490608452480
+
+HTTP/2.0 404 Not Found
+Client-Request-Id: 0705d5fc-7ae7-45ca-b055-4593dd44b7a0
+Content-Type: application/json
+Date: Thu, 12 Nov 2026 14:51:43 GMT
+Deprecation: Wed, 01 Mar 2023 23:59:59 GMT
+Request-Id: 0705d5fc-7ae7-45ca-b055-4593dd44b7a0
+Strict-Transport-Security: max-age=31536000
+Sunset: Sat, 01 Mar 2025 23:59:59 GMT
+Vary: Accept-Encoding
+X-Ms-Ags-Diagnostic: {"ServerInfo":{"DataCenter":"West Central US","Slice":"E","Ring":"2","ScaleUnit":"000","RoleInstance":"CY4PEPF0003B4FC"}}
+
+{"error":{"code":"PolicyNotFound","message":"The policy was not found.","details":[],"innerError":{"date":"2026-11-12T14:51:43","request-id":"0705d5fc-7ae7-45ca-b055-4593dd44b7a0","client-request-id":"0705d5fc-7ae7-45ca-b055-4593dd44b7a0"}}}
+============================= End AzureAD Response ============================: timestamp=2026-11-12T14:51:43.609Z
+2026-11-12T14:51:43.610Z [WARN]  Provider "registry.opentofu.org/hashicorp/azuread" produced an unexpected new value for azuread_access_package_assignment_policy.this during refresh.
+2026-11-12T14:51:43.928Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 14:51:43 [DEBUG] ============================ Begin AzureAD Response ===========================
+GET https://graph.microsoft.com/beta/identityGovernance/entitlementManagement/accessPackageAssignmentPolicies/ad4719d3-39df-4896-9755-eb73dbc92049
+Request ID: 3198de43-9427-3c09-b341-1380b6f1c89a
+
+HTTP/2.0 404 Not Found
+Client-Request-Id: d422a746-e327-466d-a0ad-6d32729cba45
+Content-Type: application/json
+Date: Thu, 12 Nov 2026 14:51:43 GMT
+Deprecation: Wed, 01 Mar 2023 23:59:59 GMT
+Request-Id: d422a746-e327-466d-a0ad-6d32729cba45
+Strict-Transport-Security: max-age=31536000
+Sunset: Sat, 01 Mar 2025 23:59:59 GMT
+Vary: Accept-Encoding
+X-Ms-Ags-Diagnostic: {"ServerInfo":{"DataCenter":"West Central US","Slice":"E","Ring":"2","ScaleUnit":"000","RoleInstance":"CY4PEPF00013265"}}
+
+{"error":{"code":"PolicyNotFound","message":"The policy was not found.","details":[],"innerError":{"date":"2026-11-12T14:51:43","request-id":"d422a746-e327-466d-a0ad-6d32729cba45","client-request-id":"d422a746-e327-466d-a0ad-6d32729cba45"}}}
+============================= End AzureAD Response ============================: timestamp=2026-11-12T14:51:43.928Z
+2026-11-12T14:51:43.928Z [WARN]  Provider "registry.opentofu.org/hashicorp/azuread" produced an unexpected new value for azuread_access_package_assignment_policy.direct during refresh.

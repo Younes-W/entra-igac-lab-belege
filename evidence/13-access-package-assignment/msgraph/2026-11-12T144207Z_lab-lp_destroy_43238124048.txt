@@ -1,0 +1,81 @@
+Resource:   13-access-package-assignment
+Provider:   msgraph
+Account:    lab-lp
+Command:    destroy
+Expected:   Step 7: state is empty, so 0 destroyed. G1 runs with the Least-Privilege token (catalog roles only, list with accessPackage filter as docs require) and should fail: assignment from orphaned request a00a0633 is still active. If listing returns 403, G1 fails closed instead.
+Debug:      true
+Time (UTC): 2026-11-12T14:31:59Z
+Commit:     a275a66f79b25f5d23db8349efffcd0f1791f660
+Run:        https://github.com/Younes-W/entra-igac-lab/actions/runs/43238124048
+terragrunt version v1.2.1
+======================================== init
+14:32:06.230 INFO   Downloading OpenTofu/Terraform configurations from /home/runner/work/entra-igac-lab/entra-igac-lab/infra/catalog/units/13-access-package-assignment/msgraph into ./.terragrunt-cache/YFyskRUuSeVwcyrlSDiMvht5rSk/FNOVrkxqnTeXOeAaEOOfiwcGYYA
+14:32:06.276 STDOUT tofu: Initializing the backend...
+14:32:07.422 STDOUT tofu: Successfully configured the backend "azurerm"! OpenTofu will automatically
+14:32:07.422 STDOUT tofu: use this backend unless the backend configuration changes.
+14:32:07.606 STDOUT tofu: Initializing provider plugins...
+14:32:07.606 STDOUT tofu: - Reusing previous version of microsoft/msgraph from the dependency lock file
+14:32:07.622 STDOUT tofu: - Detected previously-installed microsoft/msgraph v0.6.0 in the shared cache directory
+14:32:07.622 STDOUT tofu: - Using microsoft/msgraph v0.6.0 from the shared cache directory
+14:32:07.622 STDOUT tofu: OpenTofu has been successfully initialized!
+14:32:07.622 STDOUT tofu: You may now begin working with OpenTofu. Try running "tofu plan" to see
+14:32:07.622 STDOUT tofu: any changes that are required for your infrastructure. All OpenTofu commands
+14:32:07.622 STDOUT tofu: should now work.
+14:32:07.622 STDOUT tofu: If you ever set or change modules or backend configuration for OpenTofu,
+14:32:07.622 STDOUT tofu: rerun this command to reinitialize your working directory. If you forget, other
+14:32:07.622 STDOUT tofu: commands will detect it and remind you to do so if necessary.
+======================================== versions
+OpenTofu v1.13.2
+on linux_amd64
++ provider registry.opentofu.org/microsoft/msgraph v0.6.0
+======================================== destroy
+14:32:16.795 STDOUT tofu: No changes. No objects need to be destroyed.
+14:32:16.795 STDOUT tofu: Either you have not created any objects yet or the existing objects were
+14:32:16.795 STDOUT tofu: already deleted outside of OpenTofu.
+14:32:17.179 STDOUT tofu: Destroy complete! Resources: 0 destroyed.
+======================================== guardrail G1
+Access package: c538fab6-9a46-44cf-8e5f-515673f8f4b5
+14:32:18Z attempt 1: 1 assignment(s), 1 not expired
+  d009c261-466e-4e92-98e7-501362b6a0d4 delivered Delivered target dce7597e-21a2-48ed-8be9-3741520cfed2
+14:32:48Z attempt 2: 1 assignment(s), 1 not expired
+  d009c261-466e-4e92-98e7-501362b6a0d4 delivered Delivered target dce7597e-21a2-48ed-8be9-3741520cfed2
+14:33:19Z attempt 3: 1 assignment(s), 1 not expired
+  d009c261-466e-4e92-98e7-501362b6a0d4 delivered Delivered target dce7597e-21a2-48ed-8be9-3741520cfed2
+14:33:50Z attempt 4: 1 assignment(s), 1 not expired
+  d009c261-466e-4e92-98e7-501362b6a0d4 delivered Delivered target dce7597e-21a2-48ed-8be9-3741520cfed2
+14:34:20Z attempt 5: 1 assignment(s), 1 not expired
+  d009c261-466e-4e92-98e7-501362b6a0d4 delivered Delivered target dce7597e-21a2-48ed-8be9-3741520cfed2
+14:34:51Z attempt 6: 1 assignment(s), 1 not expired
+  d009c261-466e-4e92-98e7-501362b6a0d4 delivered Delivered target dce7597e-21a2-48ed-8be9-3741520cfed2
+14:35:21Z attempt 7: 1 assignment(s), 1 not expired
+  d009c261-466e-4e92-98e7-501362b6a0d4 delivered Delivered target dce7597e-21a2-48ed-8be9-3741520cfed2
+14:35:52Z attempt 8: 1 assignment(s), 1 not expired
+  d009c261-466e-4e92-98e7-501362b6a0d4 delivered Delivered target dce7597e-21a2-48ed-8be9-3741520cfed2
+14:36:22Z attempt 9: 1 assignment(s), 1 not expired
+  d009c261-466e-4e92-98e7-501362b6a0d4 delivered Delivered target dce7597e-21a2-48ed-8be9-3741520cfed2
+14:36:53Z attempt 10: 1 assignment(s), 1 not expired
+  d009c261-466e-4e92-98e7-501362b6a0d4 delivered Delivered target dce7597e-21a2-48ed-8be9-3741520cfed2
+14:37:23Z attempt 11: 1 assignment(s), 1 not expired
+  d009c261-466e-4e92-98e7-501362b6a0d4 delivered Delivered target dce7597e-21a2-48ed-8be9-3741520cfed2
+14:37:54Z attempt 12: 1 assignment(s), 1 not expired
+  d009c261-466e-4e92-98e7-501362b6a0d4 delivered Delivered target dce7597e-21a2-48ed-8be9-3741520cfed2
+14:38:24Z attempt 13: 1 assignment(s), 1 not expired
+  d009c261-466e-4e92-98e7-501362b6a0d4 delivered Delivered target dce7597e-21a2-48ed-8be9-3741520cfed2
+14:38:55Z attempt 14: 1 assignment(s), 1 not expired
+  d009c261-466e-4e92-98e7-501362b6a0d4 delivered Delivered target dce7597e-21a2-48ed-8be9-3741520cfed2
+14:39:25Z attempt 15: 1 assignment(s), 1 not expired
+  d009c261-466e-4e92-98e7-501362b6a0d4 delivered Delivered target dce7597e-21a2-48ed-8be9-3741520cfed2
+14:39:56Z attempt 16: 1 assignment(s), 1 not expired
+  d009c261-466e-4e92-98e7-501362b6a0d4 delivered Delivered target dce7597e-21a2-48ed-8be9-3741520cfed2
+14:40:26Z attempt 17: 1 assignment(s), 1 not expired
+  d009c261-466e-4e92-98e7-501362b6a0d4 delivered Delivered target dce7597e-21a2-48ed-8be9-3741520cfed2
+14:40:57Z attempt 18: 1 assignment(s), 1 not expired
+  d009c261-466e-4e92-98e7-501362b6a0d4 delivered Delivered target dce7597e-21a2-48ed-8be9-3741520cfed2
+14:41:27Z attempt 19: 1 assignment(s), 1 not expired
+  d009c261-466e-4e92-98e7-501362b6a0d4 delivered Delivered target dce7597e-21a2-48ed-8be9-3741520cfed2
+14:41:57Z attempt 20: 1 assignment(s), 1 not expired
+  d009c261-466e-4e92-98e7-501362b6a0d4 delivered Delivered target dce7597e-21a2-48ed-8be9-3741520cfed2
+Guardrail G1: failed, active assignments remain after destroy
+======================================== outcome
+Outcome:    success, guardrail G1 failed
+======================================== debug log

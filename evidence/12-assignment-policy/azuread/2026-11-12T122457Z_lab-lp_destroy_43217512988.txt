@@ -1,0 +1,352 @@
+Resource:   12-assignment-policy
+Provider:   azuread
+Account:    lab-lp
+Command:    destroy
+Expected:   Both assignment policies (SpecificConnectedOrganizationSubjects and NoSubjects) are destroyed with Catalog owner only (DELETE 204 on the beta endpoint). Guardrail G1 passes (no assignments left, see B13.31). Source: https://learn.microsoft.com/en-us/graph/api/accesspackageassignmentpolicy-delete?view=graph-rest-1.0
+Debug:      true
+Time (UTC): 2026-11-12T12:24:07Z
+Commit:     2155efb4c1e0b81d613b59a8547ab061f48e80d7
+Run:        https://github.com/Younes-W/entra-igac-lab/actions/runs/43217512988
+terragrunt version v1.2.1
+======================================== init
+12:24:17.258 INFO   Downloading OpenTofu/Terraform configurations from /home/runner/work/entra-igac-lab/entra-igac-lab/infra/catalog/units/12-assignment-policy/azuread into ./.terragrunt-cache/Mh-x5iSIJaCcKlZGUVu-CtJNKX4/MN2BA3ceNk0wFdMqSn3_frcLBKo
+12:24:17.305 STDOUT tofu: Initializing the backend...
+12:24:18.618 STDOUT tofu: Successfully configured the backend "azurerm"! OpenTofu will automatically
+12:24:18.618 STDOUT tofu: use this backend unless the backend configuration changes.
+12:24:18.891 STDOUT tofu: Initializing provider plugins...
+12:24:18.891 STDOUT tofu: - Reusing previous version of hashicorp/azuread from the dependency lock file
+12:24:19.250 STDOUT tofu: - Installing hashicorp/azuread v3.10.0 to the shared cache directory...
+12:24:20.239 STDOUT tofu: - Installed hashicorp/azuread v3.10.0 (signed, key ID 0C0AF313E5FD9F80)
+12:24:20.239 STDOUT tofu: - Using hashicorp/azuread v3.10.0 from the shared cache directory
+12:24:20.239 STDOUT tofu: Providers are signed by their developers.
+12:24:20.239 STDOUT tofu: If you'd like to know more about provider signing, you can read about it here:
+12:24:20.239 STDOUT tofu: https://opentofu.org/docs/cli/plugins/signing/
+12:24:20.240 STDOUT tofu: OpenTofu has been successfully initialized!
+12:24:20.240 STDOUT tofu: You may now begin working with OpenTofu. Try running "tofu plan" to see
+12:24:20.240 STDOUT tofu: any changes that are required for your infrastructure. All OpenTofu commands
+12:24:20.240 STDOUT tofu: should now work.
+12:24:20.240 STDOUT tofu: If you ever set or change modules or backend configuration for OpenTofu,
+12:24:20.240 STDOUT tofu: rerun this command to reinitialize your working directory. If you forget, other
+12:24:20.240 STDOUT tofu: commands will detect it and remind you to do so if necessary.
+======================================== versions
+OpenTofu v1.13.2
+on linux_amd64
++ provider registry.opentofu.org/hashicorp/azuread v3.10.0
+======================================== destroy
+12:24:32.701 STDOUT tofu: Acquiring state lock. This may take a few moments...
+12:24:33.769 STDOUT tofu: azuread_access_package_assignment_policy.direct: Refreshing state... [id=e6a4d516-76f5-45ee-8cfe-27b71780d21a]
+12:24:33.769 STDOUT tofu: azuread_access_package_assignment_policy.this: Refreshing state... [id=03b8c2af-6ca8-4b3f-a077-82fc7b7983f4]
+12:24:35.240 STDOUT tofu: OpenTofu used the selected providers to generate the following execution
+12:24:35.240 STDOUT tofu: plan. Resource actions are indicated with the following symbols:
+12:24:35.240 STDOUT tofu:   - destroy
+12:24:35.241 STDOUT tofu: OpenTofu will perform the following actions:
+12:24:35.241 STDOUT tofu:   # azuread_access_package_assignment_policy.direct will be destroyed
+12:24:35.241 STDOUT tofu:   - resource "azuread_access_package_assignment_policy" "direct" {
+12:24:35.241 STDOUT tofu:       - access_package_id = "21d188d5-0e76-493c-8c2a-42c7765b3019" -> null
+12:24:35.241 STDOUT tofu:       - description       = "Policy for administrator direct assignments managed by OpenTofu" -> null
+12:24:35.241 STDOUT tofu:       - display_name      = "IGAC Lab Direct Assignment Policy" -> null
+12:24:35.241 STDOUT tofu:       - duration_in_days  = 0 -> null
+12:24:35.241 STDOUT tofu:       - extension_enabled = false -> null
+12:24:35.241 STDOUT tofu:       - id                = "e6a4d516-76f5-45ee-8cfe-27b71780d21a" -> null
+12:24:35.241 STDOUT tofu:       - approval_settings {
+12:24:35.241 STDOUT tofu:           - approval_required                = false -> null
+12:24:35.241 STDOUT tofu:           - approval_required_for_extension  = false -> null
+12:24:35.241 STDOUT tofu:           - requestor_justification_required = false -> null
+12:24:35.241 STDOUT tofu:         }
+12:24:35.241 STDOUT tofu:       - requestor_settings {
+12:24:35.241 STDOUT tofu:           - requests_accepted = true -> null
+12:24:35.241 STDOUT tofu:           - scope_type        = "NoSubjects" -> null
+12:24:35.241 STDOUT tofu:         }
+12:24:35.241 STDOUT tofu:     }
+12:24:35.241 STDOUT tofu:   # azuread_access_package_assignment_policy.this will be destroyed
+12:24:35.241 STDOUT tofu:   - resource "azuread_access_package_assignment_policy" "this" {
+12:24:35.241 STDOUT tofu:       - access_package_id = "21d188d5-0e76-493c-8c2a-42c7765b3019" -> null
+12:24:35.241 STDOUT tofu:       - description       = "Assignment policy for the connected organization managed by OpenTofu" -> null
+12:24:35.241 STDOUT tofu:       - display_name      = "IGAC Lab Assignment Policy" -> null
+12:24:35.241 STDOUT tofu:       - duration_in_days  = 90 -> null
+12:24:35.241 STDOUT tofu:       - extension_enabled = false -> null
+12:24:35.241 STDOUT tofu:       - id                = "03b8c2af-6ca8-4b3f-a077-82fc7b7983f4" -> null
+12:24:35.241 STDOUT tofu:       - approval_settings {
+12:24:35.241 STDOUT tofu:           - approval_required                = false -> null
+12:24:35.241 STDOUT tofu:           - approval_required_for_extension  = false -> null
+12:24:35.241 STDOUT tofu:           - requestor_justification_required = false -> null
+12:24:35.241 STDOUT tofu:         }
+12:24:35.241 STDOUT tofu:       - requestor_settings {
+12:24:35.241 STDOUT tofu:           - requests_accepted = true -> null
+12:24:35.241 STDOUT tofu:           - scope_type        = "SpecificConnectedOrganizationSubjects" -> null
+12:24:35.241 STDOUT tofu:           - requestor {
+12:24:35.241 STDOUT tofu:               - backup       = false -> null
+12:24:35.241 STDOUT tofu:               - object_id    = "20b214bb-2441-44cd-88d6-f27cd4a3f3b0" -> null
+12:24:35.241 STDOUT tofu:               - subject_type = "ConnectedOrganizationMembers" -> null
+12:24:35.241 STDOUT tofu:             }
+12:24:35.241 STDOUT tofu:         }
+12:24:35.241 STDOUT tofu:     }
+12:24:35.241 STDOUT tofu: Plan: 0 to add, 0 to change, 2 to destroy.
+12:24:35.241 STDOUT tofu: Changes to Outputs:
+12:24:35.241 STDOUT tofu:   - direct_policy_id = "e6a4d516-76f5-45ee-8cfe-27b71780d21a" -> null
+12:24:35.241 STDOUT tofu:   - id               = "03b8c2af-6ca8-4b3f-a077-82fc7b7983f4" -> null
+12:24:35.812 STDOUT tofu: azuread_access_package_assignment_policy.direct: Destroying... [id=e6a4d516-76f5-45ee-8cfe-27b71780d21a]
+12:24:35.813 STDOUT tofu: azuread_access_package_assignment_policy.this: Destroying... [id=03b8c2af-6ca8-4b3f-a077-82fc7b7983f4]
+12:24:43.228 STDERR tofu: Error: Waiting for deletion of Identity Governance Entitlement Management Access Package Assignment Policy (Access Package Assignment Policy: "03b8c2af-6ca8-4b3f-a077-82fc7b7983f4")
+12:24:43.228 STDERR tofu: retrieving resource: unexpected status 403 (403 Forbidden) with error:
+12:24:43.228 STDERR tofu: UnAuthorized: User is not authorized to perform the operation. Reason:
+12:24:43.228 STDERR tofu: Unauthorized
+12:24:43.228 STDERR tofu: Error: Waiting for deletion of Identity Governance Entitlement Management Access Package Assignment Policy (Access Package Assignment Policy: "e6a4d516-76f5-45ee-8cfe-27b71780d21a")
+12:24:43.228 STDERR tofu: retrieving resource: unexpected status 403 (403 Forbidden) with error:
+12:24:43.228 STDERR tofu: UnAuthorized: User is not authorized to perform the operation. Reason:
+12:24:43.228 STDERR tofu: Unauthorized
+12:24:43.628 STDOUT tofu: Releasing state lock. This may take a few moments...
+12:24:43.771 INFO   TIP (debugging-docs): For help troubleshooting errors, visit https://docs.terragrunt.com/troubleshooting/debugging
+12:24:43.771 ERROR  error occurred:
+
+* Failed to execute "tofu destroy -input=false -auto-approve -no-color" in ./.terragrunt-cache/Mh-x5iSIJaCcKlZGUVu-CtJNKX4/MN2BA3ceNk0wFdMqSn3_frcLBKo
+  
+  Error: Waiting for deletion of Identity Governance Entitlement Management Access Package Assignment Policy (Access Package Assignment Policy: "03b8c2af-6ca8-4b3f-a077-82fc7b7983f4")
+  
+  retrieving resource: unexpected status 403 (403 Forbidden) with error:
+  UnAuthorized: User is not authorized to perform the operation. Reason:
+  Unauthorized
+  
+  Error: Waiting for deletion of Identity Governance Entitlement Management Access Package Assignment Policy (Access Package Assignment Policy: "e6a4d516-76f5-45ee-8cfe-27b71780d21a")
+  
+  retrieving resource: unexpected status 403 (403 Forbidden) with error:
+  UnAuthorized: User is not authorized to perform the operation. Reason:
+  Unauthorized
+  
+  exit status 1
+
+======================================== guardrail G1
+Access package: 21d188d5-0e76-493c-8c2a-42c7765b3019
+12:24:44Z attempt 1: 0 assignment(s), 0 not expired
+Guardrail G1: passed, no active assignments
+======================================== outcome
+Outcome:    failure
+======================================== debug log
+2026-11-12T12:24:33.163Z [WARN]  ValidateProviderConfig from "registry.opentofu.org/hashicorp/azuread" changed the config value, but that value is unused
+2026-11-12T12:24:33.769Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 12:24:33 [DEBUG] ============================ Begin AzureAD Request ============================
+Request ID: bfbfc6a2-ccf4-fce5-d727-455f2e75e8ad
+
+GET /beta/identityGovernance/entitlementManagement/accessPackageAssignmentPolicies/e6a4d516-76f5-45ee-8cfe-27b71780d21a HTTP/1.1
+Host: graph.microsoft.com
+User-Agent: HashiCorp Terraform/1.13.0 (+https://www.terraform.io) Terraform Plugin SDK/2.40.1 terraform-provider-azuread/dev HashiCorp/go-azure-sdk (Go-http-Client/1.1 MicrosoftGraph-entitlementmanagementaccesspackageassignmentpolicy/beta) pid-222c6c49-1b0a-5959-a213-6608f9eb8820
+Accept: application/json; charset=utf-8; IEEE754Compatible=false
+Content-Type: application/json; charset=utf-8
+Odata-Maxversion: 4.0
+Odata-Version: 4.0
+Accept-Encoding: gzip
+
+
+============================= End AzureAD Request =============================: timestamp=2026-11-12T12:24:33.769Z
+2026-11-12T12:24:33.773Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 12:24:33 [DEBUG] ============================ Begin AzureAD Request ============================
+Request ID: 530450e5-48fe-35cd-47fc-60dc0d1558bf
+
+GET /beta/identityGovernance/entitlementManagement/accessPackageAssignmentPolicies/03b8c2af-6ca8-4b3f-a077-82fc7b7983f4 HTTP/1.1
+Host: graph.microsoft.com
+User-Agent: HashiCorp Terraform/1.13.0 (+https://www.terraform.io) Terraform Plugin SDK/2.40.1 terraform-provider-azuread/dev HashiCorp/go-azure-sdk (Go-http-Client/1.1 MicrosoftGraph-entitlementmanagementaccesspackageassignmentpolicy/beta) pid-222c6c49-1b0a-5959-a213-6608f9eb8820
+Accept: application/json; charset=utf-8; IEEE754Compatible=false
+Content-Type: application/json; charset=utf-8
+Odata-Maxversion: 4.0
+Odata-Version: 4.0
+Accept-Encoding: gzip
+
+
+============================= End AzureAD Request =============================: timestamp=2026-11-12T12:24:33.772Z
+2026-11-12T12:24:34.398Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 12:24:34 [DEBUG] ============================ Begin AzureAD Response ===========================
+GET https://graph.microsoft.com/beta/identityGovernance/entitlementManagement/accessPackageAssignmentPolicies/e6a4d516-76f5-45ee-8cfe-27b71780d21a
+Request ID: bfbfc6a2-ccf4-fce5-d727-455f2e75e8ad
+
+HTTP/2.0 200 OK
+Cache-Control: private
+Client-Request-Id: d4d4fdc8-4d57-454a-b9c6-57e6c4cedf7f
+Content-Type: application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8
+Date: Thu, 12 Nov 2026 12:24:34 GMT
+Deprecation: Wed, 01 Mar 2023 23:59:59 GMT
+Odata-Version: 4.0
+Request-Id: d4d4fdc8-4d57-454a-b9c6-57e6c4cedf7f
+Strict-Transport-Security: max-age=31536000
+Sunset: Sat, 01 Mar 2025 23:59:59 GMT
+Vary: Accept-Encoding
+X-Ms-Ags-Diagnostic: {"ServerInfo":{"DataCenter":"West US 3","Slice":"E","Ring":"2","ScaleUnit":"001","RoleInstance":"PH2PEPF00049C0E"}}
+
+{"@odata.context":"https://graph.microsoft.com/beta/$metadata#identityGovernance/entitlementManagement/accessPackageAssignmentPolicies/$entity","id":"e6a4d516-76f5-45ee-8cfe-27b71780d21a","displayName":"IGAC Lab Direct Assignment Policy","description":"Policy for administrator direct assignments managed by OpenTofu","createdDateTime":"2026-11-12T11:31:14.563Z","createdBy":"app-igac-lab-tf-least-priv","modifiedBy":"app-igac-lab-tf-least-priv","canExtend":false,"durationInDays":0,"expirationDateTime":null,"accessPackageId":"21d188d5-0e76-493c-8c2a-42c7765b3019","modifiedDateTime":"2026-11-12T11:31:14.58Z","accessReviewSettings":null,"questions":[],"accessPackageNotificationSettings":{"isAssignmentNotificationDisabled":false},"verifiableCredentialSettings":{"credentialTypes":[]},"requestorSettings":{"scopeType":"NoSubjects","acceptRequests":true,"allowedRequestors":[]},"requestApprovalSettings":{"isApprovalRequired":false,"isApprovalRequiredForExtension":false,"isRequestorJustificationRequired":false,"approvalMode":"NoApproval","approvalStages":[]},"customExtensionHandlers":[],"customExtensionStageSettings":[]}
+============================= End AzureAD Response ============================: timestamp=2026-11-12T12:24:34.398Z
+2026-11-12T12:24:34.406Z [WARN]  Provider "provider[\"registry.opentofu.org/hashicorp/azuread\"]" produced an invalid plan for azuread_access_package_assignment_policy.direct, but we are tolerating it because it is using the legacy plugin SDK.
+2026-11-12T12:24:34.468Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 12:24:34 [DEBUG] ============================ Begin AzureAD Response ===========================
+GET https://graph.microsoft.com/beta/identityGovernance/entitlementManagement/accessPackageAssignmentPolicies/03b8c2af-6ca8-4b3f-a077-82fc7b7983f4
+Request ID: 530450e5-48fe-35cd-47fc-60dc0d1558bf
+
+HTTP/2.0 200 OK
+Cache-Control: private
+Client-Request-Id: 00d150b1-af6f-429a-965b-56dff210f09d
+Content-Type: application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8
+Date: Thu, 12 Nov 2026 12:24:34 GMT
+Deprecation: Wed, 01 Mar 2023 23:59:59 GMT
+Odata-Version: 4.0
+Request-Id: 00d150b1-af6f-429a-965b-56dff210f09d
+Strict-Transport-Security: max-age=31536000
+Sunset: Sat, 01 Mar 2025 23:59:59 GMT
+Vary: Accept-Encoding
+X-Ms-Ags-Diagnostic: {"ServerInfo":{"DataCenter":"West US 3","Slice":"E","Ring":"2","ScaleUnit":"001","RoleInstance":"PH2PEPF00049C0B"}}
+
+{"@odata.context":"https://graph.microsoft.com/beta/$metadata#identityGovernance/entitlementManagement/accessPackageAssignmentPolicies/$entity","id":"03b8c2af-6ca8-4b3f-a077-82fc7b7983f4","displayName":"IGAC Lab Assignment Policy","description":"Assignment policy for the connected organization managed by OpenTofu","createdDateTime":"2026-11-11T11:51:50.487Z","createdBy":"app-igac-lab-tf-least-priv","modifiedBy":"app-igac-lab-tf-least-priv","canExtend":false,"durationInDays":90,"expirationDateTime":null,"accessPackageId":"21d188d5-0e76-493c-8c2a-42c7765b3019","modifiedDateTime":"2026-11-11T11:51:50.5Z","accessReviewSettings":null,"questions":[],"accessPackageNotificationSettings":{"isAssignmentNotificationDisabled":false},"verifiableCredentialSettings":{"credentialTypes":[]},"requestorSettings":{"scopeType":"SpecificConnectedOrganizationSubjects","acceptRequests":true,"allowedRequestors":[{"@odata.type":"#microsoft.graph.connectedOrganizationMembers","isBackup":false,"id":"20b214bb-2441-44cd-88d6-f27cd4a3f3b0","description":"IGAC Lab Connected Organization"}]},"requestApprovalSettings":{"isApprovalRequired":false,"isApprovalRequiredForExtension":false,"isRequestorJustificationRequired":false,"approvalMode":"NoApproval","approvalStages":[]},"customExtensionHandlers":[],"customExtensionStageSettings":[]}
+============================= End AzureAD Response ============================: timestamp=2026-11-12T12:24:34.467Z
+2026-11-12T12:24:34.477Z [WARN]  Provider "provider[\"registry.opentofu.org/hashicorp/azuread\"]" produced an invalid plan for azuread_access_package_assignment_policy.this, but we are tolerating it because it is using the legacy plugin SDK.
+2026-11-12T12:24:34.518Z [WARN]  ValidateProviderConfig from "registry.opentofu.org/hashicorp/azuread" changed the config value, but that value is unused
+2026-11-12T12:24:35.281Z [WARN]  ValidateProviderConfig from "registry.opentofu.org/hashicorp/azuread" changed the config value, but that value is unused
+2026-11-12T12:24:35.816Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 12:24:35 [DEBUG] ============================ Begin AzureAD Request ============================
+Request ID: 4ab67a44-6ec2-f625-b922-06754c435f55
+
+DELETE /beta/identityGovernance/entitlementManagement/accessPackageAssignmentPolicies/e6a4d516-76f5-45ee-8cfe-27b71780d21a HTTP/1.1
+Host: graph.microsoft.com
+User-Agent: HashiCorp Terraform/1.13.0 (+https://www.terraform.io) Terraform Plugin SDK/2.40.1 terraform-provider-azuread/dev HashiCorp/go-azure-sdk (Go-http-Client/1.1 MicrosoftGraph-entitlementmanagementaccesspackageassignmentpolicy/beta) pid-222c6c49-1b0a-5959-a213-6608f9eb8820
+Accept: application/json; charset=utf-8; IEEE754Compatible=false
+Content-Type: application/json; charset=utf-8
+Odata-Maxversion: 4.0
+Odata-Version: 4.0
+Accept-Encoding: gzip
+
+
+============================= End AzureAD Request =============================: timestamp=2026-11-12T12:24:35.815Z
+2026-11-12T12:24:35.818Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 12:24:35 [DEBUG] ============================ Begin AzureAD Request ============================
+Request ID: f2bdaa84-06a9-6166-af91-d29805f7e9f0
+
+DELETE /beta/identityGovernance/entitlementManagement/accessPackageAssignmentPolicies/03b8c2af-6ca8-4b3f-a077-82fc7b7983f4 HTTP/1.1
+Host: graph.microsoft.com
+User-Agent: HashiCorp Terraform/1.13.0 (+https://www.terraform.io) Terraform Plugin SDK/2.40.1 terraform-provider-azuread/dev HashiCorp/go-azure-sdk (Go-http-Client/1.1 MicrosoftGraph-entitlementmanagementaccesspackageassignmentpolicy/beta) pid-222c6c49-1b0a-5959-a213-6608f9eb8820
+Accept: application/json; charset=utf-8; IEEE754Compatible=false
+Content-Type: application/json; charset=utf-8
+Odata-Maxversion: 4.0
+Odata-Version: 4.0
+Accept-Encoding: gzip
+
+
+============================= End AzureAD Request =============================: timestamp=2026-11-12T12:24:35.818Z
+2026-11-12T12:24:36.461Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 12:24:36 [DEBUG] ============================ Begin AzureAD Response ===========================
+DELETE https://graph.microsoft.com/beta/identityGovernance/entitlementManagement/accessPackageAssignmentPolicies/e6a4d516-76f5-45ee-8cfe-27b71780d21a
+Request ID: 4ab67a44-6ec2-f625-b922-06754c435f55
+
+HTTP/2.0 204 No Content
+Connection: close
+Client-Request-Id: 8ce21854-94f4-42d2-ae49-ebb2b0501a2f
+Date: Thu, 12 Nov 2026 12:24:36 GMT
+Deprecation: Wed, 01 Mar 2023 23:59:59 GMT
+Request-Id: 8ce21854-94f4-42d2-ae49-ebb2b0501a2f
+Strict-Transport-Security: max-age=31536000
+Sunset: Sat, 01 Mar 2025 23:59:59 GMT
+X-Ms-Ags-Diagnostic: {"ServerInfo":{"DataCenter":"West US 3","Slice":"E","Ring":"2","ScaleUnit":"000","RoleInstance":"PH1PEPF000659E7"}}
+
+
+============================= End AzureAD Response ============================: timestamp=2026-11-12T12:24:36.461Z
+2026-11-12T12:24:36.461Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 12:24:36 [DEBUG] ============================ Begin AzureAD Request ============================
+Request ID: d398a144-3aa1-5dca-1bd3-17b6688bfcf6
+
+GET /beta/identityGovernance/entitlementManagement/accessPackageAssignmentPolicies/e6a4d516-76f5-45ee-8cfe-27b71780d21a HTTP/1.1
+Host: graph.microsoft.com
+User-Agent: HashiCorp Terraform/1.13.0 (+https://www.terraform.io) Terraform Plugin SDK/2.40.1 terraform-provider-azuread/dev HashiCorp/go-azure-sdk (Go-http-Client/1.1 MicrosoftGraph-entitlementmanagementaccesspackageassignmentpolicy/beta) pid-222c6c49-1b0a-5959-a213-6608f9eb8820
+Accept: application/json; charset=utf-8; IEEE754Compatible=false
+Content-Type: application/json; charset=utf-8
+Odata-Maxversion: 4.0
+Odata-Version: 4.0
+Accept-Encoding: gzip
+
+
+============================= End AzureAD Request =============================: timestamp=2026-11-12T12:24:36.461Z
+2026-11-12T12:24:36.620Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 12:24:36 [DEBUG] ============================ Begin AzureAD Response ===========================
+DELETE https://graph.microsoft.com/beta/identityGovernance/entitlementManagement/accessPackageAssignmentPolicies/03b8c2af-6ca8-4b3f-a077-82fc7b7983f4
+Request ID: f2bdaa84-06a9-6166-af91-d29805f7e9f0
+
+HTTP/2.0 204 No Content
+Connection: close
+Client-Request-Id: 172b971a-b989-43d0-ae3a-8a7bbd6cadb5
+Date: Thu, 12 Nov 2026 12:24:36 GMT
+Deprecation: Wed, 01 Mar 2023 23:59:59 GMT
+Request-Id: 172b971a-b989-43d0-ae3a-8a7bbd6cadb5
+Strict-Transport-Security: max-age=31536000
+Sunset: Sat, 01 Mar 2025 23:59:59 GMT
+X-Ms-Ags-Diagnostic: {"ServerInfo":{"DataCenter":"West US 3","Slice":"E","Ring":"2","ScaleUnit":"002","RoleInstance":"PH3PEPF0005AA08"}}
+
+
+============================= End AzureAD Response ============================: timestamp=2026-11-12T12:24:36.620Z
+2026-11-12T12:24:36.621Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 12:24:36 [DEBUG] ============================ Begin AzureAD Request ============================
+Request ID: b8e41da1-588b-6921-9674-eb2b4cd26fef
+
+GET /beta/identityGovernance/entitlementManagement/accessPackageAssignmentPolicies/03b8c2af-6ca8-4b3f-a077-82fc7b7983f4 HTTP/1.1
+Host: graph.microsoft.com
+User-Agent: HashiCorp Terraform/1.13.0 (+https://www.terraform.io) Terraform Plugin SDK/2.40.1 terraform-provider-azuread/dev HashiCorp/go-azure-sdk (Go-http-Client/1.1 MicrosoftGraph-entitlementmanagementaccesspackageassignmentpolicy/beta) pid-222c6c49-1b0a-5959-a213-6608f9eb8820
+Accept: application/json; charset=utf-8; IEEE754Compatible=false
+Content-Type: application/json; charset=utf-8
+Odata-Maxversion: 4.0
+Odata-Version: 4.0
+Accept-Encoding: gzip
+
+
+============================= End AzureAD Request =============================: timestamp=2026-11-12T12:24:36.621Z
+2026-11-12T12:24:36.988Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 12:24:36 [DEBUG] ============================ Begin AzureAD Response ===========================
+GET https://graph.microsoft.com/beta/identityGovernance/entitlementManagement/accessPackageAssignmentPolicies/e6a4d516-76f5-45ee-8cfe-27b71780d21a
+Request ID: d398a144-3aa1-5dca-1bd3-17b6688bfcf6
+
+HTTP/2.0 404 Not Found
+Client-Request-Id: 5386f814-f491-4fb6-a2fc-8b55de6dfd7c
+Content-Type: application/json
+Date: Thu, 12 Nov 2026 12:24:36 GMT
+Deprecation: Wed, 01 Mar 2023 23:59:59 GMT
+Request-Id: 5386f814-f491-4fb6-a2fc-8b55de6dfd7c
+Strict-Transport-Security: max-age=31536000
+Sunset: Sat, 01 Mar 2025 23:59:59 GMT
+Vary: Accept-Encoding
+X-Ms-Ags-Diagnostic: {"ServerInfo":{"DataCenter":"West US 3","Slice":"E","Ring":"2","ScaleUnit":"002","RoleInstance":"PH3PEPF0005849D"}}
+
+{"error":{"code":"PolicyNotFound","message":"The policy was not found.","details":[],"innerError":{"date":"2026-11-12T12:24:36","request-id":"5386f814-f491-4fb6-a2fc-8b55de6dfd7c","client-request-id":"5386f814-f491-4fb6-a2fc-8b55de6dfd7c"}}}
+============================= End AzureAD Response ============================: timestamp=2026-11-12T12:24:36.988Z
+2026-11-12T12:24:37.059Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 12:24:37 [DEBUG] ============================ Begin AzureAD Response ===========================
+GET https://graph.microsoft.com/beta/identityGovernance/entitlementManagement/accessPackageAssignmentPolicies/03b8c2af-6ca8-4b3f-a077-82fc7b7983f4
+Request ID: b8e41da1-588b-6921-9674-eb2b4cd26fef
+
+HTTP/2.0 403 Forbidden
+Client-Request-Id: ecd9b18b-3f51-434b-a815-89c5d2dd81fa
+Content-Type: application/json
+Date: Thu, 12 Nov 2026 12:24:36 GMT
+Deprecation: Wed, 01 Mar 2023 23:59:59 GMT
+Request-Id: ecd9b18b-3f51-434b-a815-89c5d2dd81fa
+Strict-Transport-Security: max-age=31536000
+Sunset: Sat, 01 Mar 2025 23:59:59 GMT
+Vary: Accept-Encoding
+X-Ms-Ags-Diagnostic: {"ServerInfo":{"DataCenter":"West US 3","Slice":"E","Ring":"2","ScaleUnit":"001","RoleInstance":"PH2PEPF00049C08"}}
+
+{"error":{"code":"UnAuthorized","message":"User is not authorized to perform the operation. Reason: Unauthorized","details":[],"innerError":{"date":"2026-11-12T12:24:37","request-id":"ecd9b18b-3f51-434b-a815-89c5d2dd81fa","client-request-id":"ecd9b18b-3f51-434b-a815-89c5d2dd81fa"}}}
+============================= End AzureAD Response ============================: timestamp=2026-11-12T12:24:37.059Z
+2026-11-12T12:24:37.060Z [ERROR] provider.terraform-provider-azuread: Response contains error diagnostic: tf_resource_type=azuread_access_package_assignment_policy tf_rpc=ApplyResourceChange @caller=/home/runner/work/terraform-provider-azuread/terraform-provider-azuread/provider/vendor/github.com/hashicorp/terraform-plugin-go/tfprotov5/internal/diag/diagnostics.go:58 @module=sdk.proto diagnostic_detail="retrieving resource: unexpected status 403 (403 Forbidden) with error: UnAuthorized: User is not authorized to perform the operation. Reason: Unauthorized" diagnostic_severity=ERROR tf_proto_version=5.11 tf_provider_addr=registry.terraform.io/hashicorp/azuread diagnostic_summary="Waiting for deletion of Identity Governance Entitlement Management Access Package Assignment Policy (Access Package Assignment Policy: \"03b8c2af-6ca8-4b3f-a077-82fc7b7983f4\")" tf_req_id=d03a1914-5d45-134c-7e25-60756dd8f8eb timestamp=2026-11-12T12:24:37.059Z
+2026-11-12T12:24:37.060Z [ERROR] vertex "azuread_access_package_assignment_policy.this (destroy)" error: Waiting for deletion of Identity Governance Entitlement Management Access Package Assignment Policy (Access Package Assignment Policy: "03b8c2af-6ca8-4b3f-a077-82fc7b7983f4")
+2026-11-12T12:24:41.988Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 12:24:41 [DEBUG] ============================ Begin AzureAD Request ============================
+Request ID: 5cfc897c-f9c9-c401-cd67-28f2aa0b9bf7
+
+GET /beta/identityGovernance/entitlementManagement/accessPackageAssignmentPolicies/e6a4d516-76f5-45ee-8cfe-27b71780d21a HTTP/1.1
+Host: graph.microsoft.com
+User-Agent: HashiCorp Terraform/1.13.0 (+https://www.terraform.io) Terraform Plugin SDK/2.40.1 terraform-provider-azuread/dev HashiCorp/go-azure-sdk (Go-http-Client/1.1 MicrosoftGraph-entitlementmanagementaccesspackageassignmentpolicy/beta) pid-222c6c49-1b0a-5959-a213-6608f9eb8820
+Accept: application/json; charset=utf-8; IEEE754Compatible=false
+Content-Type: application/json; charset=utf-8
+Odata-Maxversion: 4.0
+Odata-Version: 4.0
+Accept-Encoding: gzip
+
+
+============================= End AzureAD Request =============================: timestamp=2026-11-12T12:24:41.988Z
+2026-11-12T12:24:42.957Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 12:24:42 [DEBUG] ============================ Begin AzureAD Response ===========================
+GET https://graph.microsoft.com/beta/identityGovernance/entitlementManagement/accessPackageAssignmentPolicies/e6a4d516-76f5-45ee-8cfe-27b71780d21a
+Request ID: 5cfc897c-f9c9-c401-cd67-28f2aa0b9bf7
+
+HTTP/2.0 403 Forbidden
+Client-Request-Id: 8f5ba53c-72a8-446b-94a8-668ab93d2109
+Content-Type: application/json
+Date: Thu, 12 Nov 2026 12:24:42 GMT
+Deprecation: Wed, 01 Mar 2023 23:59:59 GMT
+Request-Id: 8f5ba53c-72a8-446b-94a8-668ab93d2109
+Strict-Transport-Security: max-age=31536000
+Sunset: Sat, 01 Mar 2025 23:59:59 GMT
+Vary: Accept-Encoding
+X-Ms-Ags-Diagnostic: {"ServerInfo":{"DataCenter":"West US 3","Slice":"E","Ring":"2","ScaleUnit":"000","RoleInstance":"PH1PEPF000650B4"}}
+
+{"error":{"code":"UnAuthorized","message":"User is not authorized to perform the operation. Reason: Unauthorized","details":[],"innerError":{"date":"2026-11-12T12:24:42","request-id":"8f5ba53c-72a8-446b-94a8-668ab93d2109","client-request-id":"8f5ba53c-72a8-446b-94a8-668ab93d2109"}}}
+============================= End AzureAD Response ============================: timestamp=2026-11-12T12:24:42.957Z
+2026-11-12T12:24:42.957Z [ERROR] provider.terraform-provider-azuread: Response contains error diagnostic: diagnostic_detail="retrieving resource: unexpected status 403 (403 Forbidden) with error: UnAuthorized: User is not authorized to perform the operation. Reason: Unauthorized" diagnostic_severity=ERROR tf_provider_addr=registry.terraform.io/hashicorp/azuread tf_req_id=ea34bd96-65b4-a4f1-760b-7b084499e674 tf_resource_type=azuread_access_package_assignment_policy tf_rpc=ApplyResourceChange @module=sdk.proto diagnostic_summary="Waiting for deletion of Identity Governance Entitlement Management Access Package Assignment Policy (Access Package Assignment Policy: \"e6a4d516-76f5-45ee-8cfe-27b71780d21a\")" tf_proto_version=5.11 @caller=/home/runner/work/terraform-provider-azuread/terraform-provider-azuread/provider/vendor/github.com/hashicorp/terraform-plugin-go/tfprotov5/internal/diag/diagnostics.go:58 timestamp=2026-11-12T12:24:42.957Z
+2026-11-12T12:24:42.958Z [ERROR] vertex "azuread_access_package_assignment_policy.direct (destroy)" error: Waiting for deletion of Identity Governance Entitlement Management Access Package Assignment Policy (Access Package Assignment Policy: "e6a4d516-76f5-45ee-8cfe-27b71780d21a")

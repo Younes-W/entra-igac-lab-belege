@@ -1,0 +1,106 @@
+Resource:   13-access-package-assignment
+Provider:   msgraph
+Account:    lab-lp
+Command:    plan
+Expected:   plan shows 2 to add (policy, assignment request); plan does not check permissions for new objects.
+Time (UTC): 2026-11-11T12:21:54Z
+Commit:     8ee7c467287f6ffde9dbb7ce95a0008db7ebb06f
+Run:        https://github.com/Younes-W/entra-igac-lab/actions/runs/43019660222
+terragrunt version v1.2.1
+======================================== init
+12:22:03.851 INFO   Downloading OpenTofu/Terraform configurations from /home/runner/work/entra-igac-lab/entra-igac-lab/infra/catalog/units/13-access-package-assignment/msgraph into ./.terragrunt-cache/YFyskRUuSeVwcyrlSDiMvht5rSk/FNOVrkxqnTeXOeAaEOOfiwcGYYA
+12:22:03.893 STDOUT tofu: Initializing the backend...
+12:22:04.786 STDOUT tofu: Successfully configured the backend "azurerm"! OpenTofu will automatically
+12:22:04.786 STDOUT tofu: use this backend unless the backend configuration changes.
+12:22:06.135 STDOUT tofu: Initializing provider plugins...
+12:22:06.135 STDOUT tofu: - Finding microsoft/msgraph versions matching "0.6.0"...
+12:22:06.236 STDOUT tofu: - Installing microsoft/msgraph v0.6.0 to the shared cache directory...
+12:22:06.499 STDOUT tofu: - Installed microsoft/msgraph v0.6.0. Signature validation was skipped due to the registry not containing GPG keys for this provider
+12:22:06.499 STDOUT tofu: - Using microsoft/msgraph v0.6.0 from the shared cache directory
+12:22:06.499 STDOUT tofu: OpenTofu has created a lock file .terraform.lock.hcl to record the provider
+12:22:06.499 STDOUT tofu: selections it made above. Include this file in your version control repository
+12:22:06.499 STDOUT tofu: so that OpenTofu can guarantee to make the same selections by default when
+12:22:06.499 STDOUT tofu: you run "tofu init" in the future.
+12:22:06.500 STDOUT tofu: OpenTofu has been successfully initialized!
+12:22:06.500 STDOUT tofu: You may now begin working with OpenTofu. Try running "tofu plan" to see
+12:22:06.500 STDOUT tofu: any changes that are required for your infrastructure. All OpenTofu commands
+12:22:06.500 STDOUT tofu: should now work.
+12:22:06.500 STDOUT tofu: If you ever set or change modules or backend configuration for OpenTofu,
+12:22:06.500 STDOUT tofu: rerun this command to reinitialize your working directory. If you forget, other
+12:22:06.500 STDOUT tofu: commands will detect it and remind you to do so if necessary.
+======================================== versions
+OpenTofu v1.13.2
+on linux_amd64
++ provider registry.opentofu.org/microsoft/msgraph v0.6.0
+======================================== plan
+12:22:10.866 STDOUT tofu: OpenTofu used the selected providers to generate the following execution
+12:22:10.866 STDOUT tofu: plan. Resource actions are indicated with the following symbols:
+12:22:10.866 STDOUT tofu:   + create
+12:22:10.866 STDOUT tofu: OpenTofu will perform the following actions:
+12:22:10.866 STDOUT tofu:   # msgraph_resource.policy will be created
+12:22:10.866 STDOUT tofu:   + resource "msgraph_resource" "policy" {
+12:22:10.866 STDOUT tofu:       + api_version             = "v1.0"
+12:22:10.866 STDOUT tofu:       + body                    = {
+12:22:10.866 STDOUT tofu:           + accessPackage           = {
+12:22:10.866 STDOUT tofu:               + id = "21d188d5-0e76-493c-8c2a-42c7765b3019"
+12:22:10.866 STDOUT tofu:             }
+12:22:10.866 STDOUT tofu:           + allowedTargetScope      = "notSpecified"
+12:22:10.866 STDOUT tofu:           + description             = "Policy for administrator direct assignments managed by OpenTofu"
+12:22:10.866 STDOUT tofu:           + displayName             = "IGAC Lab Direct Assignment Policy"
+12:22:10.866 STDOUT tofu:           + expiration              = {
+12:22:10.866 STDOUT tofu:               + type = "noExpiration"
+12:22:10.866 STDOUT tofu:             }
+12:22:10.866 STDOUT tofu:           + requestApprovalSettings = {
+12:22:10.866 STDOUT tofu:               + isApprovalRequiredForAdd    = false
+12:22:10.866 STDOUT tofu:               + isApprovalRequiredForUpdate = false
+12:22:10.866 STDOUT tofu:               + stages                      = []
+12:22:10.866 STDOUT tofu:             }
+12:22:10.866 STDOUT tofu:           + requestorSettings       = {
+12:22:10.866 STDOUT tofu:               + allowCustomAssignmentSchedule          = true
+12:22:10.866 STDOUT tofu:               + enableOnBehalfRequestorsToAddAccess    = false
+12:22:10.866 STDOUT tofu:               + enableOnBehalfRequestorsToRemoveAccess = false
+12:22:10.866 STDOUT tofu:               + enableOnBehalfRequestorsToUpdateAccess = false
+12:22:10.866 STDOUT tofu:               + enableTargetsToSelfAddAccess           = false
+12:22:10.866 STDOUT tofu:               + enableTargetsToSelfRemoveAccess        = false
+12:22:10.866 STDOUT tofu:               + enableTargetsToSelfUpdateAccess        = false
+12:22:10.866 STDOUT tofu:               + onBehalfRequestors                     = []
+12:22:10.866 STDOUT tofu:             }
+12:22:10.866 STDOUT tofu:           + specificAllowedTargets  = []
+12:22:10.866 STDOUT tofu:         }
+12:22:10.866 STDOUT tofu:       + id                      = (known after apply)
+12:22:10.866 STDOUT tofu:       + ignore_missing_property = true
+12:22:10.866 STDOUT tofu:       + output                  = (known after apply)
+12:22:10.866 STDOUT tofu:       + resource_url            = (known after apply)
+12:22:10.866 STDOUT tofu:       + url                     = "identityGovernance/entitlementManagement/assignmentPolicies"
+12:22:10.866 STDOUT tofu:     }
+12:22:10.866 STDOUT tofu:   # msgraph_resource.request will be created
+12:22:10.866 STDOUT tofu:   + resource "msgraph_resource" "request" {
+12:22:10.867 STDOUT tofu:       + api_version             = "v1.0"
+12:22:10.867 STDOUT tofu:       + body                    = {
+12:22:10.867 STDOUT tofu:           + assignment  = {
+12:22:10.867 STDOUT tofu:               + accessPackageId    = "21d188d5-0e76-493c-8c2a-42c7765b3019"
+12:22:10.867 STDOUT tofu:               + assignmentPolicyId = (known after apply)
+12:22:10.867 STDOUT tofu:               + targetId           = "4fa3dad0-47cc-4d7e-ad28-e24a732cd1b8"
+12:22:10.867 STDOUT tofu:             }
+12:22:10.867 STDOUT tofu:           + requestType = "adminAdd"
+12:22:10.867 STDOUT tofu:         }
+12:22:10.867 STDOUT tofu:       + id                      = (known after apply)
+12:22:10.867 STDOUT tofu:       + ignore_missing_property = true
+12:22:10.867 STDOUT tofu:       + output                  = (known after apply)
+12:22:10.867 STDOUT tofu:       + resource_url            = (known after apply)
+12:22:10.867 STDOUT tofu:       + response_export_values  = {
+12:22:10.867 STDOUT tofu:           + "state"  = "state"
+12:22:10.867 STDOUT tofu:           + "status" = "status"
+12:22:10.867 STDOUT tofu:         }
+12:22:10.867 STDOUT tofu:       + url                     = "identityGovernance/entitlementManagement/assignmentRequests"
+12:22:10.867 STDOUT tofu:     }
+12:22:10.867 STDOUT tofu: Plan: 2 to add, 0 to change, 0 to destroy.
+12:22:10.867 STDOUT tofu: Changes to Outputs:
+12:22:10.867 STDOUT tofu:   + policy_id  = (known after apply)
+12:22:10.867 STDOUT tofu:   + request    = (known after apply)
+12:22:10.867 STDOUT tofu:   + request_id = (known after apply)
+12:22:10.867 STDOUT tofu: ─────────────────────────────────────────────────────────────────────────────
+12:22:10.867 STDOUT tofu: Note: You didn't use the -out option to save this plan, so OpenTofu can't
+12:22:10.867 STDOUT tofu: guarantee to take exactly these actions if you run "tofu apply" now.
+======================================== outcome
+Outcome:    success

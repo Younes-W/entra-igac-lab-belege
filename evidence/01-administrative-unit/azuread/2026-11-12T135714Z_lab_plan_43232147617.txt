@@ -1,0 +1,62 @@
+Resource:   01-administrative-unit
+Provider:   azuread
+Account:    lab
+Command:    plan
+Expected:   G3 positive check: run from main is allowed by the deployment branch policy of environment lab (main only), plan shows 1 to add. Source: https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments
+Debug:      true
+Time (UTC): 2026-11-12T13:56:54Z
+Commit:     a6a618c95b730d58d528fab54f8a3acd4b898bdf
+Run:        https://github.com/Younes-W/entra-igac-lab/actions/runs/43232147617
+terragrunt version v1.2.1
+======================================== init
+13:56:57.055 INFO   Downloading OpenTofu/Terraform configurations from /home/runner/work/entra-igac-lab/entra-igac-lab/infra/catalog/units/01-administrative-unit/azuread into ./.terragrunt-cache/hzDpRkEsMYwGqOdB-cxXam8mSc8/6y3ex-yRVaJxyJQFGmXQn2EHnuw
+13:56:57.091 STDOUT tofu: Initializing the backend...
+13:56:58.430 STDOUT tofu: Successfully configured the backend "azurerm"! OpenTofu will automatically
+13:56:58.430 STDOUT tofu: use this backend unless the backend configuration changes.
+13:56:58.660 STDOUT tofu: Initializing provider plugins...
+13:56:58.660 STDOUT tofu: - Reusing previous version of hashicorp/azuread from the dependency lock file
+13:56:58.824 STDOUT tofu: - Installing hashicorp/azuread v3.10.0 to the shared cache directory...
+13:56:59.377 STDOUT tofu: - Installed hashicorp/azuread v3.10.0 (signed, key ID 0C0AF313E5FD9F80)
+13:56:59.377 STDOUT tofu: - Using hashicorp/azuread v3.10.0 from the shared cache directory
+13:56:59.378 STDOUT tofu: Providers are signed by their developers.
+13:56:59.378 STDOUT tofu: If you'd like to know more about provider signing, you can read about it here:
+13:56:59.379 STDOUT tofu: https://opentofu.org/docs/cli/plugins/signing/
+13:56:59.379 STDOUT tofu: OpenTofu has been successfully initialized!
+13:56:59.379 STDOUT tofu: You may now begin working with OpenTofu. Try running "tofu plan" to see
+13:56:59.379 STDOUT tofu: any changes that are required for your infrastructure. All OpenTofu commands
+13:56:59.379 STDOUT tofu: should now work.
+13:56:59.379 STDOUT tofu: If you ever set or change modules or backend configuration for OpenTofu,
+13:56:59.379 STDOUT tofu: rerun this command to reinitialize your working directory. If you forget, other
+13:56:59.379 STDOUT tofu: commands will detect it and remind you to do so if necessary.
+======================================== versions
+OpenTofu v1.13.2
+on linux_amd64
++ provider registry.opentofu.org/hashicorp/azuread v3.10.0
+======================================== plan
+13:57:01.604 STDOUT tofu: Acquiring state lock. This may take a few moments...
+13:57:02.429 STDOUT tofu: OpenTofu used the selected providers to generate the following execution
+13:57:02.430 STDOUT tofu: plan. Resource actions are indicated with the following symbols:
+13:57:02.430 STDOUT tofu:   + create
+13:57:02.430 STDOUT tofu: OpenTofu will perform the following actions:
+13:57:02.430 STDOUT tofu:   # azuread_administrative_unit.this will be created
+13:57:02.430 STDOUT tofu:   + resource "azuread_administrative_unit" "this" {
+13:57:02.430 STDOUT tofu:       + description               = "Administrative unit for the bachelor thesis lab"
+13:57:02.430 STDOUT tofu:       + display_name              = "igac-lab-au"
+13:57:02.430 STDOUT tofu:       + hidden_membership_enabled = false
+13:57:02.430 STDOUT tofu:       + id                        = (known after apply)
+13:57:02.430 STDOUT tofu:       + members                   = (known after apply)
+13:57:02.430 STDOUT tofu:       + object_id                 = (known after apply)
+13:57:02.430 STDOUT tofu:       + prevent_duplicate_names   = false
+13:57:02.430 STDOUT tofu:     }
+13:57:02.430 STDOUT tofu: Plan: 1 to add, 0 to change, 0 to destroy.
+13:57:02.430 STDOUT tofu: Changes to Outputs:
+13:57:02.430 STDOUT tofu:   + object_id = (known after apply)
+13:57:02.430 STDOUT tofu: ─────────────────────────────────────────────────────────────────────────────
+13:57:02.430 STDOUT tofu: Note: You didn't use the -out option to save this plan, so OpenTofu can't
+13:57:02.430 STDOUT tofu: guarantee to take exactly these actions if you run "tofu apply" now.
+13:57:02.830 STDOUT tofu: Releasing state lock. This may take a few moments...
+======================================== outcome
+Outcome:    success
+======================================== debug log
+2026-11-12T13:57:01.894Z [WARN]  ValidateProviderConfig from "registry.opentofu.org/hashicorp/azuread" changed the config value, but that value is unused
+2026-11-12T13:57:02.426Z [WARN]  Provider "provider[\"registry.opentofu.org/hashicorp/azuread\"]" produced an invalid plan for azuread_administrative_unit.this, but we are tolerating it because it is using the legacy plugin SDK.

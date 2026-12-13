@@ -1,0 +1,101 @@
+Resource:   13-access-package-assignment
+Provider:   msgraph
+Account:    lab
+Command:    plan
+Expected:   Step 7 cleanup check: request a00a0633 from B13.33 was created in Entra but create failed with timeout, so it is not in state (assumption); plan shows 2 to add although the assignment exists (orphaned object outside state).
+Debug:      true
+Time (UTC): 2026-11-12T14:30:49Z
+Commit:     3a24d7224dabe425ca3b851f9d50ac56bfcc049b
+Run:        https://github.com/Younes-W/entra-igac-lab/actions/runs/43237909125
+terragrunt version v1.2.1
+======================================== init
+14:30:56.380 INFO   Downloading OpenTofu/Terraform configurations from /home/runner/work/entra-igac-lab/entra-igac-lab/infra/catalog/units/13-access-package-assignment/msgraph into ./.terragrunt-cache/YFyskRUuSeVwcyrlSDiMvht5rSk/FNOVrkxqnTeXOeAaEOOfiwcGYYA
+14:30:56.424 STDOUT tofu: Initializing the backend...
+14:30:57.427 STDOUT tofu: Successfully configured the backend "azurerm"! OpenTofu will automatically
+14:30:57.427 STDOUT tofu: use this backend unless the backend configuration changes.
+14:30:57.633 STDOUT tofu: Initializing provider plugins...
+14:30:57.633 STDOUT tofu: - Reusing previous version of microsoft/msgraph from the dependency lock file
+14:30:57.648 STDOUT tofu: - Detected previously-installed microsoft/msgraph v0.6.0 in the shared cache directory
+14:30:57.648 STDOUT tofu: - Using microsoft/msgraph v0.6.0 from the shared cache directory
+14:30:57.649 STDOUT tofu: OpenTofu has been successfully initialized!
+14:30:57.649 STDOUT tofu: You may now begin working with OpenTofu. Try running "tofu plan" to see
+14:30:57.649 STDOUT tofu: any changes that are required for your infrastructure. All OpenTofu commands
+14:30:57.649 STDOUT tofu: should now work.
+14:30:57.649 STDOUT tofu: If you ever set or change modules or backend configuration for OpenTofu,
+14:30:57.649 STDOUT tofu: rerun this command to reinitialize your working directory. If you forget, other
+14:30:57.649 STDOUT tofu: commands will detect it and remind you to do so if necessary.
+======================================== versions
+OpenTofu v1.13.2
+on linux_amd64
++ provider registry.opentofu.org/microsoft/msgraph v0.6.0
+======================================== plan
+14:31:01.945 STDOUT tofu: OpenTofu used the selected providers to generate the following execution
+14:31:01.945 STDOUT tofu: plan. Resource actions are indicated with the following symbols:
+14:31:01.945 STDOUT tofu:   + create
+14:31:01.945 STDOUT tofu:  <= read (data resources)
+14:31:01.945 STDOUT tofu: OpenTofu will perform the following actions:
+14:31:01.945 STDOUT tofu:   # data.msgraph_resource.assignment will be read during apply
+14:31:01.945 STDOUT tofu:   # (config refers to values not yet known)
+14:31:01.945 STDOUT tofu:  <= data "msgraph_resource" "assignment" {
+14:31:01.945 STDOUT tofu:       + id                     = (known after apply)
+14:31:01.945 STDOUT tofu:       + output                 = (known after apply)
+14:31:01.945 STDOUT tofu:       + query_parameters       = {
+14:31:01.945 STDOUT tofu:           + "$expand" = [
+14:31:01.945 STDOUT tofu:               + "assignment",
+14:31:01.945 STDOUT tofu:             ]
+14:31:01.945 STDOUT tofu:         }
+14:31:01.945 STDOUT tofu:       + response_export_values = {
+14:31:01.945 STDOUT tofu:           + "id" = "assignment.id"
+14:31:01.945 STDOUT tofu:         }
+14:31:01.945 STDOUT tofu:       + url                    = (known after apply)
+14:31:01.945 STDOUT tofu:     }
+14:31:01.945 STDOUT tofu:   # msgraph_resource.request will be created
+14:31:01.945 STDOUT tofu:   + resource "msgraph_resource" "request" {
+14:31:01.945 STDOUT tofu:       + api_version             = "v1.0"
+14:31:01.945 STDOUT tofu:       + body                    = {
+14:31:01.945 STDOUT tofu:           + assignment  = {
+14:31:01.945 STDOUT tofu:               + accessPackageId    = "c538fab6-9a46-44cf-8e5f-515673f8f4b5"
+14:31:01.945 STDOUT tofu:               + assignmentPolicyId = "ad4719d3-39df-4896-9755-eb73dbc92049"
+14:31:01.945 STDOUT tofu:               + targetId           = "dce7597e-21a2-48ed-8be9-3741520cfed2"
+14:31:01.945 STDOUT tofu:             }
+14:31:01.945 STDOUT tofu:           + requestType = "adminAdd"
+14:31:01.945 STDOUT tofu:         }
+14:31:01.945 STDOUT tofu:       + id                      = (known after apply)
+14:31:01.945 STDOUT tofu:       + ignore_missing_property = true
+14:31:01.945 STDOUT tofu:       + output                  = (known after apply)
+14:31:01.945 STDOUT tofu:       + resource_url            = (known after apply)
+14:31:01.945 STDOUT tofu:       + response_export_values  = {
+14:31:01.945 STDOUT tofu:           + "state"  = "state"
+14:31:01.945 STDOUT tofu:           + "status" = "status"
+14:31:01.945 STDOUT tofu:         }
+14:31:01.945 STDOUT tofu:       + url                     = "identityGovernance/entitlementManagement/assignmentRequests"
+14:31:01.945 STDOUT tofu:       + timeouts {
+14:31:01.945 STDOUT tofu:           + create = "5m"
+14:31:01.945 STDOUT tofu:         }
+14:31:01.945 STDOUT tofu:     }
+14:31:01.945 STDOUT tofu:   # msgraph_resource_action.remove will be created
+14:31:01.945 STDOUT tofu:   + resource "msgraph_resource_action" "remove" {
+14:31:01.945 STDOUT tofu:       + api_version  = "v1.0"
+14:31:01.945 STDOUT tofu:       + body         = {
+14:31:01.945 STDOUT tofu:           + assignment  = {
+14:31:01.945 STDOUT tofu:               + id = (known after apply)
+14:31:01.945 STDOUT tofu:             }
+14:31:01.945 STDOUT tofu:           + requestType = "adminRemove"
+14:31:01.945 STDOUT tofu:         }
+14:31:01.945 STDOUT tofu:       + id           = (known after apply)
+14:31:01.945 STDOUT tofu:       + method       = "POST"
+14:31:01.945 STDOUT tofu:       + output       = (known after apply)
+14:31:01.945 STDOUT tofu:       + resource_url = "identityGovernance/entitlementManagement/assignmentRequests"
+14:31:01.945 STDOUT tofu:       + when         = "destroy"
+14:31:01.945 STDOUT tofu:     }
+14:31:01.945 STDOUT tofu: Plan: 2 to add, 0 to change, 0 to destroy.
+14:31:01.945 STDOUT tofu: Changes to Outputs:
+14:31:01.945 STDOUT tofu:   + assignment_id = (known after apply)
+14:31:01.945 STDOUT tofu:   + request       = (known after apply)
+14:31:01.945 STDOUT tofu:   + request_id    = (known after apply)
+14:31:01.945 STDOUT tofu: ─────────────────────────────────────────────────────────────────────────────
+14:31:01.945 STDOUT tofu: Note: You didn't use the -out option to save this plan, so OpenTofu can't
+14:31:01.945 STDOUT tofu: guarantee to take exactly these actions if you run "tofu apply" now.
+======================================== outcome
+Outcome:    success
+======================================== debug log

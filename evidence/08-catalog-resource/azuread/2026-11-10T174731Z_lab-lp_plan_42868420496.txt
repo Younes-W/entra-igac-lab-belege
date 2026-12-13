@@ -1,0 +1,34 @@
+Resource:   08-catalog-resource
+Provider:   azuread
+Account:    lab-lp
+Command:    plan
+Expected:   No changes.
+Time (UTC): 2026-11-10T17:47:00Z
+Commit:     742d0e42e0486b29ccd6e6ed008fa4841d96c310
+Run:        https://github.com/Younes-W/entra-igac-lab/actions/runs/42868420496
+terragrunt version v1.2.1
+======================================== init
+17:47:11.697 INFO   Downloading OpenTofu/Terraform configurations from /home/runner/work/entra-igac-lab/entra-igac-lab/infra/catalog/units/08-catalog-resource/azuread into ./.terragrunt-cache/xSITM4yrtY-ojToo9-tKN_R5_8k/QlEb9Ip3RHfzXlgWNKW83VhLRJs
+17:47:11.743 STDOUT tofu: Initializing the backend...
+17:47:13.093 STDOUT tofu: Successfully configured the backend "azurerm"! OpenTofu will automatically
+17:47:13.093 STDOUT tofu: use this backend unless the backend configuration changes.
+17:47:13.276 STDOUT tofu: Initializing provider plugins...
+17:47:13.277 STDOUT tofu: - Reusing previous version of hashicorp/azuread from the dependency lock file
+17:47:13.317 STDOUT tofu: - Detected previously-installed hashicorp/azuread v3.10.0 in the shared cache directory
+17:47:13.317 STDOUT tofu: - Using hashicorp/azuread v3.10.0 from the shared cache directory
+17:47:13.317 STDOUT tofu: OpenTofu has been successfully initialized!
+17:47:13.317 STDOUT tofu: You may now begin working with OpenTofu. Try running "tofu plan" to see
+17:47:13.317 STDOUT tofu: any changes that are required for your infrastructure. All OpenTofu commands
+17:47:13.317 STDOUT tofu: should now work.
+17:47:13.317 STDOUT tofu: If you ever set or change modules or backend configuration for OpenTofu,
+17:47:13.317 STDOUT tofu: rerun this command to reinitialize your working directory. If you forget, other
+17:47:13.317 STDOUT tofu: commands will detect it and remind you to do so if necessary.
+======================================== versions
+OpenTofu v1.13.2
+on linux_amd64
++ provider registry.opentofu.org/hashicorp/azuread v3.10.0
+======================================== plan
+17:47:19.636 STDOUT tofu: azuread_access_package_resource_catalog_association.this: Refreshing state... [id=091d4c98-2534-4dc3-a966-b75faa31a6bb/59afd87d-c9c1-4494-9b60-a4644404e67a]
+17:47:20.073 STDOUT tofu: No changes. Your infrastructure matches the configuration.
+======================================== outcome
+Outcome:    success

@@ -1,0 +1,465 @@
+Resource:   05-user
+Provider:   azuread
+Account:    lab
+Command:    apply
+Expected:   Step 7 rebuild: Privileged Identity creates the test user again (target of the assignment in unit 13), 1 added.
+Debug:      true
+Time (UTC): 2026-11-12T14:17:17Z
+Commit:     d05af063328671c5c58349e13d2a2ba5c8241d01
+Run:        https://github.com/Younes-W/entra-igac-lab/actions/runs/43235573829
+terragrunt version v1.2.1
+======================================== init
+14:17:20.658 INFO   Downloading OpenTofu/Terraform configurations from /home/runner/work/entra-igac-lab/entra-igac-lab/infra/catalog/units/05-user/azuread into ./.terragrunt-cache/uVw_X4RT3y3DwoUQAVJBg6ImWRQ/tQB6JPcttDCmdpmbxIJNwpDzqGk
+14:17:20.703 STDOUT tofu: Initializing the backend...
+14:17:22.813 STDOUT tofu: Successfully configured the backend "azurerm"! OpenTofu will automatically
+14:17:22.813 STDOUT tofu: use this backend unless the backend configuration changes.
+14:17:23.125 STDOUT tofu: Initializing provider plugins...
+14:17:23.125 STDOUT tofu: - Reusing previous version of hashicorp/random from the dependency lock file
+14:17:23.125 STDOUT tofu: - Reusing previous version of hashicorp/azuread from the dependency lock file
+14:17:23.597 STDOUT tofu: - Installing hashicorp/azuread v3.10.0 to the shared cache directory...
+14:17:23.776 STDOUT tofu: - Installing hashicorp/random v3.7.2 to the shared cache directory...
+14:17:24.349 STDOUT tofu: - Installed hashicorp/random v3.7.2 (signed, key ID 0C0AF313E5FD9F80)
+14:17:24.349 STDOUT tofu: - Using hashicorp/random v3.7.2 from the shared cache directory
+14:17:24.695 STDOUT tofu: - Installed hashicorp/azuread v3.10.0 (signed, key ID 0C0AF313E5FD9F80)
+14:17:24.695 STDOUT tofu: - Using hashicorp/azuread v3.10.0 from the shared cache directory
+14:17:24.695 STDOUT tofu: Providers are signed by their developers.
+14:17:24.696 STDOUT tofu: If you'd like to know more about provider signing, you can read about it here:
+14:17:24.696 STDOUT tofu: https://opentofu.org/docs/cli/plugins/signing/
+14:17:24.696 STDOUT tofu: OpenTofu has been successfully initialized!
+14:17:24.696 STDOUT tofu: You may now begin working with OpenTofu. Try running "tofu plan" to see
+14:17:24.696 STDOUT tofu: any changes that are required for your infrastructure. All OpenTofu commands
+14:17:24.696 STDOUT tofu: should now work.
+14:17:24.696 STDOUT tofu: If you ever set or change modules or backend configuration for OpenTofu,
+14:17:24.696 STDOUT tofu: rerun this command to reinitialize your working directory. If you forget, other
+14:17:24.696 STDOUT tofu: commands will detect it and remind you to do so if necessary.
+======================================== versions
+OpenTofu v1.13.2
+on linux_amd64
++ provider registry.opentofu.org/hashicorp/azuread v3.10.0
++ provider registry.opentofu.org/hashicorp/random v3.7.2
+======================================== apply
+14:17:27.278 STDOUT tofu: Acquiring state lock. This may take a few moments...
+14:17:28.597 STDOUT tofu: OpenTofu used the selected providers to generate the following execution
+14:17:28.597 STDOUT tofu: plan. Resource actions are indicated with the following symbols:
+14:17:28.597 STDOUT tofu:   + create
+14:17:28.597 STDOUT tofu: OpenTofu will perform the following actions:
+14:17:28.597 STDOUT tofu:   # azuread_user.this will be created
+14:17:28.597 STDOUT tofu:   + resource "azuread_user" "this" {
+14:17:28.598 STDOUT tofu:       + about_me                       = (known after apply)
+14:17:28.598 STDOUT tofu:       + account_enabled                = false
+14:17:28.598 STDOUT tofu:       + business_phones                = (known after apply)
+14:17:28.598 STDOUT tofu:       + creation_type                  = (known after apply)
+14:17:28.598 STDOUT tofu:       + disable_password_expiration    = false
+14:17:28.598 STDOUT tofu:       + disable_strong_password        = false
+14:17:28.598 STDOUT tofu:       + display_name                   = "IGAC Lab User"
+14:17:28.598 STDOUT tofu:       + external_user_state            = (known after apply)
+14:17:28.598 STDOUT tofu:       + force_password_change          = true
+14:17:28.598 STDOUT tofu:       + id                             = (known after apply)
+14:17:28.598 STDOUT tofu:       + im_addresses                   = (known after apply)
+14:17:28.598 STDOUT tofu:       + mail                           = (known after apply)
+14:17:28.598 STDOUT tofu:       + mail_nickname                  = "igac-lab-user"
+14:17:28.598 STDOUT tofu:       + object_id                      = (known after apply)
+14:17:28.598 STDOUT tofu:       + onpremises_distinguished_name  = (known after apply)
+14:17:28.598 STDOUT tofu:       + onpremises_domain_name         = (known after apply)
+14:17:28.598 STDOUT tofu:       + onpremises_immutable_id        = (known after apply)
+14:17:28.598 STDOUT tofu:       + onpremises_sam_account_name    = (known after apply)
+14:17:28.598 STDOUT tofu:       + onpremises_security_identifier = (known after apply)
+14:17:28.598 STDOUT tofu:       + onpremises_sync_enabled        = (known after apply)
+14:17:28.598 STDOUT tofu:       + onpremises_user_principal_name = (known after apply)
+14:17:28.598 STDOUT tofu:       + password                       = (sensitive value)
+14:17:28.598 STDOUT tofu:       + proxy_addresses                = (known after apply)
+14:17:28.598 STDOUT tofu:       + show_in_address_list           = true
+14:17:28.598 STDOUT tofu:       + user_principal_name            = "igac-lab-user@<TENANT_DOMAIN>"
+14:17:28.598 STDOUT tofu:       + user_type                      = (known after apply)
+14:17:28.598 STDOUT tofu:     }
+14:17:28.598 STDOUT tofu:   # random_password.this will be created
+14:17:28.598 STDOUT tofu:   + resource "random_password" "this" {
+14:17:28.598 STDOUT tofu:       + bcrypt_hash = (sensitive value)
+14:17:28.598 STDOUT tofu:       + id          = (known after apply)
+14:17:28.598 STDOUT tofu:       + length      = 24
+14:17:28.598 STDOUT tofu:       + lower       = true
+14:17:28.598 STDOUT tofu:       + min_lower   = 0
+14:17:28.598 STDOUT tofu:       + min_numeric = 0
+14:17:28.598 STDOUT tofu:       + min_special = 0
+14:17:28.598 STDOUT tofu:       + min_upper   = 0
+14:17:28.598 STDOUT tofu:       + number      = true
+14:17:28.598 STDOUT tofu:       + numeric     = true
+14:17:28.598 STDOUT tofu:       + result      = (sensitive value)
+14:17:28.598 STDOUT tofu:       + special     = true
+14:17:28.598 STDOUT tofu:       + upper       = true
+14:17:28.598 STDOUT tofu:     }
+14:17:28.598 STDOUT tofu: Plan: 2 to add, 0 to change, 0 to destroy.
+14:17:28.598 STDOUT tofu: Changes to Outputs:
+14:17:28.598 STDOUT tofu:   + object_id = (known after apply)
+14:17:28.642 STDOUT tofu: random_password.this: Creating...
+14:17:28.725 STDOUT tofu: random_password.this: Creation complete after 0s [id=none]
+14:17:29.407 STDOUT tofu: azuread_user.this: Creating...
+14:17:39.407 STDOUT tofu: azuread_user.this: Still creating... [10s elapsed]
+14:17:49.408 STDOUT tofu: azuread_user.this: Still creating... [20s elapsed]
+14:17:55.430 STDOUT tofu: azuread_user.this: Creation complete after 26s [id=/users/dce7597e-21a2-48ed-8be9-3741520cfed2]
+14:17:56.448 STDOUT tofu: Releasing state lock. This may take a few moments...
+14:17:56.660 STDOUT tofu: Apply complete! Resources: 2 added, 0 changed, 0 destroyed.
+14:17:56.660 STDOUT tofu: Outputs:
+14:17:56.660 STDOUT tofu: object_id = "dce7597e-21a2-48ed-8be9-3741520cfed2"
+======================================== outcome
+Outcome:    success
+======================================== debug log
+2026-11-12T14:17:27.871Z [WARN]  ValidateProviderConfig from "registry.opentofu.org/hashicorp/azuread" changed the config value, but that value is unused
+2026-11-12T14:17:28.591Z [WARN]  Provider "provider[\"registry.opentofu.org/hashicorp/azuread\"]" produced an invalid plan for azuread_user.this, but we are tolerating it because it is using the legacy plugin SDK.
+2026-11-12T14:17:28.676Z [WARN]  ValidateProviderConfig from "registry.opentofu.org/hashicorp/azuread" changed the config value, but that value is unused
+2026-11-12T14:17:29.406Z [WARN]  Provider "provider[\"registry.opentofu.org/hashicorp/azuread\"]" produced an invalid plan for azuread_user.this, but we are tolerating it because it is using the legacy plugin SDK.
+2026-11-12T14:17:29.410Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 14:17:29 [DEBUG] ============================ Begin AzureAD Request ============================
+Request ID: 231351c6-de48-126a-e668-e01cd43bd8eb
+
+POST /v1.0/users HTTP/1.1
+Host: graph.microsoft.com
+User-Agent: HashiCorp Terraform/1.13.0 (+https://www.terraform.io) Terraform Plugin SDK/2.40.1 terraform-provider-azuread/dev HashiCorp/go-azure-sdk (Go-http-Client/1.1 MicrosoftGraph-user/v1.0) pid-222c6c49-1b0a-5959-a213-6608f9eb8820
+Content-Length: 749
+Accept: application/json; charset=utf-8; IEEE754Compatible=false
+Content-Type: application/json; charset=utf-8
+Odata-Maxversion: 4.0
+Odata-Version: 4.0
+Accept-Encoding: gzip
+
+{"@odata.type":"#microsoft.graph.user","accountEnabled":false,"ageGroup":null,"city":null,"companyName":null,"consentProvidedForMinor":null,"country":null,"department":null,"displayName":"IGAC Lab User","employeeId":null,"employeeOrgData":{"costCenter":null,"division":null},"employeeType":null,"faxNumber":null,"givenName":null,"jobTitle":null,"mail":null,"mailNickname":"igac-lab-user","mobilePhone":null,"officeLocation":null,"otherMails":[],"passwordPolicies":null,"passwordProfile":{"forceChangePasswordNextSignIn":true,"password":"<geschwaerzt>"},"postalCode":null,"preferredLanguage":null,"state":null,"streetAddress":null,"surname":null,"usageLocation":null,"userPrincipalName":"igac-lab-user@<TENANT_DOMAIN>"}
+============================= End AzureAD Request =============================: timestamp=2026-11-12T14:17:29.410Z
+2026-11-12T14:17:30.243Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 14:17:30 [DEBUG] ============================ Begin AzureAD Response ===========================
+POST https://graph.microsoft.com/v1.0/users
+Request ID: 231351c6-de48-126a-e668-e01cd43bd8eb
+
+HTTP/2.0 201 Created
+Cache-Control: no-cache
+Client-Request-Id: 63d4cce1-e2b2-4505-950c-3eeefdb6005f
+Content-Type: application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8
+Date: Thu, 12 Nov 2026 14:17:29 GMT
+Location: https://graph.microsoft.com/v1.0/<TENANT_ID>/directoryObjects/dce7597e-21a2-48ed-8be9-3741520cfed2/Microsoft.DirectoryServices.User
+Odata-Version: 4.0
+Request-Id: 63d4cce1-e2b2-4505-950c-3eeefdb6005f
+Strict-Transport-Security: max-age=31536000
+Vary: Accept-Encoding
+X-Ms-Ags-Diagnostic: {"ServerInfo":{"DataCenter":"West US 2","Slice":"E","Ring":"4","ScaleUnit":"006","RoleInstance":"CO1PEPF0001A019"}}
+X-Ms-Resource-Unit: 1
+
+{"@odata.context":"https://graph.microsoft.com/v1.0/$metadata#users/$entity","id":"dce7597e-21a2-48ed-8be9-3741520cfed2","businessPhones":[],"displayName":"IGAC Lab User","givenName":null,"jobTitle":null,"mail":null,"mobilePhone":null,"officeLocation":null,"preferredLanguage":null,"surname":null,"userPrincipalName":"igac-lab-user@<TENANT_DOMAIN>"}
+============================= End AzureAD Response ============================: timestamp=2026-11-12T14:17:30.243Z
+2026-11-12T14:17:30.244Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 14:17:30 [DEBUG] ============================ Begin AzureAD Request ============================
+Request ID: 130c6e87-ccc5-cb11-d703-4816c0162220
+
+PATCH /beta/users/dce7597e-21a2-48ed-8be9-3741520cfed2 HTTP/1.1
+Host: graph.microsoft.com
+User-Agent: HashiCorp Terraform/1.13.0 (+https://www.terraform.io) Terraform Plugin SDK/2.40.1 terraform-provider-azuread/dev HashiCorp/go-azure-sdk (Go-http-Client/1.1 MicrosoftGraph-user/beta) pid-222c6c49-1b0a-5959-a213-6608f9eb8820
+Content-Length: 64
+Accept: application/json; charset=utf-8; IEEE754Compatible=false
+Content-Type: application/json; charset=utf-8
+Odata-Maxversion: 4.0
+Odata-Version: 4.0
+Accept-Encoding: gzip
+
+{"@odata.type":"#microsoft.graph.user","showInAddressList":true}
+============================= End AzureAD Request =============================: timestamp=2026-11-12T14:17:30.244Z
+2026-11-12T14:17:30.512Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 14:17:30 [DEBUG] ============================ Begin AzureAD Response ===========================
+PATCH https://graph.microsoft.com/beta/users/dce7597e-21a2-48ed-8be9-3741520cfed2
+Request ID: 130c6e87-ccc5-cb11-d703-4816c0162220
+
+HTTP/2.0 204 No Content
+Connection: close
+Cache-Control: no-cache
+Client-Request-Id: 0f91e95e-3169-4aff-a945-0611135cafd5
+Date: Thu, 12 Nov 2026 14:17:29 GMT
+Deprecation: Thu, 17 Feb 2022 23:59:59 GMT
+Request-Id: 0f91e95e-3169-4aff-a945-0611135cafd5
+Strict-Transport-Security: max-age=31536000
+Sunset: Sat, 17 Feb 2024 23:59:59 GMT
+X-Ms-Ags-Diagnostic: {"ServerInfo":{"DataCenter":"West US 2","Slice":"E","Ring":"4","ScaleUnit":"006","RoleInstance":"CO1PEPF00019FE3"}}
+X-Ms-Resource-Unit: 1
+
+
+============================= End AzureAD Response ============================: timestamp=2026-11-12T14:17:30.512Z
+2026-11-12T14:17:30.513Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 14:17:30 [DEBUG] ============================ Begin AzureAD Request ============================
+Request ID: e488b04e-fd31-fce3-216d-49cfcc41ccbd
+
+GET /v1.0/users/dce7597e-21a2-48ed-8be9-3741520cfed2 HTTP/1.1
+Host: graph.microsoft.com
+User-Agent: HashiCorp Terraform/1.13.0 (+https://www.terraform.io) Terraform Plugin SDK/2.40.1 terraform-provider-azuread/dev HashiCorp/go-azure-sdk (Go-http-Client/1.1 MicrosoftGraph-user/v1.0) pid-222c6c49-1b0a-5959-a213-6608f9eb8820
+Accept: application/json; charset=utf-8; IEEE754Compatible=false
+Content-Type: application/json; charset=utf-8
+Odata-Maxversion: 4.0
+Odata-Version: 4.0
+Accept-Encoding: gzip
+
+
+============================= End AzureAD Request =============================: timestamp=2026-11-12T14:17:30.513Z
+2026-11-12T14:17:31.290Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 14:17:31 [DEBUG] ============================ Begin AzureAD Response ===========================
+GET https://graph.microsoft.com/v1.0/users/dce7597e-21a2-48ed-8be9-3741520cfed2
+Request ID: e488b04e-fd31-fce3-216d-49cfcc41ccbd
+
+HTTP/2.0 200 OK
+Cache-Control: no-cache
+Client-Request-Id: e78644dc-3804-455a-9448-550a660825d8
+Content-Type: application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8
+Date: Thu, 12 Nov 2026 14:17:30 GMT
+Odata-Version: 4.0
+Request-Id: e78644dc-3804-455a-9448-550a660825d8
+Strict-Transport-Security: max-age=31536000
+Vary: Accept-Encoding
+X-Ms-Ags-Diagnostic: {"ServerInfo":{"DataCenter":"West US 2","Slice":"E","Ring":"4","ScaleUnit":"006","RoleInstance":"CO1PEPF00019FF1"}}
+X-Ms-Resource-Unit: 1
+
+{"@odata.context":"https://graph.microsoft.com/v1.0/$metadata#users/$entity","businessPhones":[],"displayName":"IGAC Lab User","givenName":null,"jobTitle":null,"mail":null,"mobilePhone":null,"officeLocation":null,"preferredLanguage":null,"surname":null,"userPrincipalName":"igac-lab-user@<TENANT_DOMAIN>","id":"dce7597e-21a2-48ed-8be9-3741520cfed2"}
+============================= End AzureAD Response ============================: timestamp=2026-11-12T14:17:31.290Z
+2026-11-12T14:17:36.294Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 14:17:36 [DEBUG] ============================ Begin AzureAD Request ============================
+Request ID: 8253ba6f-4038-70cf-a28a-25ce0b435ccb
+
+GET /v1.0/users/dce7597e-21a2-48ed-8be9-3741520cfed2 HTTP/1.1
+Host: graph.microsoft.com
+User-Agent: HashiCorp Terraform/1.13.0 (+https://www.terraform.io) Terraform Plugin SDK/2.40.1 terraform-provider-azuread/dev HashiCorp/go-azure-sdk (Go-http-Client/1.1 MicrosoftGraph-user/v1.0) pid-222c6c49-1b0a-5959-a213-6608f9eb8820
+Accept: application/json; charset=utf-8; IEEE754Compatible=false
+Content-Type: application/json; charset=utf-8
+Odata-Maxversion: 4.0
+Odata-Version: 4.0
+Accept-Encoding: gzip
+
+
+============================= End AzureAD Request =============================: timestamp=2026-11-12T14:17:36.294Z
+2026-11-12T14:17:36.481Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 14:17:36 [DEBUG] ============================ Begin AzureAD Response ===========================
+GET https://graph.microsoft.com/v1.0/users/dce7597e-21a2-48ed-8be9-3741520cfed2
+Request ID: 8253ba6f-4038-70cf-a28a-25ce0b435ccb
+
+HTTP/2.0 200 OK
+Cache-Control: no-cache
+Client-Request-Id: 9803b9d8-f63d-42d3-99cd-0291cd3d0ff0
+Content-Type: application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8
+Date: Thu, 12 Nov 2026 14:17:36 GMT
+Odata-Version: 4.0
+Request-Id: 9803b9d8-f63d-42d3-99cd-0291cd3d0ff0
+Strict-Transport-Security: max-age=31536000
+Vary: Accept-Encoding
+X-Ms-Ags-Diagnostic: {"ServerInfo":{"DataCenter":"West US 2","Slice":"E","Ring":"4","ScaleUnit":"002","RoleInstance":"MWH0EPF000DDB59"}}
+X-Ms-Resource-Unit: 1
+
+{"@odata.context":"https://graph.microsoft.com/v1.0/$metadata#users/$entity","businessPhones":[],"displayName":"IGAC Lab User","givenName":null,"jobTitle":null,"mail":null,"mobilePhone":null,"officeLocation":null,"preferredLanguage":null,"surname":null,"userPrincipalName":"igac-lab-user@<TENANT_DOMAIN>","id":"dce7597e-21a2-48ed-8be9-3741520cfed2"}
+============================= End AzureAD Response ============================: timestamp=2026-11-12T14:17:36.481Z
+2026-11-12T14:17:41.485Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 14:17:41 [DEBUG] ============================ Begin AzureAD Request ============================
+Request ID: fbbdcc36-8972-7a0c-a91d-d2001b994cad
+
+GET /v1.0/users/dce7597e-21a2-48ed-8be9-3741520cfed2 HTTP/1.1
+Host: graph.microsoft.com
+User-Agent: HashiCorp Terraform/1.13.0 (+https://www.terraform.io) Terraform Plugin SDK/2.40.1 terraform-provider-azuread/dev HashiCorp/go-azure-sdk (Go-http-Client/1.1 MicrosoftGraph-user/v1.0) pid-222c6c49-1b0a-5959-a213-6608f9eb8820
+Accept: application/json; charset=utf-8; IEEE754Compatible=false
+Content-Type: application/json; charset=utf-8
+Odata-Maxversion: 4.0
+Odata-Version: 4.0
+Accept-Encoding: gzip
+
+
+============================= End AzureAD Request =============================: timestamp=2026-11-12T14:17:41.485Z
+2026-11-12T14:17:42.113Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 14:17:42 [DEBUG] ============================ Begin AzureAD Response ===========================
+GET https://graph.microsoft.com/v1.0/users/dce7597e-21a2-48ed-8be9-3741520cfed2
+Request ID: fbbdcc36-8972-7a0c-a91d-d2001b994cad
+
+HTTP/2.0 200 OK
+Cache-Control: no-cache
+Client-Request-Id: d5884a5f-392d-4dbc-9604-dc540b64592f
+Content-Type: application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8
+Date: Thu, 12 Nov 2026 14:17:41 GMT
+Odata-Version: 4.0
+Request-Id: d5884a5f-392d-4dbc-9604-dc540b64592f
+Strict-Transport-Security: max-age=31536000
+Vary: Accept-Encoding
+X-Ms-Ags-Diagnostic: {"ServerInfo":{"DataCenter":"West US 2","Slice":"E","Ring":"4","ScaleUnit":"004","RoleInstance":"MW2PEPF0000E058"}}
+X-Ms-Resource-Unit: 1
+
+{"@odata.context":"https://graph.microsoft.com/v1.0/$metadata#users/$entity","businessPhones":[],"displayName":"IGAC Lab User","givenName":null,"jobTitle":null,"mail":null,"mobilePhone":null,"officeLocation":null,"preferredLanguage":null,"surname":null,"userPrincipalName":"igac-lab-user@<TENANT_DOMAIN>","id":"dce7597e-21a2-48ed-8be9-3741520cfed2"}
+============================= End AzureAD Response ============================: timestamp=2026-11-12T14:17:42.113Z
+2026-11-12T14:17:47.115Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 14:17:47 [DEBUG] ============================ Begin AzureAD Request ============================
+Request ID: 6b5bb462-3ae6-34dd-3829-22f7b4c1231d
+
+GET /v1.0/users/dce7597e-21a2-48ed-8be9-3741520cfed2 HTTP/1.1
+Host: graph.microsoft.com
+User-Agent: HashiCorp Terraform/1.13.0 (+https://www.terraform.io) Terraform Plugin SDK/2.40.1 terraform-provider-azuread/dev HashiCorp/go-azure-sdk (Go-http-Client/1.1 MicrosoftGraph-user/v1.0) pid-222c6c49-1b0a-5959-a213-6608f9eb8820
+Accept: application/json; charset=utf-8; IEEE754Compatible=false
+Content-Type: application/json; charset=utf-8
+Odata-Maxversion: 4.0
+Odata-Version: 4.0
+Accept-Encoding: gzip
+
+
+============================= End AzureAD Request =============================: timestamp=2026-11-12T14:17:47.114Z
+2026-11-12T14:17:47.760Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 14:17:47 [DEBUG] ============================ Begin AzureAD Response ===========================
+GET https://graph.microsoft.com/v1.0/users/dce7597e-21a2-48ed-8be9-3741520cfed2
+Request ID: 6b5bb462-3ae6-34dd-3829-22f7b4c1231d
+
+HTTP/2.0 200 OK
+Cache-Control: no-cache
+Client-Request-Id: 926649ec-e4d5-40cb-954f-e1ad4c7ee273
+Content-Type: application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8
+Date: Thu, 12 Nov 2026 14:17:46 GMT
+Odata-Version: 4.0
+Request-Id: 926649ec-e4d5-40cb-954f-e1ad4c7ee273
+Strict-Transport-Security: max-age=31536000
+Vary: Accept-Encoding
+X-Ms-Ags-Diagnostic: {"ServerInfo":{"DataCenter":"West US 2","Slice":"E","Ring":"4","ScaleUnit":"001","RoleInstance":"MW2PEPF00014A46"}}
+X-Ms-Resource-Unit: 1
+
+{"@odata.context":"https://graph.microsoft.com/v1.0/$metadata#users/$entity","businessPhones":[],"displayName":"IGAC Lab User","givenName":null,"jobTitle":null,"mail":null,"mobilePhone":null,"officeLocation":null,"preferredLanguage":null,"surname":null,"userPrincipalName":"igac-lab-user@<TENANT_DOMAIN>","id":"dce7597e-21a2-48ed-8be9-3741520cfed2"}
+============================= End AzureAD Response ============================: timestamp=2026-11-12T14:17:47.760Z
+2026-11-12T14:17:52.765Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 14:17:52 [DEBUG] ============================ Begin AzureAD Request ============================
+Request ID: 7683ac61-d1ae-46f8-e2e2-33f36f7664b5
+
+GET /v1.0/users/dce7597e-21a2-48ed-8be9-3741520cfed2 HTTP/1.1
+Host: graph.microsoft.com
+User-Agent: HashiCorp Terraform/1.13.0 (+https://www.terraform.io) Terraform Plugin SDK/2.40.1 terraform-provider-azuread/dev HashiCorp/go-azure-sdk (Go-http-Client/1.1 MicrosoftGraph-user/v1.0) pid-222c6c49-1b0a-5959-a213-6608f9eb8820
+Accept: application/json; charset=utf-8; IEEE754Compatible=false
+Content-Type: application/json; charset=utf-8
+Odata-Maxversion: 4.0
+Odata-Version: 4.0
+Accept-Encoding: gzip
+
+
+============================= End AzureAD Request =============================: timestamp=2026-11-12T14:17:52.764Z
+2026-11-12T14:17:53.377Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 14:17:53 [DEBUG] ============================ Begin AzureAD Response ===========================
+GET https://graph.microsoft.com/v1.0/users/dce7597e-21a2-48ed-8be9-3741520cfed2
+Request ID: 7683ac61-d1ae-46f8-e2e2-33f36f7664b5
+
+HTTP/2.0 200 OK
+Cache-Control: no-cache
+Client-Request-Id: 5a57079a-b661-49a3-beb2-79880c24faff
+Content-Type: application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8
+Date: Thu, 12 Nov 2026 14:17:52 GMT
+Odata-Version: 4.0
+Request-Id: 5a57079a-b661-49a3-beb2-79880c24faff
+Strict-Transport-Security: max-age=31536000
+Vary: Accept-Encoding
+X-Ms-Ags-Diagnostic: {"ServerInfo":{"DataCenter":"West US 2","Slice":"E","Ring":"4","ScaleUnit":"001","RoleInstance":"MW2PEPF0000836F"}}
+X-Ms-Resource-Unit: 1
+
+{"@odata.context":"https://graph.microsoft.com/v1.0/$metadata#users/$entity","businessPhones":[],"displayName":"IGAC Lab User","givenName":null,"jobTitle":null,"mail":null,"mobilePhone":null,"officeLocation":null,"preferredLanguage":null,"surname":null,"userPrincipalName":"igac-lab-user@<TENANT_DOMAIN>","id":"dce7597e-21a2-48ed-8be9-3741520cfed2"}
+============================= End AzureAD Response ============================: timestamp=2026-11-12T14:17:53.377Z
+2026-11-12T14:17:53.377Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 14:17:53 [DEBUG] ============================ Begin AzureAD Request ============================
+Request ID: 977275da-17a3-d09f-3b9d-36af2251113d
+
+GET /v1.0/users/dce7597e-21a2-48ed-8be9-3741520cfed2 HTTP/1.1
+Host: graph.microsoft.com
+User-Agent: HashiCorp Terraform/1.13.0 (+https://www.terraform.io) Terraform Plugin SDK/2.40.1 terraform-provider-azuread/dev HashiCorp/go-azure-sdk (Go-http-Client/1.1 MicrosoftGraph-user/v1.0) pid-222c6c49-1b0a-5959-a213-6608f9eb8820
+Accept: application/json; charset=utf-8; IEEE754Compatible=false
+Content-Type: application/json; charset=utf-8
+Odata-Maxversion: 4.0
+Odata-Version: 4.0
+Accept-Encoding: gzip
+
+
+============================= End AzureAD Request =============================: timestamp=2026-11-12T14:17:53.377Z
+2026-11-12T14:17:54.013Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 14:17:54 [DEBUG] ============================ Begin AzureAD Response ===========================
+GET https://graph.microsoft.com/v1.0/users/dce7597e-21a2-48ed-8be9-3741520cfed2
+Request ID: 977275da-17a3-d09f-3b9d-36af2251113d
+
+HTTP/2.0 200 OK
+Cache-Control: no-cache
+Client-Request-Id: bb64e040-0405-49e7-8967-870f8918f507
+Content-Type: application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8
+Date: Thu, 12 Nov 2026 14:17:53 GMT
+Odata-Version: 4.0
+Request-Id: bb64e040-0405-49e7-8967-870f8918f507
+Strict-Transport-Security: max-age=31536000
+Vary: Accept-Encoding
+X-Ms-Ags-Diagnostic: {"ServerInfo":{"DataCenter":"West US 2","Slice":"E","Ring":"4","ScaleUnit":"005","RoleInstance":"MWH0EPF000C8E6E"}}
+X-Ms-Resource-Unit: 1
+
+{"@odata.context":"https://graph.microsoft.com/v1.0/$metadata#users/$entity","businessPhones":[],"displayName":"IGAC Lab User","givenName":null,"jobTitle":null,"mail":null,"mobilePhone":null,"officeLocation":null,"preferredLanguage":null,"surname":null,"userPrincipalName":"igac-lab-user@<TENANT_DOMAIN>","id":"dce7597e-21a2-48ed-8be9-3741520cfed2"}
+============================= End AzureAD Response ============================: timestamp=2026-11-12T14:17:54.013Z
+2026-11-12T14:17:54.014Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 14:17:54 [DEBUG] ============================ Begin AzureAD Request ============================
+Request ID: 1ecef43d-5bde-12d1-7bf0-6f1a72986028
+
+GET /v1.0/users/dce7597e-21a2-48ed-8be9-3741520cfed2?%24select=accountEnabled%2CageGroup%2Ccity%2CcompanyName%2CconsentProvidedForMinor%2Ccountry%2Cdepartment%2CemployeeHireDate%2CemployeeId%2CemployeeOrgData%2CemployeeType%2CfaxNumber%2CmailNickname%2ConPremisesImmutableId%2CotherMails%2CpasswordPolicies%2CpostalCode%2Cstate%2CstreetAddress%2CusageLocation HTTP/1.1
+Host: graph.microsoft.com
+User-Agent: HashiCorp Terraform/1.13.0 (+https://www.terraform.io) Terraform Plugin SDK/2.40.1 terraform-provider-azuread/dev HashiCorp/go-azure-sdk (Go-http-Client/1.1 MicrosoftGraph-user/v1.0) pid-222c6c49-1b0a-5959-a213-6608f9eb8820
+Accept: application/json; charset=utf-8; IEEE754Compatible=false
+Content-Type: application/json; charset=utf-8
+Odata-Maxversion: 4.0
+Odata-Version: 4.0
+Accept-Encoding: gzip
+
+
+============================= End AzureAD Request =============================: timestamp=2026-11-12T14:17:54.014Z
+2026-11-12T14:17:54.617Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 14:17:54 [DEBUG] ============================ Begin AzureAD Response ===========================
+GET https://graph.microsoft.com/v1.0/users/dce7597e-21a2-48ed-8be9-3741520cfed2?%24select=accountEnabled%2CageGroup%2Ccity%2CcompanyName%2CconsentProvidedForMinor%2Ccountry%2Cdepartment%2CemployeeHireDate%2CemployeeId%2CemployeeOrgData%2CemployeeType%2CfaxNumber%2CmailNickname%2ConPremisesImmutableId%2CotherMails%2CpasswordPolicies%2CpostalCode%2Cstate%2CstreetAddress%2CusageLocation
+Request ID: 1ecef43d-5bde-12d1-7bf0-6f1a72986028
+
+HTTP/2.0 200 OK
+Cache-Control: no-cache
+Client-Request-Id: f7dbca81-3460-407d-8931-025dd20bc94e
+Content-Type: application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8
+Date: Thu, 12 Nov 2026 14:17:54 GMT
+Odata-Version: 4.0
+Request-Id: f7dbca81-3460-407d-8931-025dd20bc94e
+Strict-Transport-Security: max-age=31536000
+Vary: Accept-Encoding
+X-Ms-Ags-Diagnostic: {"ServerInfo":{"DataCenter":"West US 2","Slice":"E","Ring":"4","ScaleUnit":"004","RoleInstance":"MW2PEPF0001424C"}}
+X-Ms-Resource-Unit: 1
+
+{"@odata.context":"https://graph.microsoft.com/v1.0/$metadata#users(accountEnabled,ageGroup,city,companyName,consentProvidedForMinor,country,department,employeeHireDate,employeeId,employeeOrgData,employeeType,faxNumber,mailNickname,onPremisesImmutableId,otherMails,passwordPolicies,postalCode,state,streetAddress,usageLocation)/$entity","accountEnabled":false,"ageGroup":null,"city":null,"companyName":null,"consentProvidedForMinor":null,"country":null,"department":null,"employeeHireDate":null,"employeeId":null,"employeeType":null,"faxNumber":null,"mailNickname":"igac-lab-user","onPremisesImmutableId":null,"otherMails":[],"passwordPolicies":null,"postalCode":null,"state":null,"streetAddress":null,"usageLocation":null,"employeeOrgData":{"costCenter":null,"division":null}}
+============================= End AzureAD Response ============================: timestamp=2026-11-12T14:17:54.617Z
+2026-11-12T14:17:54.617Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 14:17:54 [DEBUG] ============================ Begin AzureAD Request ============================
+Request ID: 40e48185-63ff-0bc6-2e15-7929ed487f9e
+
+GET /beta/users/dce7597e-21a2-48ed-8be9-3741520cfed2?%24select=showInAddressList HTTP/1.1
+Host: graph.microsoft.com
+User-Agent: HashiCorp Terraform/1.13.0 (+https://www.terraform.io) Terraform Plugin SDK/2.40.1 terraform-provider-azuread/dev HashiCorp/go-azure-sdk (Go-http-Client/1.1 MicrosoftGraph-user/beta) pid-222c6c49-1b0a-5959-a213-6608f9eb8820
+Accept: application/json; charset=utf-8; IEEE754Compatible=false
+Content-Type: application/json; charset=utf-8
+Odata-Maxversion: 4.0
+Odata-Version: 4.0
+Accept-Encoding: gzip
+
+
+============================= End AzureAD Request =============================: timestamp=2026-11-12T14:17:54.617Z
+2026-11-12T14:17:55.240Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 14:17:55 [DEBUG] ============================ Begin AzureAD Response ===========================
+GET https://graph.microsoft.com/beta/users/dce7597e-21a2-48ed-8be9-3741520cfed2?%24select=showInAddressList
+Request ID: 40e48185-63ff-0bc6-2e15-7929ed487f9e
+
+HTTP/2.0 200 OK
+Cache-Control: no-cache
+Client-Request-Id: 20e32a62-bce9-44b3-b66d-4093e14515a6
+Content-Type: application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8
+Date: Thu, 12 Nov 2026 14:17:55 GMT
+Odata-Version: 4.0
+Request-Id: 20e32a62-bce9-44b3-b66d-4093e14515a6
+Strict-Transport-Security: max-age=31536000
+Vary: Accept-Encoding
+X-Ms-Ags-Diagnostic: {"ServerInfo":{"DataCenter":"West US 2","Slice":"E","Ring":"4","ScaleUnit":"002","RoleInstance":"MWH0EPF0005A6B6"}}
+X-Ms-Resource-Unit: 1
+
+{"@odata.context":"https://graph.microsoft.com/beta/$metadata#users(showInAddressList)/$entity","showInAddressList":true,"id":"dce7597e-21a2-48ed-8be9-3741520cfed2"}
+============================= End AzureAD Response ============================: timestamp=2026-11-12T14:17:55.240Z
+2026-11-12T14:17:55.241Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 14:17:55 [DEBUG] ============================ Begin AzureAD Request ============================
+Request ID: 64da4590-8bc6-196f-7074-eddda94090ff
+
+GET /v1.0/users/dce7597e-21a2-48ed-8be9-3741520cfed2/manager HTTP/1.1
+Host: graph.microsoft.com
+User-Agent: HashiCorp Terraform/1.13.0 (+https://www.terraform.io) Terraform Plugin SDK/2.40.1 terraform-provider-azuread/dev HashiCorp/go-azure-sdk (Go-http-Client/1.1 MicrosoftGraph-manager/v1.0) pid-222c6c49-1b0a-5959-a213-6608f9eb8820
+Accept: application/json; charset=utf-8; IEEE754Compatible=false
+Content-Type: application/json; charset=utf-8
+Odata-Maxversion: 4.0
+Odata-Version: 4.0
+Accept-Encoding: gzip
+
+
+============================= End AzureAD Request =============================: timestamp=2026-11-12T14:17:55.241Z
+2026-11-12T14:17:55.428Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 14:17:55 [DEBUG] ============================ Begin AzureAD Response ===========================
+GET https://graph.microsoft.com/v1.0/users/dce7597e-21a2-48ed-8be9-3741520cfed2/manager
+Request ID: 64da4590-8bc6-196f-7074-eddda94090ff
+
+HTTP/2.0 404 Not Found
+Cache-Control: no-cache
+Client-Request-Id: ccd2e24f-eeda-4a13-a08d-5372fe150662
+Content-Type: application/json
+Date: Thu, 12 Nov 2026 14:17:55 GMT
+Request-Id: ccd2e24f-eeda-4a13-a08d-5372fe150662
+Strict-Transport-Security: max-age=31536000
+Vary: Accept-Encoding
+X-Ms-Ags-Diagnostic: {"ServerInfo":{"DataCenter":"West US 2","Slice":"E","Ring":"4","ScaleUnit":"003","RoleInstance":"CO1PEPF00011BA0"}}
+X-Ms-Resource-Unit: 1
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource 'manager' does not exist or one of its queried reference-property objects are not present.","innerError":{"date":"2026-11-12T14:17:55","request-id":"ccd2e24f-eeda-4a13-a08d-5372fe150662","client-request-id":"ccd2e24f-eeda-4a13-a08d-5372fe150662"}}}
+============================= End AzureAD Response ============================: timestamp=2026-11-12T14:17:55.428Z
+2026-11-12T14:17:55.429Z [WARN]  Provider "provider[\"registry.opentofu.org/hashicorp/azuread\"]" produced an unexpected new value for azuread_user.this, but we are tolerating it because it is using the legacy plugin SDK.

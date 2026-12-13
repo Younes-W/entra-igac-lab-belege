@@ -1,0 +1,140 @@
+Resource:   13-access-package-assignment
+Provider:   msgraph
+Account:    lab-lp
+Command:    plan
+Expected:   Check after cancelled apply: either state lock error, or 1 to add (request only) if the policy was saved to state before the cancel.
+Debug:      true
+Time (UTC): 2026-11-11T12:38:49Z
+Commit:     c4522d79c6d2ed8a5b5dc2ce4fe709ffffc59eee
+Run:        https://github.com/Younes-W/entra-igac-lab/actions/runs/43022108056
+terragrunt version v1.2.1
+======================================== init
+12:38:56.518 INFO   Downloading OpenTofu/Terraform configurations from /home/runner/work/entra-igac-lab/entra-igac-lab/infra/catalog/units/13-access-package-assignment/msgraph into ./.terragrunt-cache/YFyskRUuSeVwcyrlSDiMvht5rSk/FNOVrkxqnTeXOeAaEOOfiwcGYYA
+12:38:56.558 STDOUT tofu: Initializing the backend...
+12:38:57.724 STDOUT tofu: Successfully configured the backend "azurerm"! OpenTofu will automatically
+12:38:57.724 STDOUT tofu: use this backend unless the backend configuration changes.
+12:38:57.967 STDOUT tofu: Initializing provider plugins...
+12:38:57.967 STDOUT tofu: - Reusing previous version of microsoft/msgraph from the dependency lock file
+12:38:57.979 STDOUT tofu: - Detected previously-installed microsoft/msgraph v0.6.0 in the shared cache directory
+12:38:57.979 STDOUT tofu: - Using microsoft/msgraph v0.6.0 from the shared cache directory
+12:38:57.980 STDOUT tofu: OpenTofu has been successfully initialized!
+12:38:57.980 STDOUT tofu: You may now begin working with OpenTofu. Try running "tofu plan" to see
+12:38:57.980 STDOUT tofu: any changes that are required for your infrastructure. All OpenTofu commands
+12:38:57.980 STDOUT tofu: should now work.
+12:38:57.980 STDOUT tofu: If you ever set or change modules or backend configuration for OpenTofu,
+12:38:57.980 STDOUT tofu: rerun this command to reinitialize your working directory. If you forget, other
+12:38:57.980 STDOUT tofu: commands will detect it and remind you to do so if necessary.
+======================================== versions
+OpenTofu v1.13.2
+on linux_amd64
++ provider registry.opentofu.org/microsoft/msgraph v0.6.0
+======================================== plan
+2026-11-11T12:38:59.775Z [INFO]  OpenTofu version: 1.13.2
+2026-11-11T12:38:59.775Z [DEBUG] This is an official build of OpenTofu
+2026-11-11T12:38:59.775Z [DEBUG] using github.com/hashicorp/go-getter v1.8.8
+2026-11-11T12:38:59.775Z [DEBUG] using github.com/hashicorp/hcl v1.0.1-vault-7
+2026-11-11T12:38:59.775Z [DEBUG] using github.com/opentofu/hcl/v2 v2.20.2-0.20260427110253-11bc5ebf0f63
+2026-11-11T12:38:59.775Z [DEBUG] using github.com/opentofu/registry-address/v2 v2.0.0-20260307135325-45f3562374e4
+2026-11-11T12:38:59.775Z [DEBUG] using github.com/opentofu/svchost v0.0.0-20260410171206-1a42986aa3f4
+2026-11-11T12:38:59.775Z [DEBUG] using github.com/zclconf/go-cty v1.19.0
+2026-11-11T12:38:59.775Z [INFO]  Go runtime version: go1.27.3
+2026-11-11T12:38:59.775Z [INFO]  CLI args: []string{"tofu", "output", "-json"}
+2026-11-11T12:38:59.775Z [DEBUG] Attempting to open CLI config file: /home/runner/.config/opentofu/tofurc
+2026-11-11T12:38:59.775Z [DEBUG] File doesn't exist, but doesn't need to. Ignoring.
+2026-11-11T12:38:59.776Z [INFO]  OpenTofu version: 1.13.2
+2026-11-11T12:38:59.776Z [DEBUG] This is an official build of OpenTofu
+2026-11-11T12:38:59.776Z [DEBUG] using github.com/hashicorp/go-getter v1.8.8
+2026-11-11T12:38:59.777Z [DEBUG] using github.com/hashicorp/hcl v1.0.1-vault-7
+2026-11-11T12:38:59.777Z [DEBUG] using github.com/opentofu/hcl/v2 v2.20.2-0.20260427110253-11bc5ebf0f63
+2026-11-11T12:38:59.777Z [DEBUG] using github.com/opentofu/registry-address/v2 v2.0.0-20260307135325-45f3562374e4
+2026-11-11T12:38:59.777Z [DEBUG] using github.com/opentofu/svchost v0.0.0-20260410171206-1a42986aa3f4
+2026-11-11T12:38:59.777Z [DEBUG] using github.com/zclconf/go-cty v1.19.0
+2026-11-11T12:38:59.777Z [INFO]  Go runtime version: go1.27.3
+2026-11-11T12:38:59.777Z [INFO]  CLI args: []string{"tofu", "output", "-json"}
+2026-11-11T12:38:59.777Z [DEBUG] Attempting to open CLI config file: /home/runner/.config/opentofu/tofurc
+2026-11-11T12:38:59.777Z [DEBUG] File doesn't exist, but doesn't need to. Ignoring.
+2026-11-11T12:38:59.779Z [DEBUG] ignoring non-existing provider search directory terraform.d/plugins
+2026-11-11T12:38:59.780Z [DEBUG] ignoring non-existing provider search directory terraform.d/plugins
+2026-11-11T12:38:59.780Z [DEBUG] ignoring non-existing provider search directory /home/runner/.terraform.d/plugins
+2026-11-11T12:38:59.780Z [DEBUG] ignoring non-existing provider search directory /home/runner/.local/share/terraform/plugins
+2026-11-11T12:38:59.780Z [DEBUG] ignoring non-existing provider search directory /usr/local/share/terraform/plugins
+2026-11-11T12:38:59.780Z [DEBUG] ignoring non-existing provider search directory /usr/share/terraform/plugins
+2026-11-11T12:38:59.780Z [DEBUG] Found the config directory: /home/runner/.config/opentofu
+2026-11-11T12:38:59.780Z [DEBUG] ignoring non-existing provider search directory /home/runner/.terraform.d/plugins
+2026-11-11T12:38:59.780Z [DEBUG] ignoring non-existing provider search directory /home/runner/.local/share/terraform/plugins
+2026-11-11T12:38:59.780Z [DEBUG] ignoring non-existing provider search directory /usr/local/share/terraform/plugins
+2026-11-11T12:38:59.780Z [DEBUG] ignoring non-existing provider search directory /usr/share/terraform/plugins
+2026-11-11T12:38:59.780Z [DEBUG] Found the config directory: /home/runner/.config/opentofu
+2026-11-11T12:38:59.945Z [DEBUG] Selected Azure auth method: OpenID Connect Auth
+2026-11-11T12:38:59.946Z [DEBUG] checking for provisioner in "."
+2026-11-11T12:38:59.946Z [DEBUG] checking for provisioner in "/home/runner/.local/share/aquaproj-aqua/pkgs/github_release/github.com/opentofu/opentofu/v1.13.2/tofu_1.13.2_linux_amd64.tar.gz"
+2026-11-11T12:38:59.947Z [DEBUG] Selected Azure auth method: OpenID Connect Auth
+2026-11-11T12:38:59.949Z [DEBUG] checking for provisioner in "."
+2026-11-11T12:38:59.950Z [DEBUG] checking for provisioner in "/home/runner/.local/share/aquaproj-aqua/pkgs/github_release/github.com/opentofu/opentofu/v1.13.2/tofu_1.13.2_linux_amd64.tar.gz"
+12:39:01.478 INFO   tofu: TF_LOG: OpenTofu version: 1.13.2
+12:39:01.479 INFO   tofu: TF_LOG: Go runtime version: go1.27.3
+12:39:01.479 INFO   tofu: TF_LOG: CLI args: []string{"tofu", "plan", "-input=false", "-no-color"}
+12:39:01.669 INFO   tofu: TF_LOG: backend/local: starting Plan operation
+12:39:02.901 STDERR tofu: Error: Error acquiring the state lock
+12:39:02.901 STDERR tofu: Error message: state blob is already locked
+12:39:02.901 STDERR tofu: Lock Info:
+12:39:02.901 STDERR tofu:   ID:        65d7307b-07f8-d0a5-2fa4-c45a5d98ac6a
+12:39:02.901 STDERR tofu:   Path:      https://<storage-account>.blob.core.windows.net/stct-igac-lab/catalog%2Funits%2F13-access-package-assignment%2Fmsgraph%2Fterraform.tfstate
+12:39:02.901 STDERR tofu:   Operation: OperationTypeApply
+12:39:02.901 STDERR tofu:   Who:       runner@runnervmwuk1x
+12:39:02.901 STDERR tofu:   Version:   1.13.2
+12:39:02.901 STDERR tofu:   Created:   2026-11-11 12:25:16.92871309 +0000 UTC
+12:39:02.901 STDERR tofu:   Info:      
+12:39:02.901 STDERR tofu: OpenTofu acquires a state lock to protect the state from being written
+12:39:02.901 STDERR tofu: by multiple users at the same time. Please resolve the issue above and try
+12:39:02.901 STDERR tofu: again. For most commands, you can disable locking with the "-lock=false"
+12:39:02.901 STDERR tofu: flag, but this is not recommended.
+12:39:02.907 INFO   TIP (debugging-docs): For help troubleshooting errors, visit https://docs.terragrunt.com/troubleshooting/debugging
+12:39:02.907 ERROR  error occurred:
+
+* Failed to execute "tofu plan -input=false -no-color" in ./.terragrunt-cache/YFyskRUuSeVwcyrlSDiMvht5rSk/FNOVrkxqnTeXOeAaEOOfiwcGYYA
+  2026-11-11T12:39:01.478Z [INFO]  OpenTofu version: 1.13.2
+  2026-11-11T12:39:01.478Z [DEBUG] This is an official build of OpenTofu
+  2026-11-11T12:39:01.478Z [DEBUG] using github.com/hashicorp/go-getter v1.8.8
+  2026-11-11T12:39:01.478Z [DEBUG] using github.com/hashicorp/hcl v1.0.1-vault-7
+  2026-11-11T12:39:01.479Z [DEBUG] using github.com/opentofu/hcl/v2 v2.20.2-0.20260427110253-11bc5ebf0f63
+  2026-11-11T12:39:01.479Z [DEBUG] using github.com/opentofu/registry-address/v2 v2.0.0-20260307135325-45f3562374e4
+  2026-11-11T12:39:01.479Z [DEBUG] using github.com/opentofu/svchost v0.0.0-20260410171206-1a42986aa3f4
+  2026-11-11T12:39:01.479Z [DEBUG] using github.com/zclconf/go-cty v1.19.0
+  2026-11-11T12:39:01.479Z [INFO]  Go runtime version: go1.27.3
+  2026-11-11T12:39:01.479Z [INFO]  CLI args: []string{"tofu", "plan", "-input=false", "-no-color"}
+  2026-11-11T12:39:01.479Z [DEBUG] Attempting to open CLI config file: /home/runner/.config/opentofu/tofurc
+  2026-11-11T12:39:01.479Z [DEBUG] File doesn't exist, but doesn't need to. Ignoring.
+  2026-11-11T12:39:01.480Z [DEBUG] ignoring non-existing provider search directory terraform.d/plugins
+  2026-11-11T12:39:01.480Z [DEBUG] ignoring non-existing provider search directory /home/runner/.terraform.d/plugins
+  2026-11-11T12:39:01.480Z [DEBUG] ignoring non-existing provider search directory /home/runner/.local/share/terraform/plugins
+  2026-11-11T12:39:01.480Z [DEBUG] ignoring non-existing provider search directory /usr/local/share/terraform/plugins
+  2026-11-11T12:39:01.480Z [DEBUG] ignoring non-existing provider search directory /usr/share/terraform/plugins
+  2026-11-11T12:39:01.480Z [DEBUG] Found the config directory: /home/runner/.config/opentofu
+  2026-11-11T12:39:01.668Z [DEBUG] Selected Azure auth method: OpenID Connect Auth
+  2026-11-11T12:39:01.668Z [DEBUG] checking for provisioner in "."
+  2026-11-11T12:39:01.668Z [DEBUG] checking for provisioner in "/home/runner/.local/share/aquaproj-aqua/pkgs/github_release/github.com/opentofu/opentofu/v1.13.2/tofu_1.13.2_linux_amd64.tar.gz"
+  2026-11-11T12:39:01.669Z [INFO]  backend/local: starting Plan operation
+  
+  Error: Error acquiring the state lock
+  
+  Error message: state blob is already locked
+  Lock Info:
+    ID:        65d7307b-07f8-d0a5-2fa4-c45a5d98ac6a
+    Path:      https://<storage-account>.blob.core.windows.net/stct-igac-lab/catalog%2Funits%2F13-access-package-assignment%2Fmsgraph%2Fterraform.tfstate
+    Operation: OperationTypeApply
+    Who:       runner@runnervmwuk1x
+    Version:   1.13.2
+    Created:   2026-11-11 12:25:16.92871309 +0000 UTC
+    Info:      
+  
+  
+  OpenTofu acquires a state lock to protect the state from being written
+  by multiple users at the same time. Please resolve the issue above and try
+  again. For most commands, you can disable locking with the "-lock=false"
+  flag, but this is not recommended.
+  
+  exit status 1
+
+======================================== outcome
+Outcome:    failure

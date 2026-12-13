@@ -1,0 +1,443 @@
+Resource:   06-group
+Provider:   azuread
+Account:    lab-lp
+Command:    destroy
+Expected:   Group is deleted by the Least-Privilege Identity without any Graph permission, only User Administrator on the AU plus group ownership (docs name only Group.ReadWrite.All). Not separable which of the two suffices. azuread polls GET until 404; for a directory object a 404 is expected, unlike the 403 in unit 12. The group is soft-deleted (deleted items, 30 days). Source: https://learn.microsoft.com/en-us/graph/api/group-delete?view=graph-rest-1.0
+Debug:      true
+Time (UTC): 2026-11-12T12:50:18Z
+Commit:     070851291395959ce917c969fd13d110c42d35f9
+Run:        https://github.com/Younes-W/entra-igac-lab/actions/runs/43221542089
+terragrunt version v1.2.1
+======================================== init
+12:50:27.268 INFO   Downloading OpenTofu/Terraform configurations from /home/runner/work/entra-igac-lab/entra-igac-lab/infra/catalog/units/06-group/azuread into ./.terragrunt-cache/gcFu7rE7XAsSxVqq6fBouHIR4sE/h7BBL6pL2qFHc3l6GfT_NJAKuAQ
+12:50:27.323 STDOUT tofu: Initializing the backend...
+12:50:28.879 STDOUT tofu: Successfully configured the backend "azurerm"! OpenTofu will automatically
+12:50:28.879 STDOUT tofu: use this backend unless the backend configuration changes.
+12:50:29.152 STDOUT tofu: Initializing provider plugins...
+12:50:29.152 STDOUT tofu: - Reusing previous version of hashicorp/azuread from the dependency lock file
+12:50:29.204 STDOUT tofu: - Detected previously-installed hashicorp/azuread v3.10.0 in the shared cache directory
+12:50:29.204 STDOUT tofu: - Using hashicorp/azuread v3.10.0 from the shared cache directory
+12:50:29.204 STDOUT tofu: OpenTofu has been successfully initialized!
+12:50:29.204 STDOUT tofu: You may now begin working with OpenTofu. Try running "tofu plan" to see
+12:50:29.204 STDOUT tofu: any changes that are required for your infrastructure. All OpenTofu commands
+12:50:29.204 STDOUT tofu: should now work.
+12:50:29.204 STDOUT tofu: If you ever set or change modules or backend configuration for OpenTofu,
+12:50:29.204 STDOUT tofu: rerun this command to reinitialize your working directory. If you forget, other
+12:50:29.204 STDOUT tofu: commands will detect it and remind you to do so if necessary.
+======================================== versions
+OpenTofu v1.13.2
+on linux_amd64
++ provider registry.opentofu.org/hashicorp/azuread v3.10.0
+======================================== destroy
+12:50:35.220 STDOUT tofu: Acquiring state lock. This may take a few moments...
+12:50:36.208 STDOUT tofu: azuread_group.this: Refreshing state... [id=/groups/59afd87d-c9c1-4494-9b60-a4644404e67a]
+12:50:37.581 STDOUT tofu: OpenTofu used the selected providers to generate the following execution
+12:50:37.581 STDOUT tofu: plan. Resource actions are indicated with the following symbols:
+12:50:37.581 STDOUT tofu:   - destroy
+12:50:37.581 STDOUT tofu: OpenTofu will perform the following actions:
+12:50:37.581 STDOUT tofu:   # azuread_group.this will be destroyed
+12:50:37.581 STDOUT tofu:   - resource "azuread_group" "this" {
+12:50:37.581 STDOUT tofu:       - administrative_unit_ids    = [
+12:50:37.581 STDOUT tofu:           - "f2cf1dab-f208-445a-b678-6562f63ef2cb",
+12:50:37.581 STDOUT tofu:         ] -> null
+12:50:37.581 STDOUT tofu:       - assignable_to_role         = false -> null
+12:50:37.581 STDOUT tofu:       - auto_subscribe_new_members = false -> null
+12:50:37.581 STDOUT tofu:       - behaviors                  = [] -> null
+12:50:37.581 STDOUT tofu:       - display_name               = "IGAC Lab Group" -> null
+12:50:37.581 STDOUT tofu:       - external_senders_allowed   = false -> null
+12:50:37.581 STDOUT tofu:       - hide_from_address_lists    = false -> null
+12:50:37.581 STDOUT tofu:       - hide_from_outlook_clients  = false -> null
+12:50:37.581 STDOUT tofu:       - id                         = "/groups/59afd87d-c9c1-4494-9b60-a4644404e67a" -> null
+12:50:37.581 STDOUT tofu:       - mail_enabled               = false -> null
+12:50:37.581 STDOUT tofu:       - mail_nickname              = "d30e4889-5" -> null
+12:50:37.581 STDOUT tofu:       - members                    = [] -> null
+12:50:37.582 STDOUT tofu:       - object_id                  = "59afd87d-c9c1-4494-9b60-a4644404e67a" -> null
+12:50:37.582 STDOUT tofu:       - onpremises_sync_enabled    = false -> null
+12:50:37.582 STDOUT tofu:       - owners                     = [
+12:50:37.582 STDOUT tofu:           - "22a7c151-548e-48c9-83e3-27dd657ba314",
+12:50:37.582 STDOUT tofu:         ] -> null
+12:50:37.582 STDOUT tofu:       - prevent_duplicate_names    = false -> null
+12:50:37.582 STDOUT tofu:       - provisioning_options       = [] -> null
+12:50:37.582 STDOUT tofu:       - proxy_addresses            = [] -> null
+12:50:37.582 STDOUT tofu:       - security_enabled           = true -> null
+12:50:37.582 STDOUT tofu:       - types                      = [] -> null
+12:50:37.582 STDOUT tofu:       - writeback_enabled          = false -> null
+12:50:37.582 STDOUT tofu:     }
+12:50:37.582 STDOUT tofu: Plan: 0 to add, 0 to change, 1 to destroy.
+12:50:37.582 STDOUT tofu: Changes to Outputs:
+12:50:37.582 STDOUT tofu:   - object_id = "59afd87d-c9c1-4494-9b60-a4644404e67a" -> null
+12:50:38.141 STDOUT tofu: azuread_group.this: Destroying... [id=/groups/59afd87d-c9c1-4494-9b60-a4644404e67a]
+12:50:48.141 STDOUT tofu: azuread_group.this: Still destroying... [id=/groups/59afd87d-c9c1-4494-9b60-a4644404e67a, 10s elapsed]
+12:50:58.141 STDOUT tofu: azuread_group.this: Still destroying... [id=/groups/59afd87d-c9c1-4494-9b60-a4644404e67a, 20s elapsed]
+12:51:00.008 STDOUT tofu: azuread_group.this: Destruction complete after 22s
+12:51:00.680 STDOUT tofu: Releasing state lock. This may take a few moments...
+12:51:00.810 STDOUT tofu: Destroy complete! Resources: 1 destroyed.
+======================================== outcome
+Outcome:    success
+======================================== debug log
+2026-11-12T12:50:35.715Z [WARN]  ValidateProviderConfig from "registry.opentofu.org/hashicorp/azuread" changed the config value, but that value is unused
+2026-11-12T12:50:36.210Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 12:50:36 [DEBUG] ============================ Begin AzureAD Request ============================
+Request ID: 56f28a18-c5d8-e785-df15-7be7a343f8ea
+
+GET /beta/groups/59afd87d-c9c1-4494-9b60-a4644404e67a HTTP/1.1
+Host: graph.microsoft.com
+User-Agent: HashiCorp Terraform/1.13.0 (+https://www.terraform.io) Terraform Plugin SDK/2.40.1 terraform-provider-azuread/dev HashiCorp/go-azure-sdk (Go-http-Client/1.1 MicrosoftGraph-group/beta) pid-222c6c49-1b0a-5959-a213-6608f9eb8820
+Accept: application/json; charset=utf-8; IEEE754Compatible=false
+Content-Type: application/json; charset=utf-8
+Odata-Maxversion: 4.0
+Odata-Version: 4.0
+Accept-Encoding: gzip
+
+
+============================= End AzureAD Request =============================: timestamp=2026-11-12T12:50:36.210Z
+2026-11-12T12:50:36.394Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 12:50:36 [DEBUG] ============================ Begin AzureAD Response ===========================
+GET https://graph.microsoft.com/beta/groups/59afd87d-c9c1-4494-9b60-a4644404e67a
+Request ID: 56f28a18-c5d8-e785-df15-7be7a343f8ea
+
+HTTP/2.0 200 OK
+Cache-Control: no-cache
+Client-Request-Id: f37e2d34-5142-4796-a5cd-823e237b2773
+Content-Type: application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8
+Date: Thu, 12 Nov 2026 12:50:35 GMT
+Deprecation: Mon, 24 Nov 2025 23:59:59 GMT
+Odata-Version: 4.0
+Request-Id: f37e2d34-5142-4796-a5cd-823e237b2773
+Strict-Transport-Security: max-age=31536000
+Sunset: Wed, 24 Nov 2027 23:59:59 GMT
+Vary: Accept-Encoding
+X-Ms-Ags-Diagnostic: {"ServerInfo":{"DataCenter":"West Central US","Slice":"E","Ring":"2","ScaleUnit":"001","RoleInstance":"CY4PEPF0003B500"}}
+X-Ms-Resource-Unit: 1
+
+{"@odata.context":"https://graph.microsoft.com/beta/$metadata#groups/$entity","id":"59afd87d-c9c1-4494-9b60-a4644404e67a","deletedDateTime":null,"classification":null,"createdDateTime":"2026-11-10T17:09:04Z","createdByAppId":"<CLIENT_ID>","organizationId":"<TENANT_ID>","description":null,"displayName":"IGAC Lab Group","expirationDateTime":null,"groupTypes":[],"infoCatalogs":[],"isAssignableToRole":false,"isHardDeleteProtectionEnabled":null,"isManagementRestricted":false,"mail":null,"mailEnabled":false,"mailNickname":"d30e4889-5","membershipRule":null,"membershipRuleProcessingState":null,"onPremisesDomainName":null,"onPremisesLastSyncDateTime":null,"onPremisesNetBiosName":null,"onPremisesObjectIdentifier":null,"onPremisesSamAccountName":null,"onPremisesSecurityIdentifier":null,"onPremisesSyncEnabled":null,"preferredDataLocation":null,"preferredLanguage":null,"proxyAddresses":[],"renewedDateTime":"2026-11-10T17:09:04Z","resourceBehaviorOptions":[],"resourceProvisioningOptions":[],"securityEnabled":true,"securityIdentifier":"S-1-12-1-1504696445-1150601665-1688494235-2061894724","theme":null,"visibility":null,"uniqueName":null,"onPremisesProvisioningErrors":[],"serviceProvisioningErrors":[],"writebackConfiguration":{"isEnabled":null,"onPremisesGroupType":null}}
+============================= End AzureAD Response ============================: timestamp=2026-11-12T12:50:36.394Z
+2026-11-12T12:50:36.395Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 12:50:36 [DEBUG] ============================ Begin AzureAD Request ============================
+Request ID: 79f7f07c-98f2-4693-442d-50e6e549259e
+
+GET /beta/groups/59afd87d-c9c1-4494-9b60-a4644404e67a/owners HTTP/1.1
+Host: graph.microsoft.com
+User-Agent: HashiCorp Terraform/1.13.0 (+https://www.terraform.io) Terraform Plugin SDK/2.40.1 terraform-provider-azuread/dev HashiCorp/go-azure-sdk (Go-http-Client/1.1 MicrosoftGraph-owner/beta) pid-222c6c49-1b0a-5959-a213-6608f9eb8820
+Accept: application/json; charset=utf-8; IEEE754Compatible=false
+Content-Type: application/json; charset=utf-8
+Odata-Maxversion: 4.0
+Odata-Version: 4.0
+Accept-Encoding: gzip
+
+
+============================= End AzureAD Request =============================: timestamp=2026-11-12T12:50:36.395Z
+2026-11-12T12:50:36.579Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 12:50:36 [DEBUG] ============================ Begin AzureAD Response ===========================
+GET https://graph.microsoft.com/beta/groups/59afd87d-c9c1-4494-9b60-a4644404e67a/owners
+Request ID: 79f7f07c-98f2-4693-442d-50e6e549259e
+
+HTTP/2.0 200 OK
+Cache-Control: no-cache
+Client-Request-Id: 0f8cf34f-b3d0-4f34-b547-a168058fbfeb
+Content-Type: application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8
+Date: Thu, 12 Nov 2026 12:50:35 GMT
+Odata-Version: 4.0
+Request-Id: 0f8cf34f-b3d0-4f34-b547-a168058fbfeb
+Strict-Transport-Security: max-age=31536000
+Vary: Accept-Encoding
+X-Ms-Ags-Diagnostic: {"ServerInfo":{"DataCenter":"West Central US","Slice":"E","Ring":"2","ScaleUnit":"000","RoleInstance":"CY4PEPF0003B505"}}
+X-Ms-Resource-Unit: 1
+
+{"@odata.context":"https://graph.microsoft.com/beta/$metadata#directoryObjects","value":[{"@odata.type":"#microsoft.graph.servicePrincipal","id":"22a7c151-548e-48c9-83e3-27dd657ba314","deletedDateTime":null,"accountEnabled":true,"alternativeNames":[],"createdByAppId":"18ed3507-a475-4ccb-b669-d66bc9f2a36e","createdDateTime":"2026-10-11T18:11:51Z","deviceManagementAppType":null,"appDescription":null,"appDisplayName":"app-igac-lab-tf-least-priv","appId":"<CLIENT_ID>","applicationTemplateId":null,"appOwnerOrganizationId":"<TENANT_ID>","appRoleAssignmentRequired":false,"assignmentRequiredForPrincipalTypes":null,"description":null,"disabledByMicrosoftStatus":null,"displayName":"app-igac-lab-tf-least-priv","errorUrl":null,"homepage":null,"isAuthorizationServiceEnabled":false,"isDisabled":null,"isHardDeleteProtectionEnabled":null,"isManagementRestricted":null,"loginUrl":null,"logoutUrl":null,"notes":null,"notificationEmailAddresses":[],"preferredSingleSignOnMode":null,"preferredTokenSigningKeyEndDateTime":null,"preferredTokenSigningKeyThumbprint":null,"publisherName":"Standardverzeichnis","replyUrls":[],"samlMetadataUrl":null,"samlSLOBindingType":"httpRedirect","servicePrincipalNames":["<CLIENT_ID>"],"servicePrincipalType":"Application","signInAudience":"AzureADMyOrg","tags":["HideApp","WindowsAzureActiveDirectoryIntegratedApp"],"tokenEncryptionKeyId":null,"certification":null,"samlSingleSignOnSettings":null,"addIns":[],"api":{"resourceSpecificApplicationPermissions":[]},"appRoles":[],"info":{"termsOfServiceUrl":null,"supportUrl":null,"privacyStatementUrl":null,"marketingUrl":null,"logoUrl":null},"keyCredentials":[],"publishedPermissionScopes":[],"passwordCredentials":[],"resourceSpecificApplicationPermissions":[],"verifiedPublisher":{"displayName":null,"verifiedPublisherId":null,"addedDateTime":null}}]}
+============================= End AzureAD Response ============================: timestamp=2026-11-12T12:50:36.579Z
+2026-11-12T12:50:36.580Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 12:50:36 [DEBUG] ============================ Begin AzureAD Request ============================
+Request ID: 88f3fd70-0534-bdc3-b276-fd08cccddbc5
+
+GET /beta/groups/59afd87d-c9c1-4494-9b60-a4644404e67a/members HTTP/1.1
+Host: graph.microsoft.com
+User-Agent: HashiCorp Terraform/1.13.0 (+https://www.terraform.io) Terraform Plugin SDK/2.40.1 terraform-provider-azuread/dev HashiCorp/go-azure-sdk (Go-http-Client/1.1 MicrosoftGraph-member/beta) pid-222c6c49-1b0a-5959-a213-6608f9eb8820
+Accept: application/json; charset=utf-8; IEEE754Compatible=false
+Content-Type: application/json; charset=utf-8
+Odata-Maxversion: 4.0
+Odata-Version: 4.0
+Accept-Encoding: gzip
+
+
+============================= End AzureAD Request =============================: timestamp=2026-11-12T12:50:36.580Z
+2026-11-12T12:50:36.744Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 12:50:36 [DEBUG] ============================ Begin AzureAD Response ===========================
+GET https://graph.microsoft.com/beta/groups/59afd87d-c9c1-4494-9b60-a4644404e67a/members
+Request ID: 88f3fd70-0534-bdc3-b276-fd08cccddbc5
+
+HTTP/2.0 200 OK
+Cache-Control: no-cache
+Client-Request-Id: 117cdd6b-c390-4038-b904-98b496c11790
+Content-Type: application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8
+Date: Thu, 12 Nov 2026 12:50:35 GMT
+Odata-Version: 4.0
+Request-Id: 117cdd6b-c390-4038-b904-98b496c11790
+Strict-Transport-Security: max-age=31536000
+Vary: Accept-Encoding
+X-Ms-Ags-Diagnostic: {"ServerInfo":{"DataCenter":"West Central US","Slice":"E","Ring":"2","ScaleUnit":"000","RoleInstance":"CY4PEPF0001326B"}}
+X-Ms-Resource-Unit: 3
+
+{"@odata.context":"https://graph.microsoft.com/beta/$metadata#directoryObjects","value":[]}
+============================= End AzureAD Response ============================: timestamp=2026-11-12T12:50:36.744Z
+2026-11-12T12:50:36.744Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 12:50:36 [DEBUG] ============================ Begin AzureAD Request ============================
+Request ID: a5df6893-aa8b-3532-a6ca-f11dfbb91fc5
+
+GET /beta/groups/59afd87d-c9c1-4494-9b60-a4644404e67a/memberOf HTTP/1.1
+Host: graph.microsoft.com
+User-Agent: HashiCorp Terraform/1.13.0 (+https://www.terraform.io) Terraform Plugin SDK/2.40.1 terraform-provider-azuread/dev HashiCorp/go-azure-sdk (Go-http-Client/1.1 MicrosoftGraph-memberof/beta) pid-222c6c49-1b0a-5959-a213-6608f9eb8820
+Accept: application/json; charset=utf-8; IEEE754Compatible=false
+Content-Type: application/json; charset=utf-8
+Odata-Maxversion: 4.0
+Odata-Version: 4.0
+Accept-Encoding: gzip
+
+
+============================= End AzureAD Request =============================: timestamp=2026-11-12T12:50:36.744Z
+2026-11-12T12:50:36.897Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 12:50:36 [DEBUG] ============================ Begin AzureAD Response ===========================
+GET https://graph.microsoft.com/beta/groups/59afd87d-c9c1-4494-9b60-a4644404e67a/memberOf
+Request ID: a5df6893-aa8b-3532-a6ca-f11dfbb91fc5
+
+HTTP/2.0 200 OK
+Cache-Control: no-cache
+Client-Request-Id: 339ce02d-6cbe-498b-b46b-babc231ec75b
+Content-Type: application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8
+Date: Thu, 12 Nov 2026 12:50:36 GMT
+Odata-Version: 4.0
+Request-Id: 339ce02d-6cbe-498b-b46b-babc231ec75b
+Strict-Transport-Security: max-age=31536000
+Vary: Accept-Encoding
+X-Ms-Ags-Diagnostic: {"ServerInfo":{"DataCenter":"West Central US","Slice":"E","Ring":"2","ScaleUnit":"001","RoleInstance":"CY4PEPF00013271"}}
+X-Ms-Resource-Unit: 2
+
+{"@odata.context":"https://graph.microsoft.com/beta/$metadata#directoryObjects","value":[{"@odata.type":"#microsoft.graph.administrativeUnit","id":"f2cf1dab-f208-445a-b678-6562f63ef2cb","deletedDateTime":null,"displayName":null,"description":null,"isMemberManagementRestricted":null,"visibility":null,"membershipRule":null,"membershipType":null,"membershipRuleProcessingState":null}]}
+============================= End AzureAD Response ============================: timestamp=2026-11-12T12:50:36.896Z
+2026-11-12T12:50:36.898Z [WARN]  Provider "registry.opentofu.org/hashicorp/azuread" produced an unexpected new value for azuread_group.this during refresh.
+2026-11-12T12:50:36.904Z [WARN]  Provider "provider[\"registry.opentofu.org/hashicorp/azuread\"]" produced an invalid plan for azuread_group.this, but we are tolerating it because it is using the legacy plugin SDK.
+2026-11-12T12:50:36.961Z [WARN]  ValidateProviderConfig from "registry.opentofu.org/hashicorp/azuread" changed the config value, but that value is unused
+2026-11-12T12:50:37.635Z [WARN]  ValidateProviderConfig from "registry.opentofu.org/hashicorp/azuread" changed the config value, but that value is unused
+2026-11-12T12:50:38.142Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 12:50:38 [DEBUG] ============================ Begin AzureAD Request ============================
+Request ID: 2512b54d-c010-b5fa-a7bf-6dd5e8b8bbd0
+
+GET /beta/groups/59afd87d-c9c1-4494-9b60-a4644404e67a HTTP/1.1
+Host: graph.microsoft.com
+User-Agent: HashiCorp Terraform/1.13.0 (+https://www.terraform.io) Terraform Plugin SDK/2.40.1 terraform-provider-azuread/dev HashiCorp/go-azure-sdk (Go-http-Client/1.1 MicrosoftGraph-group/beta) pid-222c6c49-1b0a-5959-a213-6608f9eb8820
+Accept: application/json; charset=utf-8; IEEE754Compatible=false
+Content-Type: application/json; charset=utf-8
+Odata-Maxversion: 4.0
+Odata-Version: 4.0
+Accept-Encoding: gzip
+
+
+============================= End AzureAD Request =============================: timestamp=2026-11-12T12:50:38.142Z
+2026-11-12T12:50:38.317Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 12:50:38 [DEBUG] ============================ Begin AzureAD Response ===========================
+GET https://graph.microsoft.com/beta/groups/59afd87d-c9c1-4494-9b60-a4644404e67a
+Request ID: 2512b54d-c010-b5fa-a7bf-6dd5e8b8bbd0
+
+HTTP/2.0 200 OK
+Cache-Control: no-cache
+Client-Request-Id: 76531c0e-d04e-48aa-8d58-e5e1660a54b9
+Content-Type: application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8
+Date: Thu, 12 Nov 2026 12:50:37 GMT
+Deprecation: Mon, 24 Nov 2025 23:59:59 GMT
+Odata-Version: 4.0
+Request-Id: 76531c0e-d04e-48aa-8d58-e5e1660a54b9
+Strict-Transport-Security: max-age=31536000
+Sunset: Wed, 24 Nov 2027 23:59:59 GMT
+Vary: Accept-Encoding
+X-Ms-Ags-Diagnostic: {"ServerInfo":{"DataCenter":"West Central US","Slice":"E","Ring":"2","ScaleUnit":"001","RoleInstance":"CY4PEPF00038A15"}}
+X-Ms-Resource-Unit: 1
+
+{"@odata.context":"https://graph.microsoft.com/beta/$metadata#groups/$entity","id":"59afd87d-c9c1-4494-9b60-a4644404e67a","deletedDateTime":null,"classification":null,"createdDateTime":"2026-11-10T17:09:04Z","createdByAppId":"<CLIENT_ID>","organizationId":"<TENANT_ID>","description":null,"displayName":"IGAC Lab Group","expirationDateTime":null,"groupTypes":[],"infoCatalogs":[],"isAssignableToRole":false,"isHardDeleteProtectionEnabled":null,"isManagementRestricted":false,"mail":null,"mailEnabled":false,"mailNickname":"d30e4889-5","membershipRule":null,"membershipRuleProcessingState":null,"onPremisesDomainName":null,"onPremisesLastSyncDateTime":null,"onPremisesNetBiosName":null,"onPremisesObjectIdentifier":null,"onPremisesSamAccountName":null,"onPremisesSecurityIdentifier":null,"onPremisesSyncEnabled":null,"preferredDataLocation":null,"preferredLanguage":null,"proxyAddresses":[],"renewedDateTime":"2026-11-10T17:09:04Z","resourceBehaviorOptions":[],"resourceProvisioningOptions":[],"securityEnabled":true,"securityIdentifier":"S-1-12-1-1504696445-1150601665-1688494235-2061894724","theme":null,"visibility":null,"uniqueName":null,"onPremisesProvisioningErrors":[],"serviceProvisioningErrors":[],"writebackConfiguration":{"isEnabled":null,"onPremisesGroupType":null}}
+============================= End AzureAD Response ============================: timestamp=2026-11-12T12:50:38.317Z
+2026-11-12T12:50:38.317Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 12:50:38 [DEBUG] ============================ Begin AzureAD Request ============================
+Request ID: bb238694-017b-505a-86b7-aaca84fc6fa3
+
+DELETE /beta/groups/59afd87d-c9c1-4494-9b60-a4644404e67a HTTP/1.1
+Host: graph.microsoft.com
+User-Agent: HashiCorp Terraform/1.13.0 (+https://www.terraform.io) Terraform Plugin SDK/2.40.1 terraform-provider-azuread/dev HashiCorp/go-azure-sdk (Go-http-Client/1.1 MicrosoftGraph-group/beta) pid-222c6c49-1b0a-5959-a213-6608f9eb8820
+Accept: application/json; charset=utf-8; IEEE754Compatible=false
+Content-Type: application/json; charset=utf-8
+Odata-Maxversion: 4.0
+Odata-Version: 4.0
+Accept-Encoding: gzip
+
+
+============================= End AzureAD Request =============================: timestamp=2026-11-12T12:50:38.317Z
+2026-11-12T12:50:39.249Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 12:50:39 [DEBUG] ============================ Begin AzureAD Response ===========================
+DELETE https://graph.microsoft.com/beta/groups/59afd87d-c9c1-4494-9b60-a4644404e67a
+Request ID: bb238694-017b-505a-86b7-aaca84fc6fa3
+
+HTTP/2.0 204 No Content
+Connection: close
+Cache-Control: no-cache
+Client-Request-Id: 8c429426-7a8a-4edb-95bc-d236493c4fdd
+Date: Thu, 12 Nov 2026 12:50:38 GMT
+Deprecation: Mon, 24 Nov 2025 23:59:59 GMT
+Request-Id: 8c429426-7a8a-4edb-95bc-d236493c4fdd
+Strict-Transport-Security: max-age=31536000
+Sunset: Wed, 24 Nov 2027 23:59:59 GMT
+X-Ms-Ags-Diagnostic: {"ServerInfo":{"DataCenter":"West Central US","Slice":"E","Ring":"2","ScaleUnit":"000","RoleInstance":"CY4PEPF0003B4FD"}}
+X-Ms-Resource-Unit: 1
+
+
+============================= End AzureAD Response ============================: timestamp=2026-11-12T12:50:39.248Z
+2026-11-12T12:50:39.249Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 12:50:39 [DEBUG] ============================ Begin AzureAD Request ============================
+Request ID: 6ecbd771-6925-6569-93a1-77770e04f4af
+
+GET /beta/groups/59afd87d-c9c1-4494-9b60-a4644404e67a HTTP/1.1
+Host: graph.microsoft.com
+User-Agent: HashiCorp Terraform/1.13.0 (+https://www.terraform.io) Terraform Plugin SDK/2.40.1 terraform-provider-azuread/dev HashiCorp/go-azure-sdk (Go-http-Client/1.1 MicrosoftGraph-group/beta) pid-222c6c49-1b0a-5959-a213-6608f9eb8820
+Accept: application/json; charset=utf-8; IEEE754Compatible=false
+Content-Type: application/json; charset=utf-8
+Odata-Maxversion: 4.0
+Odata-Version: 4.0
+Accept-Encoding: gzip
+
+
+============================= End AzureAD Request =============================: timestamp=2026-11-12T12:50:39.249Z
+2026-11-12T12:50:39.398Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 12:50:39 [DEBUG] ============================ Begin AzureAD Response ===========================
+GET https://graph.microsoft.com/beta/groups/59afd87d-c9c1-4494-9b60-a4644404e67a
+Request ID: 6ecbd771-6925-6569-93a1-77770e04f4af
+
+HTTP/2.0 404 Not Found
+Cache-Control: no-cache
+Client-Request-Id: ab91e84b-74b3-4b6e-b868-b67e7f8be44c
+Content-Type: application/json
+Date: Thu, 12 Nov 2026 12:50:38 GMT
+Deprecation: Mon, 24 Nov 2025 23:59:59 GMT
+Request-Id: ab91e84b-74b3-4b6e-b868-b67e7f8be44c
+Strict-Transport-Security: max-age=31536000
+Sunset: Wed, 24 Nov 2027 23:59:59 GMT
+Vary: Accept-Encoding
+X-Ms-Ags-Diagnostic: {"ServerInfo":{"DataCenter":"West Central US","Slice":"E","Ring":"2","ScaleUnit":"000","RoleInstance":"CY4PEPF0001326A"}}
+X-Ms-Resource-Unit: 1
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource '59afd87d-c9c1-4494-9b60-a4644404e67a' does not exist or one of its queried reference-property objects are not present.","innerError":{"date":"2026-11-12T12:50:39","request-id":"ab91e84b-74b3-4b6e-b868-b67e7f8be44c","client-request-id":"ab91e84b-74b3-4b6e-b868-b67e7f8be44c"}}}
+============================= End AzureAD Response ============================: timestamp=2026-11-12T12:50:39.398Z
+2026-11-12T12:50:44.399Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 12:50:44 [DEBUG] ============================ Begin AzureAD Request ============================
+Request ID: 5c21e99d-5a49-f7b3-3e65-d1e7a6d2217e
+
+GET /beta/groups/59afd87d-c9c1-4494-9b60-a4644404e67a HTTP/1.1
+Host: graph.microsoft.com
+User-Agent: HashiCorp Terraform/1.13.0 (+https://www.terraform.io) Terraform Plugin SDK/2.40.1 terraform-provider-azuread/dev HashiCorp/go-azure-sdk (Go-http-Client/1.1 MicrosoftGraph-group/beta) pid-222c6c49-1b0a-5959-a213-6608f9eb8820
+Accept: application/json; charset=utf-8; IEEE754Compatible=false
+Content-Type: application/json; charset=utf-8
+Odata-Maxversion: 4.0
+Odata-Version: 4.0
+Accept-Encoding: gzip
+
+
+============================= End AzureAD Request =============================: timestamp=2026-11-12T12:50:44.399Z
+2026-11-12T12:50:44.546Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 12:50:44 [DEBUG] ============================ Begin AzureAD Response ===========================
+GET https://graph.microsoft.com/beta/groups/59afd87d-c9c1-4494-9b60-a4644404e67a
+Request ID: 5c21e99d-5a49-f7b3-3e65-d1e7a6d2217e
+
+HTTP/2.0 404 Not Found
+Cache-Control: no-cache
+Client-Request-Id: 0aa66eea-17ff-496a-822e-5cbf175569a7
+Content-Type: application/json
+Date: Thu, 12 Nov 2026 12:50:43 GMT
+Deprecation: Mon, 24 Nov 2025 23:59:59 GMT
+Request-Id: 0aa66eea-17ff-496a-822e-5cbf175569a7
+Strict-Transport-Security: max-age=31536000
+Sunset: Wed, 24 Nov 2027 23:59:59 GMT
+Vary: Accept-Encoding
+X-Ms-Ags-Diagnostic: {"ServerInfo":{"DataCenter":"West Central US","Slice":"E","Ring":"2","ScaleUnit":"001","RoleInstance":"CY4PEPF00013271"}}
+X-Ms-Resource-Unit: 1
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource '59afd87d-c9c1-4494-9b60-a4644404e67a' does not exist or one of its queried reference-property objects are not present.","innerError":{"date":"2026-11-12T12:50:44","request-id":"0aa66eea-17ff-496a-822e-5cbf175569a7","client-request-id":"0aa66eea-17ff-496a-822e-5cbf175569a7"}}}
+============================= End AzureAD Response ============================: timestamp=2026-11-12T12:50:44.546Z
+2026-11-12T12:50:49.550Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 12:50:49 [DEBUG] ============================ Begin AzureAD Request ============================
+Request ID: 485305e3-f1ce-3e62-386e-4f3d8063ce69
+
+GET /beta/groups/59afd87d-c9c1-4494-9b60-a4644404e67a HTTP/1.1
+Host: graph.microsoft.com
+User-Agent: HashiCorp Terraform/1.13.0 (+https://www.terraform.io) Terraform Plugin SDK/2.40.1 terraform-provider-azuread/dev HashiCorp/go-azure-sdk (Go-http-Client/1.1 MicrosoftGraph-group/beta) pid-222c6c49-1b0a-5959-a213-6608f9eb8820
+Accept: application/json; charset=utf-8; IEEE754Compatible=false
+Content-Type: application/json; charset=utf-8
+Odata-Maxversion: 4.0
+Odata-Version: 4.0
+Accept-Encoding: gzip
+
+
+============================= End AzureAD Request =============================: timestamp=2026-11-12T12:50:49.550Z
+2026-11-12T12:50:49.700Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 12:50:49 [DEBUG] ============================ Begin AzureAD Response ===========================
+GET https://graph.microsoft.com/beta/groups/59afd87d-c9c1-4494-9b60-a4644404e67a
+Request ID: 485305e3-f1ce-3e62-386e-4f3d8063ce69
+
+HTTP/2.0 404 Not Found
+Cache-Control: no-cache
+Client-Request-Id: 32ec934c-d6e5-43b2-8d85-2ed2e967d71d
+Content-Type: application/json
+Date: Thu, 12 Nov 2026 12:50:49 GMT
+Deprecation: Mon, 24 Nov 2025 23:59:59 GMT
+Request-Id: 32ec934c-d6e5-43b2-8d85-2ed2e967d71d
+Strict-Transport-Security: max-age=31536000
+Sunset: Wed, 24 Nov 2027 23:59:59 GMT
+Vary: Accept-Encoding
+X-Ms-Ags-Diagnostic: {"ServerInfo":{"DataCenter":"West Central US","Slice":"E","Ring":"2","ScaleUnit":"000","RoleInstance":"CY4PEPF0003B505"}}
+X-Ms-Resource-Unit: 1
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource '59afd87d-c9c1-4494-9b60-a4644404e67a' does not exist or one of its queried reference-property objects are not present.","innerError":{"date":"2026-11-12T12:50:49","request-id":"32ec934c-d6e5-43b2-8d85-2ed2e967d71d","client-request-id":"32ec934c-d6e5-43b2-8d85-2ed2e967d71d"}}}
+============================= End AzureAD Response ============================: timestamp=2026-11-12T12:50:49.700Z
+2026-11-12T12:50:54.703Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 12:50:54 [DEBUG] ============================ Begin AzureAD Request ============================
+Request ID: 5d877a80-142f-bcc4-a883-fd37d1c6db66
+
+GET /beta/groups/59afd87d-c9c1-4494-9b60-a4644404e67a HTTP/1.1
+Host: graph.microsoft.com
+User-Agent: HashiCorp Terraform/1.13.0 (+https://www.terraform.io) Terraform Plugin SDK/2.40.1 terraform-provider-azuread/dev HashiCorp/go-azure-sdk (Go-http-Client/1.1 MicrosoftGraph-group/beta) pid-222c6c49-1b0a-5959-a213-6608f9eb8820
+Accept: application/json; charset=utf-8; IEEE754Compatible=false
+Content-Type: application/json; charset=utf-8
+Odata-Maxversion: 4.0
+Odata-Version: 4.0
+Accept-Encoding: gzip
+
+
+============================= End AzureAD Request =============================: timestamp=2026-11-12T12:50:54.703Z
+2026-11-12T12:50:54.857Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 12:50:54 [DEBUG] ============================ Begin AzureAD Response ===========================
+GET https://graph.microsoft.com/beta/groups/59afd87d-c9c1-4494-9b60-a4644404e67a
+Request ID: 5d877a80-142f-bcc4-a883-fd37d1c6db66
+
+HTTP/2.0 404 Not Found
+Cache-Control: no-cache
+Client-Request-Id: dfde0172-8033-4211-ac9c-f4d768099caf
+Content-Type: application/json
+Date: Thu, 12 Nov 2026 12:50:53 GMT
+Deprecation: Mon, 24 Nov 2025 23:59:59 GMT
+Request-Id: dfde0172-8033-4211-ac9c-f4d768099caf
+Strict-Transport-Security: max-age=31536000
+Sunset: Wed, 24 Nov 2027 23:59:59 GMT
+Vary: Accept-Encoding
+X-Ms-Ags-Diagnostic: {"ServerInfo":{"DataCenter":"West Central US","Slice":"E","Ring":"2","ScaleUnit":"000","RoleInstance":"CY4PEPF0003A44F"}}
+X-Ms-Resource-Unit: 1
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource '59afd87d-c9c1-4494-9b60-a4644404e67a' does not exist or one of its queried reference-property objects are not present.","innerError":{"date":"2026-11-12T12:50:54","request-id":"dfde0172-8033-4211-ac9c-f4d768099caf","client-request-id":"dfde0172-8033-4211-ac9c-f4d768099caf"}}}
+============================= End AzureAD Response ============================: timestamp=2026-11-12T12:50:54.857Z
+2026-11-12T12:50:59.859Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 12:50:59 [DEBUG] ============================ Begin AzureAD Request ============================
+Request ID: ea8201ca-7d89-6b9c-1bd1-faa9430293da
+
+GET /beta/groups/59afd87d-c9c1-4494-9b60-a4644404e67a HTTP/1.1
+Host: graph.microsoft.com
+User-Agent: HashiCorp Terraform/1.13.0 (+https://www.terraform.io) Terraform Plugin SDK/2.40.1 terraform-provider-azuread/dev HashiCorp/go-azure-sdk (Go-http-Client/1.1 MicrosoftGraph-group/beta) pid-222c6c49-1b0a-5959-a213-6608f9eb8820
+Accept: application/json; charset=utf-8; IEEE754Compatible=false
+Content-Type: application/json; charset=utf-8
+Odata-Maxversion: 4.0
+Odata-Version: 4.0
+Accept-Encoding: gzip
+
+
+============================= End AzureAD Request =============================: timestamp=2026-11-12T12:50:59.859Z
+2026-11-12T12:51:00.007Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 12:51:00 [DEBUG] ============================ Begin AzureAD Response ===========================
+GET https://graph.microsoft.com/beta/groups/59afd87d-c9c1-4494-9b60-a4644404e67a
+Request ID: ea8201ca-7d89-6b9c-1bd1-faa9430293da
+
+HTTP/2.0 404 Not Found
+Cache-Control: no-cache
+Client-Request-Id: 1bed6079-73c5-4fd6-b04b-77452d69d876
+Content-Type: application/json
+Date: Thu, 12 Nov 2026 12:50:59 GMT
+Deprecation: Mon, 24 Nov 2025 23:59:59 GMT
+Request-Id: 1bed6079-73c5-4fd6-b04b-77452d69d876
+Strict-Transport-Security: max-age=31536000
+Sunset: Wed, 24 Nov 2027 23:59:59 GMT
+Vary: Accept-Encoding
+X-Ms-Ags-Diagnostic: {"ServerInfo":{"DataCenter":"West Central US","Slice":"E","Ring":"2","ScaleUnit":"000","RoleInstance":"CY4PEPF000131A7"}}
+X-Ms-Resource-Unit: 1
+
+{"error":{"code":"Request_ResourceNotFound","message":"Resource '59afd87d-c9c1-4494-9b60-a4644404e67a' does not exist or one of its queried reference-property objects are not present.","innerError":{"date":"2026-11-12T12:51:00","request-id":"1bed6079-73c5-4fd6-b04b-77452d69d876","client-request-id":"1bed6079-73c5-4fd6-b04b-77452d69d876"}}}
+============================= End AzureAD Response ============================: timestamp=2026-11-12T12:51:00.007Z

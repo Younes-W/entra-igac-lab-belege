@@ -1,0 +1,60 @@
+Resource:   01-administrative-unit
+Provider:   azuread
+Account:    lab-lp
+Command:    plan
+Expected:   green, 1 to add
+Time (UTC): 2026-10-26T14:03:46Z
+Commit:     3470985a671d5d8564fb592b0ab8a6824de2bd17
+Run:        https://github.com/Younes-W/entra-igac-lab/actions/runs/40336100771
+terragrunt version v1.2.1
+======================================== init
+[90m14:03:49.780[m [32mINFO  [m Downloading OpenTofu/Terraform configurations from /home/runner/work/entra-igac-lab/entra-igac-lab/infra/catalog/units/01-administrative-unit/azuread into ./.terragrunt-cache/hzDpRkEsMYwGqOdB-cxXam8mSc8/6y3ex-yRVaJxyJQFGmXQn2EHnuw
+[90m14:03:49.818[m [37mSTDOUT[m [36mtofu: [mInitializing the backend...
+[90m14:03:52.071[m [37mSTDOUT[m [36mtofu: [mSuccessfully configured the backend "azurerm"! OpenTofu will automatically
+[90m14:03:52.071[m [37mSTDOUT[m [36mtofu: [muse this backend unless the backend configuration changes.
+[90m14:03:53.981[m [37mSTDOUT[m [36mtofu: [mInitializing provider plugins...
+[90m14:03:53.981[m [37mSTDOUT[m [36mtofu: [m- Finding hashicorp/azuread versions matching "3.10.0"...
+[90m14:03:54.574[m [37mSTDOUT[m [36mtofu: [m- Installing hashicorp/azuread v3.10.0 to the shared cache directory...
+[90m14:03:55.051[m [37mSTDOUT[m [36mtofu: [m- Installed hashicorp/azuread v3.10.0 (signed, key ID 0C0AF313E5FD9F80)
+[90m14:03:55.051[m [37mSTDOUT[m [36mtofu: [m- Using hashicorp/azuread v3.10.0 from the shared cache directory
+[90m14:03:55.052[m [37mSTDOUT[m [36mtofu: [mProviders are signed by their developers.
+[90m14:03:55.052[m [37mSTDOUT[m [36mtofu: [mIf you'd like to know more about provider signing, you can read about it here:
+[90m14:03:55.052[m [37mSTDOUT[m [36mtofu: [mhttps://opentofu.org/docs/cli/plugins/signing/
+[90m14:03:55.052[m [37mSTDOUT[m [36mtofu: [mOpenTofu has created a lock file .terraform.lock.hcl to record the provider
+[90m14:03:55.052[m [37mSTDOUT[m [36mtofu: [mselections it made above. Include this file in your version control repository
+[90m14:03:55.052[m [37mSTDOUT[m [36mtofu: [mso that OpenTofu can guarantee to make the same selections by default when
+[90m14:03:55.052[m [37mSTDOUT[m [36mtofu: [myou run "tofu init" in the future.
+[90m14:03:55.052[m [37mSTDOUT[m [36mtofu: [mOpenTofu has been successfully initialized!
+[90m14:03:55.052[m [37mSTDOUT[m [36mtofu: [mYou may now begin working with OpenTofu. Try running "tofu plan" to see
+[90m14:03:55.052[m [37mSTDOUT[m [36mtofu: [many changes that are required for your infrastructure. All OpenTofu commands
+[90m14:03:55.052[m [37mSTDOUT[m [36mtofu: [mshould now work.
+[90m14:03:55.052[m [37mSTDOUT[m [36mtofu: [mIf you ever set or change modules or backend configuration for OpenTofu,
+[90m14:03:55.052[m [37mSTDOUT[m [36mtofu: [mrerun this command to reinitialize your working directory. If you forget, other
+[90m14:03:55.052[m [37mSTDOUT[m [36mtofu: [mcommands will detect it and remind you to do so if necessary.
+======================================== versions
+OpenTofu v1.13.2
+on linux_amd64
++ provider registry.opentofu.org/hashicorp/azuread v3.10.0
+======================================== plan
+[90m14:03:57.389[m [37mSTDOUT[m [36mtofu: [mAcquiring state lock. This may take a few moments...
+[90m14:03:58.483[m [37mSTDOUT[m [36mtofu: [mOpenTofu used the selected providers to generate the following execution
+[90m14:03:58.483[m [37mSTDOUT[m [36mtofu: [mplan. Resource actions are indicated with the following symbols:
+[90m14:03:58.483[m [37mSTDOUT[m [36mtofu: [m  + create
+[90m14:03:58.483[m [37mSTDOUT[m [36mtofu: [mOpenTofu will perform the following actions:
+[90m14:03:58.483[m [37mSTDOUT[m [36mtofu: [m  # azuread_administrative_unit.this will be created
+[90m14:03:58.483[m [37mSTDOUT[m [36mtofu: [m  + resource "azuread_administrative_unit" "this" {
+[90m14:03:58.483[m [37mSTDOUT[m [36mtofu: [m      + description               = "Administrative unit for the bachelor thesis lab"
+[90m14:03:58.483[m [37mSTDOUT[m [36mtofu: [m      + display_name              = "igac-lab-au"
+[90m14:03:58.483[m [37mSTDOUT[m [36mtofu: [m      + hidden_membership_enabled = false
+[90m14:03:58.483[m [37mSTDOUT[m [36mtofu: [m      + id                        = (known after apply)
+[90m14:03:58.483[m [37mSTDOUT[m [36mtofu: [m      + members                   = (known after apply)
+[90m14:03:58.483[m [37mSTDOUT[m [36mtofu: [m      + object_id                 = (known after apply)
+[90m14:03:58.483[m [37mSTDOUT[m [36mtofu: [m      + prevent_duplicate_names   = false
+[90m14:03:58.483[m [37mSTDOUT[m [36mtofu: [m    }
+[90m14:03:58.483[m [37mSTDOUT[m [36mtofu: [mPlan: 1 to add, 0 to change, 0 to destroy.
+[90m14:03:58.483[m [37mSTDOUT[m [36mtofu: [mChanges to Outputs:
+[90m14:03:58.483[m [37mSTDOUT[m [36mtofu: [m  + object_id = (known after apply)
+[90m14:03:58.483[m [37mSTDOUT[m [36mtofu: [m─────────────────────────────────────────────────────────────────────────────
+[90m14:03:58.483[m [37mSTDOUT[m [36mtofu: [mNote: You didn't use the -out option to save this plan, so OpenTofu can't
+[90m14:03:58.483[m [37mSTDOUT[m [36mtofu: [mguarantee to take exactly these actions if you run "tofu apply" now.
+[90m14:03:58.884[m [37mSTDOUT[m [36mtofu: [mReleasing state lock. This may take a few moments...

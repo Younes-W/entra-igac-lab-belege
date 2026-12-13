@@ -1,0 +1,37 @@
+Resource:   09-access-package
+Provider:   msgraph
+Account:    lab-lp
+Command:    plan
+Expected:   No changes.
+Time (UTC): 2026-11-10T18:00:23Z
+Commit:     cab2b81c0db86aca483a705c0eb709d2d8c8761c
+Run:        https://github.com/Younes-W/entra-igac-lab/actions/runs/42870654981
+terragrunt version v1.2.1
+======================================== init
+18:00:33.277 INFO   Downloading OpenTofu/Terraform configurations from /home/runner/work/entra-igac-lab/entra-igac-lab/infra/catalog/units/09-access-package/msgraph into ./.terragrunt-cache/hzf6I75PS1tSN6dyWsNNMxXTzc4/Natgz0SrUokpLhFPqX69FP9Xe_w
+18:00:33.322 STDOUT tofu: Initializing the backend...
+18:00:34.782 STDOUT tofu: Successfully configured the backend "azurerm"! OpenTofu will automatically
+18:00:34.782 STDOUT tofu: use this backend unless the backend configuration changes.
+18:00:35.020 STDOUT tofu: Initializing provider plugins...
+18:00:35.020 STDOUT tofu: - Reusing previous version of microsoft/msgraph from the dependency lock file
+18:00:35.347 STDOUT tofu: - Installing microsoft/msgraph v0.6.0 to the shared cache directory...
+18:00:35.912 STDOUT tofu: - Installed microsoft/msgraph v0.6.0. Signature validation was skipped due to the registry not containing GPG keys for this provider
+18:00:35.912 STDOUT tofu: - Using microsoft/msgraph v0.6.0 from the shared cache directory
+18:00:35.912 STDOUT tofu: OpenTofu has been successfully initialized!
+18:00:35.912 STDOUT tofu: You may now begin working with OpenTofu. Try running "tofu plan" to see
+18:00:35.912 STDOUT tofu: any changes that are required for your infrastructure. All OpenTofu commands
+18:00:35.912 STDOUT tofu: should now work.
+18:00:35.912 STDOUT tofu: If you ever set or change modules or backend configuration for OpenTofu,
+18:00:35.912 STDOUT tofu: rerun this command to reinitialize your working directory. If you forget, other
+18:00:35.912 STDOUT tofu: commands will detect it and remind you to do so if necessary.
+======================================== versions
+OpenTofu v1.13.2
+on linux_amd64
++ provider registry.opentofu.org/microsoft/msgraph v0.6.0
+======================================== plan
+18:00:41.705 STDOUT tofu: Acquiring state lock. This may take a few moments...
+18:00:42.038 STDOUT tofu: msgraph_resource.this: Refreshing state... [id=21d188d5-0e76-493c-8c2a-42c7765b3019]
+18:00:43.270 STDOUT tofu: No changes. Your infrastructure matches the configuration.
+18:00:43.670 STDOUT tofu: Releasing state lock. This may take a few moments...
+======================================== outcome
+Outcome:    success

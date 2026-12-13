@@ -1,0 +1,130 @@
+Resource:   02-au-role-assignment
+Provider:   azuread
+Account:    lab
+Command:    destroy
+Expected:   User Administrator assignment on the AU for the Least-Privilege Identity is removed by the Privileged Identity with RoleManagement.ReadWrite.Directory (DELETE 204). azuread does not poll afterwards (source v3.10.0). G2 checks stay silent (drift role removed earlier) or are not evaluated during destroy.
+Debug:      true
+Time (UTC): 2026-11-12T13:10:07Z
+Commit:     f1b8e25e0ae8775e5702a30b21c056fec4404648
+Run:        https://github.com/Younes-W/entra-igac-lab/actions/runs/43224669618
+terragrunt version v1.2.1
+======================================== init
+13:10:14.668 INFO   Downloading OpenTofu/Terraform configurations from /home/runner/work/entra-igac-lab/entra-igac-lab/infra/catalog/units/02-au-role-assignment/azuread into ./.terragrunt-cache/Xa3k6dVY1PycOc4m6q0nfTOFi1o/o1IHVGularj9i1Fu85WtGA5gbgU
+13:10:14.715 STDOUT tofu: Initializing the backend...
+13:10:16.029 STDOUT tofu: Successfully configured the backend "azurerm"! OpenTofu will automatically
+13:10:16.029 STDOUT tofu: use this backend unless the backend configuration changes.
+13:10:16.275 STDOUT tofu: Initializing provider plugins...
+13:10:16.275 STDOUT tofu: - Reusing previous version of microsoft/msgraph from the dependency lock file
+13:10:16.275 STDOUT tofu: - Reusing previous version of hashicorp/azuread from the dependency lock file
+13:10:16.465 STDOUT tofu: - Detected previously-installed hashicorp/azuread v3.10.0 in the shared cache directory
+13:10:16.465 STDOUT tofu: - Using hashicorp/azuread v3.10.0 from the shared cache directory
+13:10:16.750 STDOUT tofu: - Installing microsoft/msgraph v0.6.0 to the shared cache directory...
+13:10:17.256 STDOUT tofu: - Installed microsoft/msgraph v0.6.0. Signature validation was skipped due to the registry not containing GPG keys for this provider
+13:10:17.256 STDOUT tofu: - Using microsoft/msgraph v0.6.0 from the shared cache directory
+13:10:17.257 STDOUT tofu: OpenTofu has been successfully initialized!
+13:10:17.257 STDOUT tofu: You may now begin working with OpenTofu. Try running "tofu plan" to see
+13:10:17.257 STDOUT tofu: any changes that are required for your infrastructure. All OpenTofu commands
+13:10:17.257 STDOUT tofu: should now work.
+13:10:17.257 STDOUT tofu: If you ever set or change modules or backend configuration for OpenTofu,
+13:10:17.257 STDOUT tofu: rerun this command to reinitialize your working directory. If you forget, other
+13:10:17.257 STDOUT tofu: commands will detect it and remind you to do so if necessary.
+======================================== versions
+OpenTofu v1.13.2
+on linux_amd64
++ provider registry.opentofu.org/hashicorp/azuread v3.10.0
++ provider registry.opentofu.org/microsoft/msgraph v0.6.0
+======================================== destroy
+13:10:21.773 STDOUT tofu: Acquiring state lock. This may take a few moments...
+13:10:22.611 STDOUT tofu: azuread_directory_role_assignment.this: Refreshing state... [id=/roleManagement/directory/roleAssignments/5wuT_mJe20eRr5jDpJo4sVHBpyKOVMlIg-Mn3WV7oxSrHc_yCPJaRLZ4ZWL2PvLL-2]
+13:10:22.649 STDOUT tofu: data.msgraph_resource.au_role_assignments: Reading...
+13:10:22.649 STDOUT tofu: data.msgraph_resource.au_role_eligibilities: Reading...
+13:10:23.495 STDOUT tofu: data.msgraph_resource.au_role_assignments: Read complete after 0s [id=roleManagement/directory/roleAssignments]
+13:10:24.418 STDOUT tofu: data.msgraph_resource.au_role_eligibilities: Read complete after 1s [id=roleManagement/directory/roleEligibilitySchedules]
+13:10:24.878 STDOUT tofu: OpenTofu used the selected providers to generate the following execution
+13:10:24.878 STDOUT tofu: plan. Resource actions are indicated with the following symbols:
+13:10:24.878 STDOUT tofu:   - destroy
+13:10:24.878 STDOUT tofu: OpenTofu will perform the following actions:
+13:10:24.878 STDOUT tofu:   # azuread_directory_role_assignment.this will be destroyed
+13:10:24.878 STDOUT tofu:   - resource "azuread_directory_role_assignment" "this" {
+13:10:24.878 STDOUT tofu:       - directory_scope_id  = "/administrativeUnits/f2cf1dab-f208-445a-b678-6562f63ef2cb" -> null
+13:10:24.878 STDOUT tofu:       - id                  = "/roleManagement/directory/roleAssignments/5wuT_mJe20eRr5jDpJo4sVHBpyKOVMlIg-Mn3WV7oxSrHc_yCPJaRLZ4ZWL2PvLL-2" -> null
+13:10:24.878 STDOUT tofu:       - principal_object_id = "22a7c151-548e-48c9-83e3-27dd657ba314" -> null
+13:10:24.878 STDOUT tofu:       - role_id             = "fe930be7-5e62-47db-91af-98c3a49a38b1" -> null
+13:10:24.878 STDOUT tofu:     }
+13:10:24.878 STDOUT tofu: Plan: 0 to add, 0 to change, 1 to destroy.
+13:10:24.878 STDOUT tofu: Changes to Outputs:
+13:10:24.878 STDOUT tofu:   - id = "/roleManagement/directory/roleAssignments/5wuT_mJe20eRr5jDpJo4sVHBpyKOVMlIg-Mn3WV7oxSrHc_yCPJaRLZ4ZWL2PvLL-2" -> null
+13:10:25.279 STDOUT tofu: azuread_directory_role_assignment.this: Destroying... [id=/roleManagement/directory/roleAssignments/5wuT_mJe20eRr5jDpJo4sVHBpyKOVMlIg-Mn3WV7oxSrHc_yCPJaRLZ4ZWL2PvLL-2]
+13:10:26.016 STDOUT tofu: azuread_directory_role_assignment.this: Destruction complete after 1s
+13:10:26.664 STDOUT tofu: Releasing state lock. This may take a few moments...
+13:10:26.751 STDOUT tofu: Destroy complete! Resources: 1 destroyed.
+======================================== outcome
+Outcome:    success
+======================================== debug log
+2026-11-12T13:10:22.251Z [WARN]  ValidateProviderConfig from "registry.opentofu.org/hashicorp/azuread" changed the config value, but that value is unused
+2026-11-12T13:10:22.612Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 13:10:22 [DEBUG] ============================ Begin AzureAD Request ============================
+Request ID: 8973c9ee-aa0b-b389-c93a-95f783bf5971
+
+GET /v1.0/roleManagement/directory/roleAssignments/5wuT_mJe20eRr5jDpJo4sVHBpyKOVMlIg-Mn3WV7oxSrHc_yCPJaRLZ4ZWL2PvLL-2 HTTP/1.1
+Host: graph.microsoft.com
+User-Agent: HashiCorp Terraform/1.13.0 (+https://www.terraform.io) Terraform Plugin SDK/2.40.1 terraform-provider-azuread/dev HashiCorp/go-azure-sdk (Go-http-Client/1.1 MicrosoftGraph-directoryroleassignment/v1.0) pid-222c6c49-1b0a-5959-a213-6608f9eb8820
+Accept: application/json; charset=utf-8; IEEE754Compatible=false
+Content-Type: application/json; charset=utf-8
+Odata-Maxversion: 4.0
+Odata-Version: 4.0
+Accept-Encoding: gzip
+
+
+============================= End AzureAD Request =============================: timestamp=2026-11-12T13:10:22.611Z
+2026-11-12T13:10:22.774Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 13:10:22 [DEBUG] ============================ Begin AzureAD Response ===========================
+GET https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments/5wuT_mJe20eRr5jDpJo4sVHBpyKOVMlIg-Mn3WV7oxSrHc_yCPJaRLZ4ZWL2PvLL-2
+Request ID: 8973c9ee-aa0b-b389-c93a-95f783bf5971
+
+HTTP/2.0 200 OK
+Cache-Control: no-cache
+Client-Request-Id: 52fe9d67-cfab-4bd8-a717-642505c61b65
+Content-Type: application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8
+Date: Thu, 12 Nov 2026 13:10:22 GMT
+Odata-Version: 4.0
+Request-Id: 52fe9d67-cfab-4bd8-a717-642505c61b65
+Strict-Transport-Security: max-age=31536000
+Vary: Accept-Encoding
+X-Ms-Ags-Diagnostic: {"ServerInfo":{"DataCenter":"Central US","Slice":"E","Ring":"4","ScaleUnit":"004","RoleInstance":"DS2PEPF00003849"}}
+X-Ms-Resource-Unit: 1
+
+{"@odata.context":"https://graph.microsoft.com/v1.0/$metadata#roleManagement/directory/roleAssignments/$entity","id":"5wuT_mJe20eRr5jDpJo4sVHBpyKOVMlIg-Mn3WV7oxSrHc_yCPJaRLZ4ZWL2PvLL-2","principalId":"22a7c151-548e-48c9-83e3-27dd657ba314","principalOrganizationId":"<TENANT_ID>","directoryScopeId":"/administrativeUnits/f2cf1dab-f208-445a-b678-6562f63ef2cb","roleDefinitionId":"fe930be7-5e62-47db-91af-98c3a49a38b1"}
+============================= End AzureAD Response ============================: timestamp=2026-11-12T13:10:22.774Z
+2026-11-12T13:10:23.493Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/12 13:10:23 [DEBUG] Live traffic: {"request":{"headers":{"Accept":"application/json","Authorization":"REDACTED","User-Agent":"HashiCorp Terraform/1.13.0 (+https://www.terraform.io) terraform-provider-msgraph/v0.6.0 pid-222c6c49-1b0a-5959-a213-6608f9eb8820","X-Ms-Correlation-Request-Id":"90b99afc-2bfb-66aa-8ca6-2a8d9e080f88"},"method":"GET","url":"https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments?%24filter=directoryScopeId+eq+%27%2FadministrativeUnits%2Ff2cf1dab-f208-445a-b678-6562f63ef2cb%27","body":""},"response":{"statusCode":200,"headers":{"Cache-Control":"no-cache","Client-Request-Id":"fb8f2c82-7161-427b-be59-d122991b8227","Content-Type":"application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8","Date":"Thu, 12 Nov 2026 13:10:23 GMT","Odata-Version":"4.0","Request-Id":"fb8f2c82-7161-427b-be59-d122991b8227","Strict-Transport-Security":"max-age=31536000","Vary":"Accept-Encoding","X-Ms-Ags-Diagnostic":"{\"ServerInfo\":{\"DataCenter\":\"Central US\",\"Slice\":\"E\",\"Ring\":\"4\",\"ScaleUnit\":\"007\",\"RoleInstance\":\"DS2PEPF0000615E\"}}","X-Ms-Resource-Unit":"1"},"body":"{\"@odata.context\":\"https://graph.microsoft.com/v1.0/$metadata#roleManagement/directory/roleAssignments\",\"value\":[{\"id\":\"5wuT_mJe20eRr5jDpJo4sVHBpyKOVMlIg-Mn3WV7oxSrHc_yCPJaRLZ4ZWL2PvLL-2\",\"principalId\":\"22a7c151-548e-48c9-83e3-27dd657ba314\",\"principalOrganizationId\":\"<TENANT_ID>\",\"directoryScopeId\":\"/administrativeUnits/f2cf1dab-f208-445a-b678-6562f63ef2cb\",\"roleDefinitionId\":\"fe930be7-5e62-47db-91af-98c3a49a38b1\"}]}"}}
+2026-11-12T13:10:24.417Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/12 13:10:24 [DEBUG] Live traffic: {"request":{"headers":{"Accept":"application/json","Authorization":"REDACTED","User-Agent":"HashiCorp Terraform/1.13.0 (+https://www.terraform.io) terraform-provider-msgraph/v0.6.0 pid-222c6c49-1b0a-5959-a213-6608f9eb8820","X-Ms-Correlation-Request-Id":"90b99afc-2bfb-66aa-8ca6-2a8d9e080f88"},"method":"GET","url":"https://graph.microsoft.com/v1.0/roleManagement/directory/roleEligibilitySchedules?%24filter=directoryScopeId+eq+%27%2FadministrativeUnits%2Ff2cf1dab-f208-445a-b678-6562f63ef2cb%27","body":""},"response":{"statusCode":200,"headers":{"Cache-Control":"private","Client-Request-Id":"2839ea28-7b98-4bf6-a9c5-db15a14e1737","Content-Type":"application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8","Date":"Thu, 12 Nov 2026 13:10:24 GMT","Odata-Version":"4.0","Request-Id":"2839ea28-7b98-4bf6-a9c5-db15a14e1737","Strict-Transport-Security":"max-age=31536000","Vary":"Accept-Encoding","X-Ms-Ags-Diagnostic":"{\"ServerInfo\":{\"DataCenter\":\"Central US\",\"Slice\":\"E\",\"Ring\":\"4\",\"ScaleUnit\":\"007\",\"RoleInstance\":\"DS2PEPF0000615E\"}}"},"body":"{\"@odata.context\":\"https://graph.microsoft.com/v1.0/$metadata#roleManagement/directory/roleEligibilitySchedules\",\"value\":[]}"}}
+2026-11-12T13:10:24.496Z [WARN]  ValidateProviderConfig from "registry.opentofu.org/hashicorp/azuread" changed the config value, but that value is unused
+2026-11-12T13:10:24.921Z [WARN]  ValidateProviderConfig from "registry.opentofu.org/hashicorp/azuread" changed the config value, but that value is unused
+2026-11-12T13:10:25.280Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 13:10:25 [DEBUG] ============================ Begin AzureAD Request ============================
+Request ID: 698f3125-c3c5-2ab8-3d21-87e1a55a785d
+
+DELETE /v1.0/roleManagement/directory/roleAssignments/5wuT_mJe20eRr5jDpJo4sVHBpyKOVMlIg-Mn3WV7oxSrHc_yCPJaRLZ4ZWL2PvLL-2 HTTP/1.1
+Host: graph.microsoft.com
+User-Agent: HashiCorp Terraform/1.13.0 (+https://www.terraform.io) Terraform Plugin SDK/2.40.1 terraform-provider-azuread/dev HashiCorp/go-azure-sdk (Go-http-Client/1.1 MicrosoftGraph-directoryroleassignment/v1.0) pid-222c6c49-1b0a-5959-a213-6608f9eb8820
+Accept: application/json; charset=utf-8; IEEE754Compatible=false
+Content-Type: application/json; charset=utf-8
+Odata-Maxversion: 4.0
+Odata-Version: 4.0
+Accept-Encoding: gzip
+
+
+============================= End AzureAD Request =============================: timestamp=2026-11-12T13:10:25.280Z
+2026-11-12T13:10:26.015Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 13:10:26 [DEBUG] ============================ Begin AzureAD Response ===========================
+DELETE https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments/5wuT_mJe20eRr5jDpJo4sVHBpyKOVMlIg-Mn3WV7oxSrHc_yCPJaRLZ4ZWL2PvLL-2
+Request ID: 698f3125-c3c5-2ab8-3d21-87e1a55a785d
+
+HTTP/2.0 204 No Content
+Connection: close
+Cache-Control: no-cache
+Client-Request-Id: 0dc213ab-3a69-4424-9418-5bc9d4713e56
+Date: Thu, 12 Nov 2026 13:10:25 GMT
+Request-Id: 0dc213ab-3a69-4424-9418-5bc9d4713e56
+Strict-Transport-Security: max-age=31536000
+X-Ms-Ags-Diagnostic: {"ServerInfo":{"DataCenter":"Central US","Slice":"E","Ring":"4","ScaleUnit":"005","RoleInstance":"DS3PEPF0001C271"}}
+X-Ms-Resource-Unit: 1
+
+
+============================= End AzureAD Response ============================: timestamp=2026-11-12T13:10:26.015Z

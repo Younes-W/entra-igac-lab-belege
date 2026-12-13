@@ -1,0 +1,112 @@
+Resource:   12-assignment-policy
+Provider:   azuread
+Account:    lab-lp
+Command:    plan
+Expected:   Check after apply. Expected: no changes for both policies.
+Debug:      true
+Time (UTC): 2026-11-12T11:33:13Z
+Commit:     3a8bbb9c70ecb0c2ff57a862bb5e47b6e32ff3e2
+Run:        https://github.com/Younes-W/entra-igac-lab/actions/runs/43210101379
+terragrunt version v1.2.1
+======================================== init
+11:33:26.025 INFO   Downloading OpenTofu/Terraform configurations from /home/runner/work/entra-igac-lab/entra-igac-lab/infra/catalog/units/12-assignment-policy/azuread into ./.terragrunt-cache/Mh-x5iSIJaCcKlZGUVu-CtJNKX4/MN2BA3ceNk0wFdMqSn3_frcLBKo
+11:33:26.076 STDOUT tofu: Initializing the backend...
+11:33:27.890 STDOUT tofu: Successfully configured the backend "azurerm"! OpenTofu will automatically
+11:33:27.890 STDOUT tofu: use this backend unless the backend configuration changes.
+11:33:28.191 STDOUT tofu: Initializing provider plugins...
+11:33:28.191 STDOUT tofu: - Reusing previous version of hashicorp/azuread from the dependency lock file
+11:33:28.601 STDOUT tofu: - Installing hashicorp/azuread v3.10.0 to the shared cache directory...
+11:33:29.539 STDOUT tofu: - Installed hashicorp/azuread v3.10.0 (signed, key ID 0C0AF313E5FD9F80)
+11:33:29.539 STDOUT tofu: - Using hashicorp/azuread v3.10.0 from the shared cache directory
+11:33:29.540 STDOUT tofu: Providers are signed by their developers.
+11:33:29.540 STDOUT tofu: If you'd like to know more about provider signing, you can read about it here:
+11:33:29.540 STDOUT tofu: https://opentofu.org/docs/cli/plugins/signing/
+11:33:29.540 STDOUT tofu: OpenTofu has been successfully initialized!
+11:33:29.540 STDOUT tofu: You may now begin working with OpenTofu. Try running "tofu plan" to see
+11:33:29.540 STDOUT tofu: any changes that are required for your infrastructure. All OpenTofu commands
+11:33:29.540 STDOUT tofu: should now work.
+11:33:29.540 STDOUT tofu: If you ever set or change modules or backend configuration for OpenTofu,
+11:33:29.540 STDOUT tofu: rerun this command to reinitialize your working directory. If you forget, other
+11:33:29.540 STDOUT tofu: commands will detect it and remind you to do so if necessary.
+======================================== versions
+OpenTofu v1.13.2
+on linux_amd64
++ provider registry.opentofu.org/hashicorp/azuread v3.10.0
+======================================== plan
+11:33:37.047 STDOUT tofu: Acquiring state lock. This may take a few moments...
+11:33:38.292 STDOUT tofu: azuread_access_package_assignment_policy.direct: Refreshing state... [id=e6a4d516-76f5-45ee-8cfe-27b71780d21a]
+11:33:38.292 STDOUT tofu: azuread_access_package_assignment_policy.this: Refreshing state... [id=03b8c2af-6ca8-4b3f-a077-82fc7b7983f4]
+11:33:39.077 STDOUT tofu: No changes. Your infrastructure matches the configuration.
+11:33:39.478 STDOUT tofu: Releasing state lock. This may take a few moments...
+======================================== outcome
+Outcome:    success
+======================================== debug log
+2026-11-12T11:33:37.605Z [WARN]  ValidateProviderConfig from "registry.opentofu.org/hashicorp/azuread" changed the config value, but that value is unused
+2026-11-12T11:33:38.294Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 11:33:38 [DEBUG] ============================ Begin AzureAD Request ============================
+Request ID: 8cae5a01-30b8-6db8-819c-738e68ef0aea
+
+GET /beta/identityGovernance/entitlementManagement/accessPackageAssignmentPolicies/e6a4d516-76f5-45ee-8cfe-27b71780d21a HTTP/1.1
+Host: graph.microsoft.com
+User-Agent: HashiCorp Terraform/1.13.0 (+https://www.terraform.io) Terraform Plugin SDK/2.40.1 terraform-provider-azuread/dev HashiCorp/go-azure-sdk (Go-http-Client/1.1 MicrosoftGraph-entitlementmanagementaccesspackageassignmentpolicy/beta) pid-222c6c49-1b0a-5959-a213-6608f9eb8820
+Accept: application/json; charset=utf-8; IEEE754Compatible=false
+Content-Type: application/json; charset=utf-8
+Odata-Maxversion: 4.0
+Odata-Version: 4.0
+Accept-Encoding: gzip
+
+
+============================= End AzureAD Request =============================: timestamp=2026-11-12T11:33:38.293Z
+2026-11-12T11:33:38.294Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 11:33:38 [DEBUG] ============================ Begin AzureAD Request ============================
+Request ID: bb8fd2d5-8995-7123-e22b-50b4db6fb985
+
+GET /beta/identityGovernance/entitlementManagement/accessPackageAssignmentPolicies/03b8c2af-6ca8-4b3f-a077-82fc7b7983f4 HTTP/1.1
+Host: graph.microsoft.com
+User-Agent: HashiCorp Terraform/1.13.0 (+https://www.terraform.io) Terraform Plugin SDK/2.40.1 terraform-provider-azuread/dev HashiCorp/go-azure-sdk (Go-http-Client/1.1 MicrosoftGraph-entitlementmanagementaccesspackageassignmentpolicy/beta) pid-222c6c49-1b0a-5959-a213-6608f9eb8820
+Accept: application/json; charset=utf-8; IEEE754Compatible=false
+Content-Type: application/json; charset=utf-8
+Odata-Maxversion: 4.0
+Odata-Version: 4.0
+Accept-Encoding: gzip
+
+
+============================= End AzureAD Request =============================: timestamp=2026-11-12T11:33:38.294Z
+2026-11-12T11:33:39.027Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 11:33:39 [DEBUG] ============================ Begin AzureAD Response ===========================
+GET https://graph.microsoft.com/beta/identityGovernance/entitlementManagement/accessPackageAssignmentPolicies/e6a4d516-76f5-45ee-8cfe-27b71780d21a
+Request ID: 8cae5a01-30b8-6db8-819c-738e68ef0aea
+
+HTTP/2.0 200 OK
+Cache-Control: private
+Client-Request-Id: 1da74416-4a4c-41aa-8130-3156610b8a51
+Content-Type: application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8
+Date: Thu, 12 Nov 2026 11:33:38 GMT
+Deprecation: Wed, 01 Mar 2023 23:59:59 GMT
+Odata-Version: 4.0
+Request-Id: 1da74416-4a4c-41aa-8130-3156610b8a51
+Strict-Transport-Security: max-age=31536000
+Sunset: Sat, 01 Mar 2025 23:59:59 GMT
+Vary: Accept-Encoding
+X-Ms-Ags-Diagnostic: {"ServerInfo":{"DataCenter":"West US","Slice":"E","Ring":"4","ScaleUnit":"003","RoleInstance":"SJ1PEPF00001C47"}}
+
+{"@odata.context":"https://graph.microsoft.com/beta/$metadata#identityGovernance/entitlementManagement/accessPackageAssignmentPolicies/$entity","id":"e6a4d516-76f5-45ee-8cfe-27b71780d21a","displayName":"IGAC Lab Direct Assignment Policy","description":"Policy for administrator direct assignments managed by OpenTofu","createdDateTime":"2026-11-12T11:31:14.563Z","createdBy":"app-igac-lab-tf-least-priv","modifiedBy":"app-igac-lab-tf-least-priv","canExtend":false,"durationInDays":0,"expirationDateTime":null,"accessPackageId":"21d188d5-0e76-493c-8c2a-42c7765b3019","modifiedDateTime":"2026-11-12T11:31:14.58Z","accessReviewSettings":null,"questions":[],"accessPackageNotificationSettings":{"isAssignmentNotificationDisabled":false},"verifiableCredentialSettings":{"credentialTypes":[]},"requestorSettings":{"scopeType":"NoSubjects","acceptRequests":true,"allowedRequestors":[]},"requestApprovalSettings":{"isApprovalRequired":false,"isApprovalRequiredForExtension":false,"isRequestorJustificationRequired":false,"approvalMode":"NoApproval","approvalStages":[]},"customExtensionHandlers":[],"customExtensionStageSettings":[]}
+============================= End AzureAD Response ============================: timestamp=2026-11-12T11:33:39.027Z
+2026-11-12T11:33:39.034Z [WARN]  Provider "provider[\"registry.opentofu.org/hashicorp/azuread\"]" produced an invalid plan for azuread_access_package_assignment_policy.direct, but we are tolerating it because it is using the legacy plugin SDK.
+2026-11-12T11:33:39.065Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 11:33:39 [DEBUG] ============================ Begin AzureAD Response ===========================
+GET https://graph.microsoft.com/beta/identityGovernance/entitlementManagement/accessPackageAssignmentPolicies/03b8c2af-6ca8-4b3f-a077-82fc7b7983f4
+Request ID: bb8fd2d5-8995-7123-e22b-50b4db6fb985
+
+HTTP/2.0 200 OK
+Cache-Control: private
+Client-Request-Id: db393d65-369d-4603-b7c0-c395d97bef97
+Content-Type: application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8
+Date: Thu, 12 Nov 2026 11:33:38 GMT
+Deprecation: Wed, 01 Mar 2023 23:59:59 GMT
+Odata-Version: 4.0
+Request-Id: db393d65-369d-4603-b7c0-c395d97bef97
+Strict-Transport-Security: max-age=31536000
+Sunset: Sat, 01 Mar 2025 23:59:59 GMT
+Vary: Accept-Encoding
+X-Ms-Ags-Diagnostic: {"ServerInfo":{"DataCenter":"West US","Slice":"E","Ring":"4","ScaleUnit":"003","RoleInstance":"SJ1PEPF00000D04"}}
+
+{"@odata.context":"https://graph.microsoft.com/beta/$metadata#identityGovernance/entitlementManagement/accessPackageAssignmentPolicies/$entity","id":"03b8c2af-6ca8-4b3f-a077-82fc7b7983f4","displayName":"IGAC Lab Assignment Policy","description":"Assignment policy for the connected organization managed by OpenTofu","createdDateTime":"2026-11-11T11:51:50.487Z","createdBy":"app-igac-lab-tf-least-priv","modifiedBy":"app-igac-lab-tf-least-priv","canExtend":false,"durationInDays":90,"expirationDateTime":null,"accessPackageId":"21d188d5-0e76-493c-8c2a-42c7765b3019","modifiedDateTime":"2026-11-11T11:51:50.5Z","accessReviewSettings":null,"questions":[],"accessPackageNotificationSettings":{"isAssignmentNotificationDisabled":false},"verifiableCredentialSettings":{"credentialTypes":[]},"requestorSettings":{"scopeType":"SpecificConnectedOrganizationSubjects","acceptRequests":true,"allowedRequestors":[{"@odata.type":"#microsoft.graph.connectedOrganizationMembers","isBackup":false,"id":"20b214bb-2441-44cd-88d6-f27cd4a3f3b0","description":"IGAC Lab Connected Organization"}]},"requestApprovalSettings":{"isApprovalRequired":false,"isApprovalRequiredForExtension":false,"isRequestorJustificationRequired":false,"approvalMode":"NoApproval","approvalStages":[]},"customExtensionHandlers":[],"customExtensionStageSettings":[]}
+============================= End AzureAD Response ============================: timestamp=2026-11-12T11:33:39.064Z
+2026-11-12T11:33:39.072Z [WARN]  Provider "provider[\"registry.opentofu.org/hashicorp/azuread\"]" produced an invalid plan for azuread_access_package_assignment_policy.this, but we are tolerating it because it is using the legacy plugin SDK.

@@ -1,0 +1,17 @@
+Resource:   13-access-package-assignment
+Provider:   azuread
+Account:    lab
+Command:    plan
+Expected:   G1 proof setup: adminAdd for the user from unit 05 via direct policy from unit 12 (e6a4d516). Privileged, because B13 showed Least-Privilege cannot read the request. Expected: 1 to add.
+Debug:      true
+Time (UTC): 2026-11-12T11:34:07Z
+Commit:     b4f9191570bd57e78bdf17b289f5833b12989cf2
+Run:        https://github.com/Younes-W/entra-igac-lab/actions/runs/43210236405
+terragrunt version v1.2.1
+======================================== init
+11:34:13.061 INFO   TIP (debugging-docs): For help troubleshooting errors, visit https://docs.terragrunt.com/troubleshooting/debugging
+11:34:13.061 ERROR  You attempted to run terragrunt in a folder that does not contain a terragrunt.hcl file. Please add a terragrunt.hcl file and try again.
+
+Path: "/home/runner/work/entra-igac-lab/entra-igac-lab/infra/catalog/units/13-access-package-assignment/azuread/terragrunt.hcl"
+======================================== outcome
+Outcome:    failure (init)

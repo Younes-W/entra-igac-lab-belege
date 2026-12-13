@@ -1,0 +1,929 @@
+Resource:   13-access-package-assignment
+Provider:   msgraph
+Account:    lab-lp
+Command:    apply
+Expected:   Rerun after manual cleanup (assignment removed, orphaned policy deleted in portal). Policy and adminAdd POST succeed as before; read-back GET of the request likely returns 403/404 and is retried until the 5m timeout. Debug log should show the status code.
+Debug:      true
+Time (UTC): 2026-11-11T12:50:05Z
+Commit:     3461089cd696accb4f2cf865688bf29849a42224
+Run:        https://github.com/Younes-W/entra-igac-lab/actions/runs/43023737916
+terragrunt version v1.2.1
+======================================== init
+12:50:14.624 INFO   Downloading OpenTofu/Terraform configurations from /home/runner/work/entra-igac-lab/entra-igac-lab/infra/catalog/units/13-access-package-assignment/msgraph into ./.terragrunt-cache/YFyskRUuSeVwcyrlSDiMvht5rSk/FNOVrkxqnTeXOeAaEOOfiwcGYYA
+12:50:14.662 STDOUT tofu: Initializing the backend...
+12:50:15.861 STDOUT tofu: Successfully configured the backend "azurerm"! OpenTofu will automatically
+12:50:15.861 STDOUT tofu: use this backend unless the backend configuration changes.
+12:50:16.104 STDOUT tofu: Initializing provider plugins...
+12:50:16.104 STDOUT tofu: - Reusing previous version of microsoft/msgraph from the dependency lock file
+12:50:16.116 STDOUT tofu: - Detected previously-installed microsoft/msgraph v0.6.0 in the shared cache directory
+12:50:16.116 STDOUT tofu: - Using microsoft/msgraph v0.6.0 from the shared cache directory
+12:50:16.117 STDOUT tofu: OpenTofu has been successfully initialized!
+12:50:16.117 STDOUT tofu: You may now begin working with OpenTofu. Try running "tofu plan" to see
+12:50:16.117 STDOUT tofu: any changes that are required for your infrastructure. All OpenTofu commands
+12:50:16.117 STDOUT tofu: should now work.
+12:50:16.117 STDOUT tofu: If you ever set or change modules or backend configuration for OpenTofu,
+12:50:16.117 STDOUT tofu: rerun this command to reinitialize your working directory. If you forget, other
+12:50:16.117 STDOUT tofu: commands will detect it and remind you to do so if necessary.
+======================================== versions
+OpenTofu v1.13.2
+on linux_amd64
++ provider registry.opentofu.org/microsoft/msgraph v0.6.0
+======================================== apply
+2026-11-11T12:50:17.835Z [INFO]  OpenTofu version: 1.13.2
+2026-11-11T12:50:17.835Z [DEBUG] This is an official build of OpenTofu
+2026-11-11T12:50:17.836Z [DEBUG] using github.com/hashicorp/go-getter v1.8.8
+2026-11-11T12:50:17.836Z [DEBUG] using github.com/hashicorp/hcl v1.0.1-vault-7
+2026-11-11T12:50:17.836Z [DEBUG] using github.com/opentofu/hcl/v2 v2.20.2-0.20260427110253-11bc5ebf0f63
+2026-11-11T12:50:17.836Z [DEBUG] using github.com/opentofu/registry-address/v2 v2.0.0-20260307135325-45f3562374e4
+2026-11-11T12:50:17.836Z [DEBUG] using github.com/opentofu/svchost v0.0.0-20260410171206-1a42986aa3f4
+2026-11-11T12:50:17.836Z [DEBUG] using github.com/zclconf/go-cty v1.19.0
+2026-11-11T12:50:17.836Z [INFO]  Go runtime version: go1.27.3
+2026-11-11T12:50:17.836Z [INFO]  CLI args: []string{"tofu", "output", "-json"}
+2026-11-11T12:50:17.836Z [DEBUG] Attempting to open CLI config file: /home/runner/.config/opentofu/tofurc
+2026-11-11T12:50:17.836Z [DEBUG] File doesn't exist, but doesn't need to. Ignoring.
+2026-11-11T12:50:17.838Z [DEBUG] ignoring non-existing provider search directory terraform.d/plugins
+2026-11-11T12:50:17.838Z [DEBUG] ignoring non-existing provider search directory /home/runner/.terraform.d/plugins
+2026-11-11T12:50:17.838Z [DEBUG] ignoring non-existing provider search directory /home/runner/.local/share/terraform/plugins
+2026-11-11T12:50:17.838Z [DEBUG] ignoring non-existing provider search directory /usr/local/share/terraform/plugins
+2026-11-11T12:50:17.838Z [DEBUG] ignoring non-existing provider search directory /usr/share/terraform/plugins
+2026-11-11T12:50:17.838Z [DEBUG] Found the config directory: /home/runner/.config/opentofu
+2026-11-11T12:50:17.945Z [INFO]  OpenTofu version: 1.13.2
+2026-11-11T12:50:17.945Z [DEBUG] This is an official build of OpenTofu
+2026-11-11T12:50:17.945Z [DEBUG] using github.com/hashicorp/go-getter v1.8.8
+2026-11-11T12:50:17.945Z [DEBUG] using github.com/hashicorp/hcl v1.0.1-vault-7
+2026-11-11T12:50:17.945Z [DEBUG] using github.com/opentofu/hcl/v2 v2.20.2-0.20260427110253-11bc5ebf0f63
+2026-11-11T12:50:17.945Z [DEBUG] using github.com/opentofu/registry-address/v2 v2.0.0-20260307135325-45f3562374e4
+2026-11-11T12:50:17.945Z [DEBUG] using github.com/opentofu/svchost v0.0.0-20260410171206-1a42986aa3f4
+2026-11-11T12:50:17.945Z [DEBUG] using github.com/zclconf/go-cty v1.19.0
+2026-11-11T12:50:17.945Z [INFO]  Go runtime version: go1.27.3
+2026-11-11T12:50:17.945Z [INFO]  CLI args: []string{"tofu", "output", "-json"}
+2026-11-11T12:50:17.945Z [DEBUG] Attempting to open CLI config file: /home/runner/.config/opentofu/tofurc
+2026-11-11T12:50:17.945Z [DEBUG] File doesn't exist, but doesn't need to. Ignoring.
+2026-11-11T12:50:17.950Z [DEBUG] ignoring non-existing provider search directory terraform.d/plugins
+2026-11-11T12:50:17.950Z [DEBUG] ignoring non-existing provider search directory /home/runner/.terraform.d/plugins
+2026-11-11T12:50:17.950Z [DEBUG] ignoring non-existing provider search directory /home/runner/.local/share/terraform/plugins
+2026-11-11T12:50:17.950Z [DEBUG] ignoring non-existing provider search directory /usr/local/share/terraform/plugins
+2026-11-11T12:50:17.950Z [DEBUG] ignoring non-existing provider search directory /usr/share/terraform/plugins
+2026-11-11T12:50:17.950Z [DEBUG] Found the config directory: /home/runner/.config/opentofu
+2026-11-11T12:50:18.011Z [DEBUG] Selected Azure auth method: OpenID Connect Auth
+2026-11-11T12:50:18.012Z [DEBUG] checking for provisioner in "."
+2026-11-11T12:50:18.012Z [DEBUG] checking for provisioner in "/home/runner/.local/share/aquaproj-aqua/pkgs/github_release/github.com/opentofu/opentofu/v1.13.2/tofu_1.13.2_linux_amd64.tar.gz"
+2026-11-11T12:50:18.109Z [DEBUG] Selected Azure auth method: OpenID Connect Auth
+2026-11-11T12:50:18.110Z [DEBUG] checking for provisioner in "."
+2026-11-11T12:50:18.110Z [DEBUG] checking for provisioner in "/home/runner/.local/share/aquaproj-aqua/pkgs/github_release/github.com/opentofu/opentofu/v1.13.2/tofu_1.13.2_linux_amd64.tar.gz"
+12:50:19.255 INFO   tofu: TF_LOG: OpenTofu version: 1.13.2
+12:50:19.255 INFO   tofu: TF_LOG: Go runtime version: go1.27.3
+12:50:19.255 INFO   tofu: TF_LOG: CLI args: []string{"tofu", "apply", "-input=false", "-auto-approve", "-no-color"}
+12:50:19.413 INFO   tofu: TF_LOG: backend/local: starting Apply operation
+12:50:20.767 STDOUT tofu: Acquiring state lock. This may take a few moments...
+12:50:20.986 INFO   tofu: TF_LOG: provider.terraform-provider-msgraph_v0.6.0: configuring server automatic mTLS: timestamp=2026-11-11T12:50:20.986Z
+12:50:21.001 INFO   tofu: TF_LOG: provider: plugin process exited: plugin=.terraform/providers/registry.opentofu.org/microsoft/msgraph/0.6.0/linux_amd64/terraform-provider-msgraph_v0.6.0 id=2446
+12:50:21.010 INFO   tofu: TF_LOG: provider.terraform-provider-msgraph_v0.6.0: configuring server automatic mTLS: timestamp=2026-11-11T12:50:21.010Z
+12:50:21.029 INFO   tofu: TF_LOG: provider: plugin process exited: plugin=.terraform/providers/registry.opentofu.org/microsoft/msgraph/0.6.0/linux_amd64/terraform-provider-msgraph_v0.6.0 id=2453
+12:50:21.030 INFO   tofu: TF_LOG: backend/local: apply calling Plan
+12:50:21.038 INFO   tofu: TF_LOG: provider.terraform-provider-msgraph_v0.6.0: configuring server automatic mTLS: timestamp=2026-11-11T12:50:21.038Z
+12:50:21.052 INFO   tofu: TF_LOG: ReferenceTransformer: reference not found: "var.policy_display_name"
+12:50:21.052 INFO   tofu: TF_LOG: ReferenceTransformer: reference not found: "var.policy_description"
+12:50:21.052 INFO   tofu: TF_LOG: ReferenceTransformer: reference not found: "var.access_package_id"
+12:50:21.059 INFO   tofu: TF_LOG: ReferenceTransformer: reference not found: "var.user_object_id"
+12:50:21.059 INFO   tofu: TF_LOG: ReferenceTransformer: reference not found: "var.access_package_id"
+12:50:21.066 INFO   tofu: TF_LOG: provider: plugin process exited: plugin=.terraform/providers/registry.opentofu.org/microsoft/msgraph/0.6.0/linux_amd64/terraform-provider-msgraph_v0.6.0 id=2461
+12:50:21.068 STDOUT tofu: OpenTofu used the selected providers to generate the following execution
+12:50:21.068 STDOUT tofu: plan. Resource actions are indicated with the following symbols:
+12:50:21.068 STDOUT tofu:   + create
+12:50:21.068 STDOUT tofu: OpenTofu will perform the following actions:
+12:50:21.068 STDOUT tofu:   # msgraph_resource.policy will be created
+12:50:21.068 STDOUT tofu:   + resource "msgraph_resource" "policy" {
+12:50:21.068 STDOUT tofu:       + api_version             = "v1.0"
+12:50:21.068 STDOUT tofu:       + body                    = {
+12:50:21.068 STDOUT tofu:           + accessPackage           = {
+12:50:21.068 STDOUT tofu:               + id = "21d188d5-0e76-493c-8c2a-42c7765b3019"
+12:50:21.068 STDOUT tofu:             }
+12:50:21.068 STDOUT tofu:           + allowedTargetScope      = "notSpecified"
+12:50:21.068 STDOUT tofu:           + description             = "Policy for administrator direct assignments managed by OpenTofu"
+12:50:21.068 STDOUT tofu:           + displayName             = "IGAC Lab Direct Assignment Policy"
+12:50:21.068 STDOUT tofu:           + expiration              = {
+12:50:21.068 STDOUT tofu:               + type = "noExpiration"
+12:50:21.068 STDOUT tofu:             }
+12:50:21.068 STDOUT tofu:           + requestApprovalSettings = {
+12:50:21.068 STDOUT tofu:               + isApprovalRequiredForAdd    = false
+12:50:21.068 STDOUT tofu:               + isApprovalRequiredForUpdate = false
+12:50:21.068 STDOUT tofu:               + stages                      = []
+12:50:21.068 STDOUT tofu:             }
+12:50:21.068 STDOUT tofu:           + requestorSettings       = {
+12:50:21.068 STDOUT tofu:               + allowCustomAssignmentSchedule          = true
+12:50:21.068 STDOUT tofu:               + enableOnBehalfRequestorsToAddAccess    = false
+12:50:21.068 STDOUT tofu:               + enableOnBehalfRequestorsToRemoveAccess = false
+12:50:21.068 STDOUT tofu:               + enableOnBehalfRequestorsToUpdateAccess = false
+12:50:21.068 STDOUT tofu:               + enableTargetsToSelfAddAccess           = false
+12:50:21.068 STDOUT tofu:               + enableTargetsToSelfRemoveAccess        = false
+12:50:21.068 STDOUT tofu:               + enableTargetsToSelfUpdateAccess        = false
+12:50:21.068 STDOUT tofu:               + onBehalfRequestors                     = []
+12:50:21.068 STDOUT tofu:             }
+12:50:21.068 STDOUT tofu:           + specificAllowedTargets  = []
+12:50:21.068 STDOUT tofu:         }
+12:50:21.068 STDOUT tofu:       + id                      = (known after apply)
+12:50:21.068 STDOUT tofu:       + ignore_missing_property = true
+12:50:21.068 STDOUT tofu:       + output                  = (known after apply)
+12:50:21.068 STDOUT tofu:       + resource_url            = (known after apply)
+12:50:21.068 STDOUT tofu:       + url                     = "identityGovernance/entitlementManagement/assignmentPolicies"
+12:50:21.068 STDOUT tofu:     }
+12:50:21.068 STDOUT tofu:   # msgraph_resource.request will be created
+12:50:21.068 STDOUT tofu:   + resource "msgraph_resource" "request" {
+12:50:21.068 STDOUT tofu:       + api_version             = "v1.0"
+12:50:21.068 STDOUT tofu:       + body                    = {
+12:50:21.068 STDOUT tofu:           + assignment  = {
+12:50:21.068 STDOUT tofu:               + accessPackageId    = "21d188d5-0e76-493c-8c2a-42c7765b3019"
+12:50:21.068 STDOUT tofu:               + assignmentPolicyId = (known after apply)
+12:50:21.068 STDOUT tofu:               + targetId           = "4fa3dad0-47cc-4d7e-ad28-e24a732cd1b8"
+12:50:21.068 STDOUT tofu:             }
+12:50:21.068 STDOUT tofu:           + requestType = "adminAdd"
+12:50:21.068 STDOUT tofu:         }
+12:50:21.068 STDOUT tofu:       + id                      = (known after apply)
+12:50:21.068 STDOUT tofu:       + ignore_missing_property = true
+12:50:21.068 STDOUT tofu:       + output                  = (known after apply)
+12:50:21.068 STDOUT tofu:       + resource_url            = (known after apply)
+12:50:21.068 STDOUT tofu:       + response_export_values  = {
+12:50:21.068 STDOUT tofu:           + "state"  = "state"
+12:50:21.068 STDOUT tofu:           + "status" = "status"
+12:50:21.068 STDOUT tofu:         }
+12:50:21.068 STDOUT tofu:       + url                     = "identityGovernance/entitlementManagement/assignmentRequests"
+12:50:21.068 STDOUT tofu:       + timeouts {
+12:50:21.068 STDOUT tofu:           + create = "5m"
+12:50:21.068 STDOUT tofu:         }
+12:50:21.068 STDOUT tofu:     }
+12:50:21.068 STDOUT tofu: Plan: 2 to add, 0 to change, 0 to destroy.
+12:50:21.068 STDOUT tofu: Changes to Outputs:
+12:50:21.068 STDOUT tofu:   + policy_id  = (known after apply)
+12:50:21.068 STDOUT tofu:   + request    = (known after apply)
+12:50:21.068 STDOUT tofu:   + request_id = (known after apply)
+12:50:21.068 INFO   tofu: TF_LOG: backend/local: apply calling Apply
+12:50:21.081 INFO   tofu: TF_LOG: provider.terraform-provider-msgraph_v0.6.0: configuring server automatic mTLS: timestamp=2026-11-11T12:50:21.081Z
+12:50:21.102 STDOUT tofu: msgraph_resource.policy: Creating...
+12:50:21.102 INFO   tofu: TF_LOG: Starting apply for msgraph_resource.policy
+12:50:21.104 INFO   tofu: TF_LOG: provider.terraform-provider-msgraph_v0.6.0: create timeout configuration not found, using provided default: @caller=github.com/hashicorp/terraform-plugin-framework-timeouts@v0.7.0/resource/timeouts/timeouts.go:139 tf_req_id=212c1bdb-0345-79eb-a0fe-680a53aac400 @module=msgraph tf_provider_addr=registry.terraform.io/microsoft/msgraph tf_resource_type=msgraph_resource tf_rpc=ApplyResourceChange timestamp=2026-11-11T12:50:21.104Z
+12:50:31.103 STDOUT tofu: msgraph_resource.policy: Still creating... [10s elapsed]
+12:50:35.218 STDOUT tofu: msgraph_resource.policy: Creation complete after 14s [id=d2252485-7f2f-4fa2-b47d-d17bd2566500]
+12:50:35.226 STDOUT tofu: msgraph_resource.request: Creating...
+12:50:35.226 INFO   tofu: TF_LOG: Starting apply for msgraph_resource.request
+12:50:45.227 STDOUT tofu: msgraph_resource.request: Still creating... [10s elapsed]
+12:50:55.231 STDOUT tofu: msgraph_resource.request: Still creating... [20s elapsed]
+12:51:05.231 STDOUT tofu: msgraph_resource.request: Still creating... [30s elapsed]
+12:51:15.235 STDOUT tofu: msgraph_resource.request: Still creating... [40s elapsed]
+12:51:25.235 STDOUT tofu: msgraph_resource.request: Still creating... [50s elapsed]
+12:51:35.238 STDOUT tofu: msgraph_resource.request: Still creating... [1m0s elapsed]
+12:51:45.239 STDOUT tofu: msgraph_resource.request: Still creating... [1m10s elapsed]
+12:51:55.242 STDOUT tofu: msgraph_resource.request: Still creating... [1m20s elapsed]
+12:52:05.246 STDOUT tofu: msgraph_resource.request: Still creating... [1m30s elapsed]
+12:52:15.246 STDOUT tofu: msgraph_resource.request: Still creating... [1m40s elapsed]
+12:52:25.246 STDOUT tofu: msgraph_resource.request: Still creating... [1m50s elapsed]
+12:52:35.249 STDOUT tofu: msgraph_resource.request: Still creating... [2m0s elapsed]
+12:52:45.251 STDOUT tofu: msgraph_resource.request: Still creating... [2m10s elapsed]
+12:52:55.255 STDOUT tofu: msgraph_resource.request: Still creating... [2m20s elapsed]
+12:53:05.257 STDOUT tofu: msgraph_resource.request: Still creating... [2m30s elapsed]
+12:53:15.257 STDOUT tofu: msgraph_resource.request: Still creating... [2m40s elapsed]
+12:53:25.260 STDOUT tofu: msgraph_resource.request: Still creating... [2m50s elapsed]
+12:53:35.264 STDOUT tofu: msgraph_resource.request: Still creating... [3m0s elapsed]
+12:53:45.264 STDOUT tofu: msgraph_resource.request: Still creating... [3m10s elapsed]
+12:53:55.265 STDOUT tofu: msgraph_resource.request: Still creating... [3m20s elapsed]
+12:54:05.268 STDOUT tofu: msgraph_resource.request: Still creating... [3m30s elapsed]
+12:54:15.272 STDOUT tofu: msgraph_resource.request: Still creating... [3m40s elapsed]
+12:54:25.272 STDOUT tofu: msgraph_resource.request: Still creating... [3m50s elapsed]
+12:54:35.275 STDOUT tofu: msgraph_resource.request: Still creating... [4m0s elapsed]
+12:54:45.279 STDOUT tofu: msgraph_resource.request: Still creating... [4m10s elapsed]
+12:54:55.282 STDOUT tofu: msgraph_resource.request: Still creating... [4m20s elapsed]
+12:55:05.285 STDOUT tofu: msgraph_resource.request: Still creating... [4m30s elapsed]
+12:55:15.289 STDOUT tofu: msgraph_resource.request: Still creating... [4m40s elapsed]
+12:55:25.291 STDOUT tofu: msgraph_resource.request: Still creating... [4m50s elapsed]
+12:55:35.230 ERROR  tofu: TF_LOG: provider.terraform-provider-msgraph_v0.6.0: Response contains error diagnostic: @caller=github.com/hashicorp/terraform-plugin-go@v0.31.0/tfprotov6/internal/diag/diagnostics.go:58 @module=sdk.proto diagnostic_severity=ERROR diagnostic_summary=Error tf_provider_addr=registry.terraform.io/microsoft/msgraph tf_req_id=95d893d6-7616-d17d-e574-3282152641d4 tf_resource_type=msgraph_resource diagnostic_detail="waiting for creation of identityGovernance/entitlementManagement/assignmentRequests: context deadline exceeded" tf_proto_version=6.11 tf_rpc=ApplyResourceChange timestamp=2026-11-11T12:55:35.229Z
+12:55:35.834 ERROR  tofu: TF_LOG: vertex "msgraph_resource.request" error: Error
+12:55:36.073 STDERR tofu: Error: Error
+12:55:36.073 STDERR tofu:   with msgraph_resource.request,
+12:55:36.073 STDERR tofu:   on main.tf line 32, in resource "msgraph_resource" "request":
+12:55:36.073 STDERR tofu:   32: resource "msgraph_resource" "request" {
+12:55:36.073 STDERR tofu: waiting for creation of
+12:55:36.073 STDERR tofu: identityGovernance/entitlementManagement/assignmentRequests: context deadline
+12:55:36.073 STDERR tofu: exceeded
+12:55:36.473 STDOUT tofu: Releasing state lock. This may take a few moments...
+12:55:36.549 INFO   tofu: TF_LOG: provider: plugin process exited: plugin=.terraform/providers/registry.opentofu.org/microsoft/msgraph/0.6.0/linux_amd64/terraform-provider-msgraph_v0.6.0 id=2469
+12:55:36.639 WARN   Encountered retryable error: default
+Attempt 1 of 3. Waiting 5 second(s) before retrying...
+12:55:41.671 INFO   tofu: TF_LOG: OpenTofu version: 1.13.2
+12:55:41.671 INFO   tofu: TF_LOG: Go runtime version: go1.27.3
+12:55:41.671 INFO   tofu: TF_LOG: CLI args: []string{"tofu", "apply", "-input=false", "-auto-approve", "-no-color"}
+12:55:41.874 INFO   tofu: TF_LOG: backend/local: starting Apply operation
+12:55:43.315 STDOUT tofu: Acquiring state lock. This may take a few moments...
+12:55:43.531 INFO   tofu: TF_LOG: provider.terraform-provider-msgraph_v0.6.0: configuring server automatic mTLS: timestamp=2026-11-11T12:55:43.531Z
+12:55:43.551 INFO   tofu: TF_LOG: provider: plugin process exited: plugin=.terraform/providers/registry.opentofu.org/microsoft/msgraph/0.6.0/linux_amd64/terraform-provider-msgraph_v0.6.0 id=2586
+12:55:43.560 INFO   tofu: TF_LOG: provider.terraform-provider-msgraph_v0.6.0: configuring server automatic mTLS: timestamp=2026-11-11T12:55:43.560Z
+12:55:43.579 INFO   tofu: TF_LOG: provider: plugin process exited: plugin=.terraform/providers/registry.opentofu.org/microsoft/msgraph/0.6.0/linux_amd64/terraform-provider-msgraph_v0.6.0 id=2595
+12:55:43.579 INFO   tofu: TF_LOG: backend/local: apply calling Plan
+12:55:43.588 INFO   tofu: TF_LOG: provider.terraform-provider-msgraph_v0.6.0: configuring server automatic mTLS: timestamp=2026-11-11T12:55:43.588Z
+12:55:43.603 INFO   tofu: TF_LOG: ReferenceTransformer: reference not found: "var.policy_display_name"
+12:55:43.603 INFO   tofu: TF_LOG: ReferenceTransformer: reference not found: "var.policy_description"
+12:55:43.603 INFO   tofu: TF_LOG: ReferenceTransformer: reference not found: "var.access_package_id"
+12:55:43.605 STDOUT tofu: msgraph_resource.policy: Refreshing state... [id=d2252485-7f2f-4fa2-b47d-d17bd2566500]
+12:55:43.607 INFO   tofu: TF_LOG: provider.terraform-provider-msgraph_v0.6.0: read timeout configuration not found, using provided default: tf_resource_type=msgraph_resource tf_provider_addr=registry.terraform.io/microsoft/msgraph tf_rpc=ReadResource @caller=github.com/hashicorp/terraform-plugin-framework-timeouts@v0.7.0/resource/timeouts/timeouts.go:139 @module=msgraph tf_req_id=f101050a-295f-fc4d-2c32-ca198d80d667 timestamp=2026-11-11T12:55:43.606Z
+12:55:44.377 INFO   tofu: TF_LOG: ReferenceTransformer: reference not found: "var.user_object_id"
+12:55:44.377 INFO   tofu: TF_LOG: ReferenceTransformer: reference not found: "var.access_package_id"
+12:55:44.387 INFO   tofu: TF_LOG: provider: plugin process exited: plugin=.terraform/providers/registry.opentofu.org/microsoft/msgraph/0.6.0/linux_amd64/terraform-provider-msgraph_v0.6.0 id=2602
+12:55:44.389 STDOUT tofu: OpenTofu used the selected providers to generate the following execution
+12:55:44.389 STDOUT tofu: plan. Resource actions are indicated with the following symbols:
+12:55:44.389 STDOUT tofu:   + create
+12:55:44.389 STDOUT tofu: OpenTofu will perform the following actions:
+12:55:44.389 STDOUT tofu:   # msgraph_resource.request will be created
+12:55:44.389 STDOUT tofu:   + resource "msgraph_resource" "request" {
+12:55:44.389 STDOUT tofu:       + api_version             = "v1.0"
+12:55:44.389 STDOUT tofu:       + body                    = {
+12:55:44.389 STDOUT tofu:           + assignment  = {
+12:55:44.389 STDOUT tofu:               + accessPackageId    = "21d188d5-0e76-493c-8c2a-42c7765b3019"
+12:55:44.389 STDOUT tofu:               + assignmentPolicyId = "d2252485-7f2f-4fa2-b47d-d17bd2566500"
+12:55:44.389 STDOUT tofu:               + targetId           = "4fa3dad0-47cc-4d7e-ad28-e24a732cd1b8"
+12:55:44.389 STDOUT tofu:             }
+12:55:44.389 STDOUT tofu:           + requestType = "adminAdd"
+12:55:44.389 STDOUT tofu:         }
+12:55:44.389 STDOUT tofu:       + id                      = (known after apply)
+12:55:44.389 STDOUT tofu:       + ignore_missing_property = true
+12:55:44.389 STDOUT tofu:       + output                  = (known after apply)
+12:55:44.389 STDOUT tofu:       + resource_url            = (known after apply)
+12:55:44.389 STDOUT tofu:       + response_export_values  = {
+12:55:44.389 STDOUT tofu:           + "state"  = "state"
+12:55:44.389 STDOUT tofu:           + "status" = "status"
+12:55:44.389 STDOUT tofu:         }
+12:55:44.389 STDOUT tofu:       + url                     = "identityGovernance/entitlementManagement/assignmentRequests"
+12:55:44.389 STDOUT tofu:       + timeouts {
+12:55:44.389 STDOUT tofu:           + create = "5m"
+12:55:44.389 STDOUT tofu:         }
+12:55:44.389 STDOUT tofu:     }
+12:55:44.389 STDOUT tofu: Plan: 1 to add, 0 to change, 0 to destroy.
+12:55:44.389 STDOUT tofu: Changes to Outputs:
+12:55:44.389 STDOUT tofu:   + request    = (known after apply)
+12:55:44.389 STDOUT tofu:   + request_id = (known after apply)
+12:55:44.389 INFO   tofu: TF_LOG: backend/local: apply calling Apply
+12:55:44.401 INFO   tofu: TF_LOG: provider.terraform-provider-msgraph_v0.6.0: configuring server automatic mTLS: timestamp=2026-11-11T12:55:44.401Z
+12:55:44.421 STDOUT tofu: msgraph_resource.request: Creating...
+12:55:44.421 INFO   tofu: TF_LOG: Starting apply for msgraph_resource.request
+12:55:46.060 ERROR  tofu: TF_LOG: provider.terraform-provider-msgraph_v0.6.0: Response contains error diagnostic:
+12:55:46.060 STDERR tofu:   diagnostic_detail=
+12:55:46.060 STDERR tofu:   | POST https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/assignmentRequests
+12:55:46.060 STDERR tofu:   | --------------------------------------------------------------------------------
+12:55:46.060 STDERR tofu:   | RESPONSE 409: 409 Conflict
+12:55:46.060 STDERR tofu:   | ERROR CODE: InvalidRequestExistingGrant
+12:55:46.060 STDERR tofu:   | --------------------------------------------------------------------------------
+12:55:46.060 STDERR tofu:   | {
+12:55:46.060 STDERR tofu:   |   "error": {
+12:55:46.060 STDERR tofu:   |     "code": "InvalidRequestExistingGrant",
+12:55:46.060 STDERR tofu:   |     "message": "There is already an existing access package assignment with id: 067e7de9-39d6-4e5d-9c95-e6456be7f05b",
+12:55:46.060 STDERR tofu:   |     "details": [],
+12:55:46.061 STDERR tofu:   |     "innerError": {
+12:55:46.061 STDERR tofu:   |       "date": "2026-11-11T12:55:46",
+12:55:46.061 STDERR tofu:   |       "request-id": "cc0bf1c9-2704-4afe-90d6-23d30d551b72",
+12:55:46.061 STDERR tofu:   |       "client-request-id": "cc0bf1c9-2704-4afe-90d6-23d30d551b72"
+12:55:46.061 STDERR tofu:   |     }
+12:55:46.061 STDERR tofu:   |   }
+12:55:46.061 STDERR tofu:   | }
+12:55:46.061 STDERR tofu:   | --------------------------------------------------------------------------------
+12:55:46.061 STDERR tofu:    tf_proto_version=6.11 tf_resource_type=msgraph_resource tf_rpc=ApplyResourceChange @caller=github.com/hashicorp/terraform-plugin-go@v0.31.0/tfprotov6/internal/diag/diagnostics.go:58 @module=sdk.proto diagnostic_severity=ERROR diagnostic_summary="Failed to create resource" tf_provider_addr=registry.terraform.io/microsoft/msgraph tf_req_id=b9c1a186-21db-a394-c681-a1a7c1c8c177 timestamp=2026-11-11T12:55:46.060Z
+12:55:46.061 ERROR  tofu: TF_LOG: vertex "msgraph_resource.request" error: Failed to create resource
+12:55:46.061 STDERR tofu: Error: Failed to create resource
+12:55:46.061 STDERR tofu:   with msgraph_resource.request,
+12:55:46.061 STDERR tofu:   on main.tf line 32, in resource "msgraph_resource" "request":
+12:55:46.061 STDERR tofu:   32: resource "msgraph_resource" "request" {
+12:55:46.061 STDERR tofu: POST
+12:55:46.061 STDERR tofu: https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/assignmentRequests
+12:55:46.061 STDERR tofu: --------------------------------------------------------------------------------
+12:55:46.061 STDERR tofu: RESPONSE 409: 409 Conflict
+12:55:46.061 STDERR tofu: ERROR CODE: InvalidRequestExistingGrant
+12:55:46.061 STDERR tofu: --------------------------------------------------------------------------------
+12:55:46.061 STDERR tofu: {
+12:55:46.061 STDERR tofu:   "error": {
+12:55:46.061 STDERR tofu:     "code": "InvalidRequestExistingGrant",
+12:55:46.061 STDERR tofu:     "message": "There is already an existing access package assignment with id: 067e7de9-39d6-4e5d-9c95-e6456be7f05b",
+12:55:46.061 STDERR tofu:     "details": [],
+12:55:46.061 STDERR tofu:     "innerError": {
+12:55:46.061 STDERR tofu:       "date": "2026-11-11T12:55:46",
+12:55:46.061 STDERR tofu:       "request-id": "cc0bf1c9-2704-4afe-90d6-23d30d551b72",
+12:55:46.061 STDERR tofu:       "client-request-id": "cc0bf1c9-2704-4afe-90d6-23d30d551b72"
+12:55:46.061 STDERR tofu:     }
+12:55:46.061 STDERR tofu:   }
+12:55:46.061 STDERR tofu: }
+12:55:46.061 STDERR tofu: --------------------------------------------------------------------------------
+12:55:46.461 STDOUT tofu: Releasing state lock. This may take a few moments...
+12:55:46.534 INFO   tofu: TF_LOG: provider: plugin process exited: plugin=.terraform/providers/registry.opentofu.org/microsoft/msgraph/0.6.0/linux_amd64/terraform-provider-msgraph_v0.6.0 id=2610
+12:55:46.589 INFO   TIP (debugging-docs): For help troubleshooting errors, visit https://docs.terragrunt.com/troubleshooting/debugging
+12:55:46.590 ERROR  error occurred:
+
+* Failed to execute "tofu apply -input=false -auto-approve -no-color" in ./.terragrunt-cache/YFyskRUuSeVwcyrlSDiMvht5rSk/FNOVrkxqnTeXOeAaEOOfiwcGYYA
+  2026-11-11T12:55:41.671Z [INFO]  OpenTofu version: 1.13.2
+  2026-11-11T12:55:41.671Z [DEBUG] This is an official build of OpenTofu
+  2026-11-11T12:55:41.671Z [DEBUG] using github.com/hashicorp/go-getter v1.8.8
+  2026-11-11T12:55:41.671Z [DEBUG] using github.com/hashicorp/hcl v1.0.1-vault-7
+  2026-11-11T12:55:41.671Z [DEBUG] using github.com/opentofu/hcl/v2 v2.20.2-0.20260427110253-11bc5ebf0f63
+  2026-11-11T12:55:41.671Z [DEBUG] using github.com/opentofu/registry-address/v2 v2.0.0-20260307135325-45f3562374e4
+  2026-11-11T12:55:41.671Z [DEBUG] using github.com/opentofu/svchost v0.0.0-20260410171206-1a42986aa3f4
+  2026-11-11T12:55:41.671Z [DEBUG] using github.com/zclconf/go-cty v1.19.0
+  2026-11-11T12:55:41.671Z [INFO]  Go runtime version: go1.27.3
+  2026-11-11T12:55:41.671Z [INFO]  CLI args: []string{"tofu", "apply", "-input=false", "-auto-approve", "-no-color"}
+  2026-11-11T12:55:41.671Z [DEBUG] Attempting to open CLI config file: /home/runner/.config/opentofu/tofurc
+  2026-11-11T12:55:41.671Z [DEBUG] File doesn't exist, but doesn't need to. Ignoring.
+  2026-11-11T12:55:41.673Z [DEBUG] ignoring non-existing provider search directory terraform.d/plugins
+  2026-11-11T12:55:41.673Z [DEBUG] ignoring non-existing provider search directory /home/runner/.terraform.d/plugins
+  2026-11-11T12:55:41.673Z [DEBUG] ignoring non-existing provider search directory /home/runner/.local/share/terraform/plugins
+  2026-11-11T12:55:41.673Z [DEBUG] ignoring non-existing provider search directory /usr/local/share/terraform/plugins
+  2026-11-11T12:55:41.673Z [DEBUG] ignoring non-existing provider search directory /usr/share/terraform/plugins
+  2026-11-11T12:55:41.673Z [DEBUG] Found the config directory: /home/runner/.config/opentofu
+  2026-11-11T12:55:41.872Z [DEBUG] Selected Azure auth method: OpenID Connect Auth
+  2026-11-11T12:55:41.873Z [DEBUG] checking for provisioner in "."
+  2026-11-11T12:55:41.873Z [DEBUG] checking for provisioner in "/home/runner/.local/share/aquaproj-aqua/pkgs/github_release/github.com/opentofu/opentofu/v1.13.2/tofu_1.13.2_linux_amd64.tar.gz"
+  2026-11-11T12:55:41.874Z [INFO]  backend/local: starting Apply operation
+  2026-11-11T12:55:43.504Z [DEBUG] backend/local: Skipping interactive prompts for variables because input is disabled
+  2026-11-11T12:55:43.504Z [DEBUG] Building and walking validate graph
+  2026-11-11T12:55:43.504Z [DEBUG] ProviderTransformer: "msgraph_resource.policy" (*tofu.NodeValidatableResource) needs provider["registry.opentofu.org/microsoft/msgraph"]
+  2026-11-11T12:55:43.505Z [DEBUG] ProviderTransformer: "msgraph_resource.request" (*tofu.NodeValidatableResource) needs provider["registry.opentofu.org/microsoft/msgraph"]
+  2026-11-11T12:55:43.517Z [DEBUG] created provider logger: level=debug
+  2026-11-11T12:55:43.517Z [DEBUG] provider: configuring client automatic mTLS
+  2026-11-11T12:55:43.526Z [DEBUG] provider: starting plugin: path=.terraform/providers/registry.opentofu.org/microsoft/msgraph/0.6.0/linux_amd64/terraform-provider-msgraph_v0.6.0 args=[".terraform/providers/registry.opentofu.org/microsoft/msgraph/0.6.0/linux_amd64/terraform-provider-msgraph_v0.6.0"]
+  2026-11-11T12:55:43.527Z [DEBUG] provider: plugin started: path=.terraform/providers/registry.opentofu.org/microsoft/msgraph/0.6.0/linux_amd64/terraform-provider-msgraph_v0.6.0 pid=2586
+  2026-11-11T12:55:43.527Z [DEBUG] provider: waiting for RPC address: plugin=.terraform/providers/registry.opentofu.org/microsoft/msgraph/0.6.0/linux_amd64/terraform-provider-msgraph_v0.6.0
+  2026-11-11T12:55:43.531Z [INFO]  provider.terraform-provider-msgraph_v0.6.0: configuring server automatic mTLS: timestamp=2026-11-11T12:55:43.531Z
+  2026-11-11T12:55:43.537Z [DEBUG] provider: using plugin: version=6
+  2026-11-11T12:55:43.537Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: plugin address: address=/tmp/plugin4112155894 network=unix timestamp=2026-11-11T12:55:43.536Z
+  2026-11-11T12:55:43.547Z [DEBUG] No provider meta schema returned
+  2026-11-11T12:55:43.550Z [DEBUG] provider.stdio: received EOF, stopping recv loop: err="rpc error: code = Unavailable desc = error reading from server: EOF"
+  2026-11-11T12:55:43.551Z [INFO]  provider: plugin process exited: plugin=.terraform/providers/registry.opentofu.org/microsoft/msgraph/0.6.0/linux_amd64/terraform-provider-msgraph_v0.6.0 id=2586
+  2026-11-11T12:55:43.551Z [DEBUG] provider: plugin exited
+  2026-11-11T12:55:43.551Z [DEBUG] ReferenceTransformer: "msgraph_resource.policy" references: [var.policy_display_name var.policy_display_name (expand, reference) var.policy_description var.policy_description (expand, reference) var.access_package_id var.access_package_id (expand, reference)]
+  2026-11-11T12:55:43.551Z [DEBUG] ReferenceTransformer: "msgraph_resource.request" references: [var.user_object_id var.user_object_id (expand, reference) msgraph_resource.policy var.access_package_id var.access_package_id (expand, reference)]
+  2026-11-11T12:55:43.551Z [DEBUG] ReferenceTransformer: "var.policy_display_name" references: []
+  2026-11-11T12:55:43.551Z [DEBUG] ReferenceTransformer: "var.policy_description" references: []
+  2026-11-11T12:55:43.551Z [DEBUG] ReferenceTransformer: "output.request_id (expand)" references: [msgraph_resource.request]
+  2026-11-11T12:55:43.551Z [DEBUG] ReferenceTransformer: "output.request (expand)" references: [msgraph_resource.request]
+  2026-11-11T12:55:43.551Z [DEBUG] ReferenceTransformer: "output.policy_id (expand)" references: [msgraph_resource.policy]
+  2026-11-11T12:55:43.551Z [DEBUG] ReferenceTransformer: "var.access_package_id" references: []
+  2026-11-11T12:55:43.551Z [DEBUG] ReferenceTransformer: "var.access_package_id (expand, reference)" references: []
+  2026-11-11T12:55:43.551Z [DEBUG] ReferenceTransformer: "var.user_object_id" references: []
+  2026-11-11T12:55:43.551Z [DEBUG] ReferenceTransformer: "var.user_object_id (expand, reference)" references: []
+  2026-11-11T12:55:43.551Z [DEBUG] ReferenceTransformer: "var.policy_display_name (expand, reference)" references: []
+  2026-11-11T12:55:43.551Z [DEBUG] ReferenceTransformer: "var.policy_description (expand, reference)" references: []
+  2026-11-11T12:55:43.551Z [DEBUG] ReferenceTransformer: "provider[\"registry.opentofu.org/microsoft/msgraph\"]" references: []
+  2026-11-11T12:55:43.552Z [DEBUG] Starting graph walk: walkValidate
+  2026-11-11T12:55:43.552Z [DEBUG] created provider logger: level=debug
+  2026-11-11T12:55:43.552Z [DEBUG] provider: configuring client automatic mTLS
+  2026-11-11T12:55:43.556Z [DEBUG] provider: starting plugin: path=.terraform/providers/registry.opentofu.org/microsoft/msgraph/0.6.0/linux_amd64/terraform-provider-msgraph_v0.6.0 args=[".terraform/providers/registry.opentofu.org/microsoft/msgraph/0.6.0/linux_amd64/terraform-provider-msgraph_v0.6.0"]
+  2026-11-11T12:55:43.557Z [DEBUG] provider: plugin started: path=.terraform/providers/registry.opentofu.org/microsoft/msgraph/0.6.0/linux_amd64/terraform-provider-msgraph_v0.6.0 pid=2595
+  2026-11-11T12:55:43.557Z [DEBUG] provider: waiting for RPC address: plugin=.terraform/providers/registry.opentofu.org/microsoft/msgraph/0.6.0/linux_amd64/terraform-provider-msgraph_v0.6.0
+  2026-11-11T12:55:43.560Z [INFO]  provider.terraform-provider-msgraph_v0.6.0: configuring server automatic mTLS: timestamp=2026-11-11T12:55:43.560Z
+  2026-11-11T12:55:43.566Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: plugin address: address=/tmp/plugin2258817298 network=unix timestamp=2026-11-11T12:55:43.566Z
+  2026-11-11T12:55:43.566Z [DEBUG] provider: using plugin: version=6
+  2026-11-11T12:55:43.572Z [DEBUG] skipping FixUpBlockAttrs
+  2026-11-11T12:55:43.576Z [DEBUG] skipping FixUpBlockAttrs
+  2026-11-11T12:55:43.578Z [DEBUG] provider.stdio: received EOF, stopping recv loop: err="rpc error: code = Unavailable desc = error reading from server: EOF"
+  2026-11-11T12:55:43.579Z [INFO]  provider: plugin process exited: plugin=.terraform/providers/registry.opentofu.org/microsoft/msgraph/0.6.0/linux_amd64/terraform-provider-msgraph_v0.6.0 id=2595
+  2026-11-11T12:55:43.579Z [DEBUG] provider: plugin exited
+  2026-11-11T12:55:43.579Z [INFO]  backend/local: apply calling Plan
+  2026-11-11T12:55:43.579Z [DEBUG] Building and walking plan graph for NormalMode
+  2026-11-11T12:55:43.579Z [DEBUG] ProviderTransformer: "msgraph_resource.policy (expand)" (*tofu.nodeExpandPlannableResource) needs provider["registry.opentofu.org/microsoft/msgraph"]
+  2026-11-11T12:55:43.579Z [DEBUG] ProviderTransformer: "msgraph_resource.request (expand)" (*tofu.nodeExpandPlannableResource) needs provider["registry.opentofu.org/microsoft/msgraph"]
+  2026-11-11T12:55:43.579Z [DEBUG] ReferenceTransformer: "var.policy_description" references: []
+  2026-11-11T12:55:43.579Z [DEBUG] ReferenceTransformer: "output.policy_id (expand)" references: [msgraph_resource.policy (expand)]
+  2026-11-11T12:55:43.579Z [DEBUG] ReferenceTransformer: "var.access_package_id (expand, reference)" references: []
+  2026-11-11T12:55:43.579Z [DEBUG] ReferenceTransformer: "var.user_object_id" references: []
+  2026-11-11T12:55:43.579Z [DEBUG] ReferenceTransformer: "var.user_object_id (expand, reference)" references: []
+  2026-11-11T12:55:43.579Z [DEBUG] ReferenceTransformer: "var.policy_description (expand, reference)" references: []
+  2026-11-11T12:55:43.579Z [DEBUG] ReferenceTransformer: "output.request (expand)" references: [msgraph_resource.request (expand)]
+  2026-11-11T12:55:43.579Z [DEBUG] ReferenceTransformer: "output.request_id (expand)" references: [msgraph_resource.request (expand)]
+  2026-11-11T12:55:43.579Z [DEBUG] ReferenceTransformer: "provider[\"registry.opentofu.org/microsoft/msgraph\"]" references: []
+  2026-11-11T12:55:43.579Z [DEBUG] ReferenceTransformer: "msgraph_resource.policy (expand)" references: [var.policy_display_name var.policy_display_name (expand, reference) var.policy_description var.policy_description (expand, reference) var.access_package_id (expand, reference) var.access_package_id]
+  2026-11-11T12:55:43.580Z [DEBUG] ReferenceTransformer: "msgraph_resource.request (expand)" references: [var.user_object_id var.user_object_id (expand, reference) msgraph_resource.policy (expand) var.access_package_id (expand, reference) var.access_package_id]
+  2026-11-11T12:55:43.580Z [DEBUG] ReferenceTransformer: "var.access_package_id" references: []
+  2026-11-11T12:55:43.580Z [DEBUG] ReferenceTransformer: "var.policy_display_name" references: []
+  2026-11-11T12:55:43.580Z [DEBUG] ReferenceTransformer: "var.policy_display_name (expand, reference)" references: []
+  2026-11-11T12:55:43.580Z [DEBUG] Starting graph walk: walkPlan
+  2026-11-11T12:55:43.580Z [DEBUG] created provider logger: level=debug
+  2026-11-11T12:55:43.580Z [DEBUG] provider: configuring client automatic mTLS
+  2026-11-11T12:55:43.584Z [DEBUG] provider: starting plugin: path=.terraform/providers/registry.opentofu.org/microsoft/msgraph/0.6.0/linux_amd64/terraform-provider-msgraph_v0.6.0 args=[".terraform/providers/registry.opentofu.org/microsoft/msgraph/0.6.0/linux_amd64/terraform-provider-msgraph_v0.6.0"]
+  2026-11-11T12:55:43.585Z [DEBUG] provider: plugin started: path=.terraform/providers/registry.opentofu.org/microsoft/msgraph/0.6.0/linux_amd64/terraform-provider-msgraph_v0.6.0 pid=2602
+  2026-11-11T12:55:43.585Z [DEBUG] provider: waiting for RPC address: plugin=.terraform/providers/registry.opentofu.org/microsoft/msgraph/0.6.0/linux_amd64/terraform-provider-msgraph_v0.6.0
+  2026-11-11T12:55:43.588Z [INFO]  provider.terraform-provider-msgraph_v0.6.0: configuring server automatic mTLS: timestamp=2026-11-11T12:55:43.588Z
+  2026-11-11T12:55:43.594Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: plugin address: network=unix address=/tmp/plugin1767675458 timestamp=2026-11-11T12:55:43.594Z
+  2026-11-11T12:55:43.594Z [DEBUG] provider: using plugin: version=6
+  2026-11-11T12:55:43.601Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:43 [DEBUG] building chained token credential
+  2026-11-11T12:55:43.601Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:43 [DEBUG] oidc credential or AKS Workload Identity enabled
+  2026-11-11T12:55:43.602Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:43 [DEBUG] building oidc credential
+  2026-11-11T12:55:43.602Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:43 [DEBUG] azure pipelines credential enabled
+  2026-11-11T12:55:43.602Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:43 [DEBUG] building azure pipeline credential
+  2026-11-11T12:55:43.602Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:43 [DEBUG] failed to initialize azure pipelines credential: no service connection ID specified
+  2026-11-11T12:55:43.602Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:43 [DEBUG] building client secret credential
+  2026-11-11T12:55:43.602Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:43 [DEBUG] failed to initialize client secret credential: secret can't be empty string
+  2026-11-11T12:55:43.602Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:43 [DEBUG] building client certificate credential
+  2026-11-11T12:55:43.602Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:43 [DEBUG] failed to initialize client certificate credential: no certificate data provided
+  2026-11-11T12:55:43.602Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:43 [DEBUG] cli credential enabled
+  2026-11-11T12:55:43.602Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:43 [DEBUG] building azure cli credential
+  2026-11-11T12:55:43.602Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:43 [DEBUG] Genereated Provider Correlation Request Id: 8063e2a3-7421-7526-c595-7dc85c858457
+  2026-11-11T12:55:43.603Z [INFO]  ReferenceTransformer: reference not found: "var.policy_display_name"
+  2026-11-11T12:55:43.603Z [INFO]  ReferenceTransformer: reference not found: "var.policy_description"
+  2026-11-11T12:55:43.603Z [INFO]  ReferenceTransformer: reference not found: "var.access_package_id"
+  2026-11-11T12:55:43.603Z [DEBUG] ReferenceTransformer: "msgraph_resource.policy" references: []
+  2026-11-11T12:55:43.603Z [DEBUG] UpgradeResourceState: ignoring dynamic block: map[string]interface {}{"type":[]interface {}{"object", map[string]interface {}{"accessPackage":[]interface {}{"object", map[string]interface {}{"id":"string"}}, "allowedTargetScope":"string", "description":"string", "displayName":"string", "expiration":[]interface {}{"object", map[string]interface {}{"type":"string"}}, "requestApprovalSettings":[]interface {}{"object", map[string]interface {}{"isApprovalRequiredForAdd":"bool", "isApprovalRequiredForUpdate":"bool", "stages":[]interface {}{"tuple", []interface {}{}}}}, "requestorSettings":[]interface {}{"object", map[string]interface {}{"allowCustomAssignmentSchedule":"bool", "enableOnBehalfRequestorsToAddAccess":"bool", "enableOnBehalfRequestorsToRemoveAccess":"bool", "enableOnBehalfRequestorsToUpdateAccess":"bool", "enableTargetsToSelfAddAccess":"bool", "enableTargetsToSelfRemoveAccess":"bool", "enableTargetsToSelfUpdateAccess":"bool", "onBehalfRequestors":[]interface {}{"tuple", []interface {}{}}}}, "specificAllowedTargets":[]interface {}{"tuple", []interface {}{}}}}, "value":map[string]interface {}{"accessPackage":map[string]interface {}{"id":"21d188d5-0e76-493c-8c2a-42c7765b3019"}, "allowedTargetScope":"notSpecified", "description":"Policy for administrator direct assignments managed by OpenTofu", "displayName":"IGAC Lab Direct Assignment Policy", "expiration":map[string]interface {}{"type":"noExpiration"}, "requestApprovalSettings":map[string]interface {}{"isApprovalRequiredForAdd":false, "isApprovalRequiredForUpdate":false, "stages":[]interface {}{}}, "requestorSettings":map[string]interface {}{"allowCustomAssignmentSchedule":true, "enableOnBehalfRequestorsToAddAccess":false, "enableOnBehalfRequestorsToRemoveAccess":false, "enableOnBehalfRequestorsToUpdateAccess":false, "enableTargetsToSelfAddAccess":false, "enableTargetsToSelfRemoveAccess":false, "enableTargetsToSelfUpdateAccess":false, "onBehalfRequestors":[]interface {}{}}, "specificAllowedTargets":[]interface {}{}}}
+  2026-11-11T12:55:43.603Z [DEBUG] UpgradeResourceState: ignoring dynamic block: map[string]interface {}{"type":[]interface {}{"object", map[string]interface {}{}}, "value":map[string]interface {}{}}
+  2026-11-11T12:55:43.607Z [INFO]  provider.terraform-provider-msgraph_v0.6.0: read timeout configuration not found, using provided default: tf_resource_type=msgraph_resource tf_provider_addr=registry.terraform.io/microsoft/msgraph tf_rpc=ReadResource @caller=github.com/hashicorp/terraform-plugin-framework-timeouts@v0.7.0/resource/timeouts/timeouts.go:139 @module=msgraph tf_req_id=f101050a-295f-fc4d-2c32-ca198d80d667 timestamp=2026-11-11T12:55:43.606Z
+  2026-11-11T12:55:43.607Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:43 [DEBUG] Nov 11 12:55:43.606507 Retry: =====> Try=1 for GET https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/assignmentPolicies/d2252485-7f2f-4fa2-b47d-d17bd2566500
+  2026-11-11T12:55:43.607Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:43 [DEBUG] Nov 11 12:55:43.606640 Retry: =====> Try=1 for GET https://login.microsoftonline.com/common/discovery/instance?api-version=1.1&authorization_endpoint=REDACTED
+  2026-11-11T12:55:43.607Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:43 [DEBUG] Nov 11 12:55:43.606652 Request: ==> OUTGOING REQUEST (Try=1)
+  2026-11-11T12:55:43.607Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    GET https://login.microsoftonline.com/common/discovery/instance?api-version=1.1&authorization_endpoint=REDACTED
+  2026-11-11T12:55:43.607Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Client-Request-Id: REDACTED
+  2026-11-11T12:55:43.607Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Return-Client-Request-Id: REDACTED
+  2026-11-11T12:55:43.607Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    User-Agent: azsdk-go-azidentity/v1.14.1 (go1.26.5; linux)
+  2026-11-11T12:55:43.607Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Client-Cpu: REDACTED
+  2026-11-11T12:55:43.607Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Client-Os: REDACTED
+  2026-11-11T12:55:43.607Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Client-Sku: REDACTED
+  2026-11-11T12:55:43.607Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Client-Ver: REDACTED
+  2026-11-11T12:55:43.607Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0
+  2026-11-11T12:55:43.634Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:43 [DEBUG] Nov 11 12:55:43.634831 Response: ==> REQUEST/RESPONSE (Try=1/28.128931ms, OpTime=28.138225ms) -- RESPONSE RECEIVED
+  2026-11-11T12:55:43.634Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    GET https://login.microsoftonline.com/common/discovery/instance?api-version=1.1&authorization_endpoint=REDACTED
+  2026-11-11T12:55:43.634Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Client-Request-Id: REDACTED
+  2026-11-11T12:55:43.634Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Return-Client-Request-Id: REDACTED
+  2026-11-11T12:55:43.634Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    User-Agent: azsdk-go-azidentity/v1.14.1 (go1.26.5; linux)
+  2026-11-11T12:55:43.634Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Client-Cpu: REDACTED
+  2026-11-11T12:55:43.634Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Client-Os: REDACTED
+  2026-11-11T12:55:43.634Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Client-Sku: REDACTED
+  2026-11-11T12:55:43.634Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Client-Ver: REDACTED
+  2026-11-11T12:55:43.634Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    --------------------------------------------------------------------------------
+  2026-11-11T12:55:43.634Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    RESPONSE Status: 200 OK
+  2026-11-11T12:55:43.634Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Access-Control-Allow-Methods: REDACTED
+  2026-11-11T12:55:43.634Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Access-Control-Allow-Origin: REDACTED
+  2026-11-11T12:55:43.634Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Cache-Control: max-age=86400, private
+  2026-11-11T12:55:43.635Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Client-Request-Id: REDACTED
+  2026-11-11T12:55:43.635Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Content-Length: 980
+  2026-11-11T12:55:43.635Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Content-Security-Policy-Report-Only: REDACTED
+  2026-11-11T12:55:43.635Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Content-Type: application/json; charset=utf-8
+  2026-11-11T12:55:43.635Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Date: Wed, 11 Nov 2026 12:55:43 GMT
+  2026-11-11T12:55:43.635Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    P3p: REDACTED
+  2026-11-11T12:55:43.635Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Set-Cookie: REDACTED
+  2026-11-11T12:55:43.635Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Strict-Transport-Security: REDACTED
+  2026-11-11T12:55:43.635Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Content-Type-Options: REDACTED
+  2026-11-11T12:55:43.635Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Ms-Ests-Server: REDACTED
+  2026-11-11T12:55:43.635Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Ms-Httpver: REDACTED
+  2026-11-11T12:55:43.635Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Ms-Request-Id: 216bf086-1c4a-47c3-be59-9e1335f21d00
+  2026-11-11T12:55:43.635Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Ms-Srs: REDACTED
+  2026-11-11T12:55:43.635Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Xss-Protection: REDACTED
+  2026-11-11T12:55:43.635Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0
+  2026-11-11T12:55:43.635Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:43 [DEBUG] Nov 11 12:55:43.634854 Retry: response 200
+  2026-11-11T12:55:43.635Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:43 [DEBUG] Nov 11 12:55:43.634858 Retry: exit due to non-retriable status code
+  2026-11-11T12:55:43.635Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:43 [DEBUG] Nov 11 12:55:43.635225 Retry: =====> Try=1 for GET https://login.microsoftonline.com/<TENANT_ID>/v2.0/.well-known/openid-configuration?
+  2026-11-11T12:55:43.635Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:43 [DEBUG] Nov 11 12:55:43.635256 Request: ==> OUTGOING REQUEST (Try=1)
+  2026-11-11T12:55:43.635Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    GET https://login.microsoftonline.com/<TENANT_ID>/v2.0/.well-known/openid-configuration?
+  2026-11-11T12:55:43.635Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Client-Request-Id: REDACTED
+  2026-11-11T12:55:43.635Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Return-Client-Request-Id: REDACTED
+  2026-11-11T12:55:43.635Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    User-Agent: azsdk-go-azidentity/v1.14.1 (go1.26.5; linux)
+  2026-11-11T12:55:43.635Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Client-Cpu: REDACTED
+  2026-11-11T12:55:43.635Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Client-Os: REDACTED
+  2026-11-11T12:55:43.635Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Client-Sku: REDACTED
+  2026-11-11T12:55:43.635Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Client-Ver: REDACTED
+  2026-11-11T12:55:43.635Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0
+  2026-11-11T12:55:43.742Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:43 [DEBUG] Nov 11 12:55:43.742039 Response: ==> REQUEST/RESPONSE (Try=1/106.720496ms, OpTime=106.740786ms) -- RESPONSE RECEIVED
+  2026-11-11T12:55:43.742Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    GET https://login.microsoftonline.com/<TENANT_ID>/v2.0/.well-known/openid-configuration?
+  2026-11-11T12:55:43.742Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Client-Request-Id: REDACTED
+  2026-11-11T12:55:43.742Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Return-Client-Request-Id: REDACTED
+  2026-11-11T12:55:43.742Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    User-Agent: azsdk-go-azidentity/v1.14.1 (go1.26.5; linux)
+  2026-11-11T12:55:43.742Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Client-Cpu: REDACTED
+  2026-11-11T12:55:43.742Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Client-Os: REDACTED
+  2026-11-11T12:55:43.742Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Client-Sku: REDACTED
+  2026-11-11T12:55:43.742Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Client-Ver: REDACTED
+  2026-11-11T12:55:43.743Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    --------------------------------------------------------------------------------
+  2026-11-11T12:55:43.743Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    RESPONSE Status: 200 OK
+  2026-11-11T12:55:43.743Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Access-Control-Allow-Methods: REDACTED
+  2026-11-11T12:55:43.743Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Access-Control-Allow-Origin: REDACTED
+  2026-11-11T12:55:43.743Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Cache-Control: max-age=86400, private
+  2026-11-11T12:55:43.743Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Client-Request-Id: REDACTED
+  2026-11-11T12:55:43.743Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Content-Length: 1964
+  2026-11-11T12:55:43.743Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Content-Security-Policy-Report-Only: REDACTED
+  2026-11-11T12:55:43.743Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Content-Type: application/json; charset=utf-8
+  2026-11-11T12:55:43.743Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Date: Wed, 11 Nov 2026 12:55:43 GMT
+  2026-11-11T12:55:43.743Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    P3p: REDACTED
+  2026-11-11T12:55:43.743Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Set-Cookie: REDACTED
+  2026-11-11T12:55:43.743Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Strict-Transport-Security: REDACTED
+  2026-11-11T12:55:43.743Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Content-Type-Options: REDACTED
+  2026-11-11T12:55:43.743Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Ms-Ests-Server: REDACTED
+  2026-11-11T12:55:43.743Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Ms-Httpver: REDACTED
+  2026-11-11T12:55:43.743Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Ms-Request-Id: 25eaa77b-bbde-424e-b9af-a09a8a936600
+  2026-11-11T12:55:43.743Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Ms-Srs: REDACTED
+  2026-11-11T12:55:43.743Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Xss-Protection: REDACTED
+  2026-11-11T12:55:43.743Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0
+  2026-11-11T12:55:43.743Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:43 [DEBUG] Nov 11 12:55:43.742060 Retry: response 200
+  2026-11-11T12:55:43.743Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:43 [DEBUG] Nov 11 12:55:43.742064 Retry: exit due to non-retriable status code
+  2026-11-11T12:55:43.883Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:43 [DEBUG] Nov 11 12:55:43.883413 Retry: =====> Try=1 for POST https://login.microsoftonline.com/<TENANT_ID>/oauth2/v2.0/token
+  2026-11-11T12:55:43.883Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:43 [DEBUG] Nov 11 12:55:43.883470 Request: ==> OUTGOING REQUEST (Try=1)
+  2026-11-11T12:55:43.883Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    POST https://login.microsoftonline.com/<TENANT_ID>/oauth2/v2.0/token
+  2026-11-11T12:55:43.883Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Client-Request-Id: REDACTED
+  2026-11-11T12:55:43.883Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Content-Length: 2422
+  2026-11-11T12:55:43.883Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Content-Type: application/x-www-form-urlencoded; charset=utf-8
+  2026-11-11T12:55:43.883Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Return-Client-Request-Id: REDACTED
+  2026-11-11T12:55:43.883Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    User-Agent: azsdk-go-azidentity/v1.14.1 (go1.26.5; linux)
+  2026-11-11T12:55:43.883Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Client-Cpu: REDACTED
+  2026-11-11T12:55:43.883Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Client-Os: REDACTED
+  2026-11-11T12:55:43.883Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Client-Sku: REDACTED
+  2026-11-11T12:55:43.883Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Client-Ver: REDACTED
+  2026-11-11T12:55:43.883Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0
+  2026-11-11T12:55:44.073Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:44 [DEBUG] Nov 11 12:55:44.073721 Response: ==> REQUEST/RESPONSE (Try=1/190.205595ms, OpTime=190.233437ms) -- RESPONSE RECEIVED
+  2026-11-11T12:55:44.073Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    POST https://login.microsoftonline.com/<TENANT_ID>/oauth2/v2.0/token
+  2026-11-11T12:55:44.073Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Client-Request-Id: REDACTED
+  2026-11-11T12:55:44.073Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Content-Length: 2422
+  2026-11-11T12:55:44.073Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Content-Type: application/x-www-form-urlencoded; charset=utf-8
+  2026-11-11T12:55:44.073Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Return-Client-Request-Id: REDACTED
+  2026-11-11T12:55:44.073Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    User-Agent: azsdk-go-azidentity/v1.14.1 (go1.26.5; linux)
+  2026-11-11T12:55:44.073Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Client-Cpu: REDACTED
+  2026-11-11T12:55:44.073Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Client-Os: REDACTED
+  2026-11-11T12:55:44.073Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Client-Sku: REDACTED
+  2026-11-11T12:55:44.073Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Client-Ver: REDACTED
+  2026-11-11T12:55:44.073Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    --------------------------------------------------------------------------------
+  2026-11-11T12:55:44.073Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    RESPONSE Status: 200 OK
+  2026-11-11T12:55:44.073Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Cache-Control: no-store, no-cache
+  2026-11-11T12:55:44.073Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Client-Request-Id: REDACTED
+  2026-11-11T12:55:44.073Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Content-Length: 2282
+  2026-11-11T12:55:44.073Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Content-Security-Policy-Report-Only: REDACTED
+  2026-11-11T12:55:44.073Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Content-Type: application/json; charset=utf-8
+  2026-11-11T12:55:44.073Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Date: Wed, 11 Nov 2026 12:55:44 GMT
+  2026-11-11T12:55:44.073Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Expires: -1
+  2026-11-11T12:55:44.073Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    P3p: REDACTED
+  2026-11-11T12:55:44.073Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Pragma: no-cache
+  2026-11-11T12:55:44.073Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Set-Cookie: REDACTED
+  2026-11-11T12:55:44.073Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Strict-Transport-Security: REDACTED
+  2026-11-11T12:55:44.073Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Content-Type-Options: REDACTED
+  2026-11-11T12:55:44.073Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Ms-Clientdata: REDACTED
+  2026-11-11T12:55:44.073Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Ms-Clitelem: REDACTED
+  2026-11-11T12:55:44.073Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Ms-Ests-Server: REDACTED
+  2026-11-11T12:55:44.073Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Ms-Httpver: REDACTED
+  2026-11-11T12:55:44.073Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Ms-Request-Id: d14ca6ae-5187-48f8-884f-373f3b57cd00
+  2026-11-11T12:55:44.073Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Ms-Srs: REDACTED
+  2026-11-11T12:55:44.073Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Xss-Protection: REDACTED
+  2026-11-11T12:55:44.073Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0
+  2026-11-11T12:55:44.073Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:44 [DEBUG] Nov 11 12:55:44.073740 Retry: response 200
+  2026-11-11T12:55:44.073Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:44 [DEBUG] Nov 11 12:55:44.073744 Retry: exit due to non-retriable status code
+  2026-11-11T12:55:44.074Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:44 [DEBUG] Nov 11 12:55:44.074121 Authentication: ClientAssertionCredential.GetToken() acquired a token for scope "https://graph.microsoft.com/.default"
+  2026-11-11T12:55:44.074Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:44 [DEBUG] Nov 11 12:55:44.074130 Authentication: ChainedTokenCredential authenticated with *provider.OidcCredential
+  2026-11-11T12:55:44.074Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:44 [DEBUG] Nov 11 12:55:44.074153 Request: ==> OUTGOING REQUEST (Try=1)
+  2026-11-11T12:55:44.074Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    GET https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/assignmentPolicies/d2252485-7f2f-4fa2-b47d-d17bd2566500
+  2026-11-11T12:55:44.074Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Accept: application/json
+  2026-11-11T12:55:44.074Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Authorization: REDACTED
+  2026-11-11T12:55:44.074Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    User-Agent: HashiCorp Terraform/1.13.0 (+https://www.terraform.io) terraform-provider-msgraph/v0.6.0 pid-222c6c49-1b0a-5959-a213-6608f9eb8820
+  2026-11-11T12:55:44.074Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Ms-Correlation-Request-Id: 8063e2a3-7421-7526-c595-7dc85c858457
+  2026-11-11T12:55:44.074Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0
+  2026-11-11T12:55:44.366Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:44 [DEBUG] Nov 11 12:55:44.366744 Response: ==> REQUEST/RESPONSE (Try=1/292.554497ms, OpTime=292.564602ms) -- RESPONSE RECEIVED
+  2026-11-11T12:55:44.366Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    GET https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/assignmentPolicies/d2252485-7f2f-4fa2-b47d-d17bd2566500
+  2026-11-11T12:55:44.366Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Accept: application/json
+  2026-11-11T12:55:44.366Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Authorization: REDACTED
+  2026-11-11T12:55:44.366Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    User-Agent: HashiCorp Terraform/1.13.0 (+https://www.terraform.io) terraform-provider-msgraph/v0.6.0 pid-222c6c49-1b0a-5959-a213-6608f9eb8820
+  2026-11-11T12:55:44.366Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Ms-Correlation-Request-Id: 8063e2a3-7421-7526-c595-7dc85c858457
+  2026-11-11T12:55:44.366Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    --------------------------------------------------------------------------------
+  2026-11-11T12:55:44.366Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    RESPONSE Status: 200 OK
+  2026-11-11T12:55:44.366Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Cache-Control: private
+  2026-11-11T12:55:44.366Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Client-Request-Id: REDACTED
+  2026-11-11T12:55:44.366Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Content-Type: application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8
+  2026-11-11T12:55:44.366Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Date: Wed, 11 Nov 2026 12:55:43 GMT
+  2026-11-11T12:55:44.366Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Odata-Version: REDACTED
+  2026-11-11T12:55:44.366Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Request-Id: 1d2f86c3-72e8-470c-bd48-ef6da7a7c0d4
+  2026-11-11T12:55:44.366Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Strict-Transport-Security: max-age=31536000
+  2026-11-11T12:55:44.366Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Vary: Accept-Encoding
+  2026-11-11T12:55:44.366Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Ms-Ags-Diagnostic: REDACTED
+  2026-11-11T12:55:44.366Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0
+  2026-11-11T12:55:44.366Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:44 [DEBUG] Live traffic: {"request":{"headers":{"Accept":"application/json","Authorization":"REDACTED","User-Agent":"HashiCorp Terraform/1.13.0 (+https://www.terraform.io) terraform-provider-msgraph/v0.6.0 pid-222c6c49-1b0a-5959-a213-6608f9eb8820","X-Ms-Correlation-Request-Id":"8063e2a3-7421-7526-c595-7dc85c858457"},"method":"GET","url":"https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/assignmentPolicies/d2252485-7f2f-4fa2-b47d-d17bd2566500","body":""},"response":{"statusCode":200,"headers":{"Cache-Control":"private","Client-Request-Id":"1d2f86c3-72e8-470c-bd48-ef6da7a7c0d4","Content-Type":"application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8","Date":"Wed, 11 Nov 2026 12:55:43 GMT","Odata-Version":"4.0","Request-Id":"1d2f86c3-72e8-470c-bd48-ef6da7a7c0d4","Strict-Transport-Security":"max-age=31536000","Vary":"Accept-Encoding","X-Ms-Ags-Diagnostic":"{\"ServerInfo\":{\"DataCenter\":\"Central US\",\"Slice\":\"E\",\"Ring\":\"4\",\"ScaleUnit\":\"008\",\"RoleInstance\":\"DS3PEPF00016F42\"}}"},"body":"{\"@odata.context\":\"https://graph.microsoft.com/v1.0/$metadata#identityGovernance/entitlementManagement/assignmentPolicies/$entity\",\"id\":\"d2252485-7f2f-4fa2-b47d-d17bd2566500\",\"displayName\":\"IGAC Lab Direct Assignment Policy\",\"description\":\"Policy for administrator direct assignments managed by OpenTofu\",\"allowedTargetScope\":\"notSpecified\",\"createdDateTime\":\"2026-11-11T12:50:22.813Z\",\"modifiedDateTime\":\"2026-11-11T12:50:22.843Z\",\"automaticRequestSettings\":null,\"reviewSettings\":null,\"specificAllowedTargets\":[],\"expiration\":{\"endDateTime\":null,\"duration\":null,\"type\":\"noExpiration\"},\"requestorSettings\":{\"enableTargetsToSelfAddAccess\":false,\"enableTargetsToSelfUpdateAccess\":false,\"enableTargetsToSelfRemoveAccess\":false,\"allowCustomAssignmentSchedule\":true,\"enableOnBehalfRequestorsToAddAccess\":false,\"enableOnBehalfRequestorsToUpdateAccess\":false,\"enableOnBehalfRequestorsToRemoveAccess\":false,\"onBehalfRequestors\":[]},\"requestApprovalSettings\":{\"isApprovalRequiredForAdd\":false,\"isApprovalRequiredForUpdate\":false,\"isRequestorJustificationRequired\":false,\"stages\":[]},\"notificationSettings\":{\"isAssignmentNotificationDisabled\":false},\"questions@odata.context\":\"https://graph.microsoft.com/v1.0/$metadata#identityGovernance/entitlementManagement/assignmentPolicies('d2252485-7f2f-4fa2-b47d-d17bd2566500')/questions\",\"questions\":[],\"customExtensionStageSettings\":[]}"}}
+  2026-11-11T12:55:44.366Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:44 [DEBUG] Nov 11 12:55:44.366838 Retry: response 200
+  2026-11-11T12:55:44.366Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:44 [DEBUG] Nov 11 12:55:44.366842 Retry: exit due to non-retriable status code
+  2026-11-11T12:55:44.367Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: Value switched to prior value due to semantic equality logic: @caller=github.com/hashicorp/terraform-plugin-framework@v1.19.0/internal/fwschemadata/value_semantic_equality.go:91 @module=sdk.framework tf_attribute_path=api_version tf_provider_addr=registry.terraform.io/microsoft/msgraph tf_req_id=f101050a-295f-fc4d-2c32-ca198d80d667 tf_resource_type=msgraph_resource tf_rpc=ReadResource timestamp=2026-11-11T12:55:44.367Z
+  2026-11-11T12:55:44.367Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: Value switched to prior value due to semantic equality logic: tf_attribute_path=resource_url tf_req_id=f101050a-295f-fc4d-2c32-ca198d80d667 tf_resource_type=msgraph_resource tf_rpc=ReadResource @caller=github.com/hashicorp/terraform-plugin-framework@v1.19.0/internal/fwschemadata/value_semantic_equality.go:91 @module=sdk.framework tf_provider_addr=registry.terraform.io/microsoft/msgraph timestamp=2026-11-11T12:55:44.367Z
+  2026-11-11T12:55:44.369Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: Value switched to prior value due to semantic equality logic: @caller=github.com/hashicorp/terraform-plugin-framework@v1.19.0/internal/fwschemadata/value_semantic_equality.go:91 @module=sdk.framework tf_provider_addr=registry.terraform.io/microsoft/msgraph tf_req_id=f101050a-295f-fc4d-2c32-ca198d80d667 tf_rpc=ReadResource tf_attribute_path=body tf_resource_type=msgraph_resource timestamp=2026-11-11T12:55:44.368Z
+  2026-11-11T12:55:44.369Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: Value switched to prior value due to semantic equality logic: tf_attribute_path=url tf_provider_addr=registry.terraform.io/microsoft/msgraph tf_req_id=f101050a-295f-fc4d-2c32-ca198d80d667 tf_resource_type=msgraph_resource @caller=github.com/hashicorp/terraform-plugin-framework@v1.19.0/internal/fwschemadata/value_semantic_equality.go:91 @module=sdk.framework tf_rpc=ReadResource timestamp=2026-11-11T12:55:44.368Z
+  2026-11-11T12:55:44.369Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: Value switched to prior value due to semantic equality logic: @module=sdk.framework tf_req_id=f101050a-295f-fc4d-2c32-ca198d80d667 tf_resource_type=msgraph_resource tf_attribute_path=id tf_provider_addr=registry.terraform.io/microsoft/msgraph tf_rpc=ReadResource @caller=github.com/hashicorp/terraform-plugin-framework@v1.19.0/internal/fwschemadata/value_semantic_equality.go:91 timestamp=2026-11-11T12:55:44.368Z
+  2026-11-11T12:55:44.369Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: Value switched to prior value due to semantic equality logic: @caller=github.com/hashicorp/terraform-plugin-framework@v1.19.0/internal/fwschemadata/value_semantic_equality.go:91 @module=sdk.framework tf_attribute_path=output tf_resource_type=msgraph_resource tf_rpc=ReadResource tf_provider_addr=registry.terraform.io/microsoft/msgraph tf_req_id=f101050a-295f-fc4d-2c32-ca198d80d667 timestamp=2026-11-11T12:55:44.368Z
+  2026-11-11T12:55:44.369Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: Value switched to prior value due to semantic equality logic: tf_rpc=ReadResource @caller=github.com/hashicorp/terraform-plugin-framework@v1.19.0/internal/fwschemadata/value_semantic_equality.go:91 tf_attribute_path=ignore_missing_property tf_resource_type=msgraph_resource @module=sdk.framework tf_provider_addr=registry.terraform.io/microsoft/msgraph tf_req_id=f101050a-295f-fc4d-2c32-ca198d80d667 timestamp=2026-11-11T12:55:44.368Z
+  2026-11-11T12:55:44.370Z [DEBUG] skipping FixUpBlockAttrs
+  2026-11-11T12:55:44.376Z [DEBUG] Resource instance state not found for node "msgraph_resource.request", instance msgraph_resource.request
+  2026-11-11T12:55:44.377Z [INFO]  ReferenceTransformer: reference not found: "var.user_object_id"
+  2026-11-11T12:55:44.377Z [INFO]  ReferenceTransformer: reference not found: "var.access_package_id"
+  2026-11-11T12:55:44.377Z [DEBUG] ReferenceTransformer: "msgraph_resource.request" references: []
+  2026-11-11T12:55:44.377Z [DEBUG] refresh: msgraph_resource.request: no state, so not refreshing
+  2026-11-11T12:55:44.377Z [DEBUG] skipping FixUpBlockAttrs
+  2026-11-11T12:55:44.381Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: Marking Computed attributes with null configuration values as unknown (known after apply) in the plan to prevent potential Terraform errors: tf_rpc=PlanResourceChange @module=sdk.framework @caller=github.com/hashicorp/terraform-plugin-framework@v1.19.0/internal/fwserver/server_planresourcechange.go:250 tf_provider_addr=registry.terraform.io/microsoft/msgraph tf_req_id=4c63aefc-506c-751a-b29c-009cfdf3273c tf_resource_type=msgraph_resource timestamp=2026-11-11T12:55:44.380Z
+  2026-11-11T12:55:44.381Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: marking computed attribute that is null in the config as unknown: @caller=github.com/hashicorp/terraform-plugin-framework@v1.19.0/internal/fwserver/server_planresourcechange.go:538 tf_provider_addr=registry.terraform.io/microsoft/msgraph tf_resource_type=msgraph_resource tf_rpc=PlanResourceChange @module=sdk.framework tf_attribute_path="AttributeName(\"id\")" tf_req_id=4c63aefc-506c-751a-b29c-009cfdf3273c timestamp=2026-11-11T12:55:44.381Z
+  2026-11-11T12:55:44.381Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: marking computed attribute that is null in the config as unknown: @module=sdk.framework tf_attribute_path="AttributeName(\"resource_url\")" tf_provider_addr=registry.terraform.io/microsoft/msgraph tf_resource_type=msgraph_resource @caller=github.com/hashicorp/terraform-plugin-framework@v1.19.0/internal/fwserver/server_planresourcechange.go:538 tf_req_id=4c63aefc-506c-751a-b29c-009cfdf3273c tf_rpc=PlanResourceChange timestamp=2026-11-11T12:55:44.381Z
+  2026-11-11T12:55:44.381Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: marking computed attribute that is null in the config as unknown: tf_rpc=PlanResourceChange @caller=github.com/hashicorp/terraform-plugin-framework@v1.19.0/internal/fwserver/server_planresourcechange.go:538 @module=sdk.framework tf_resource_type=msgraph_resource tf_attribute_path="AttributeName(\"output\")" tf_provider_addr=registry.terraform.io/microsoft/msgraph tf_req_id=4c63aefc-506c-751a-b29c-009cfdf3273c timestamp=2026-11-11T12:55:44.381Z
+  2026-11-11T12:55:44.384Z [DEBUG] provider.stdio: received EOF, stopping recv loop: err="rpc error: code = Unavailable desc = error reading from server: EOF"
+  2026-11-11T12:55:44.387Z [INFO]  provider: plugin process exited: plugin=.terraform/providers/registry.opentofu.org/microsoft/msgraph/0.6.0/linux_amd64/terraform-provider-msgraph_v0.6.0 id=2602
+  2026-11-11T12:55:44.387Z [DEBUG] provider: plugin exited
+  2026-11-11T12:55:44.387Z [DEBUG] building apply graph to check for errors
+  2026-11-11T12:55:44.387Z [DEBUG] Resource state not found for node "msgraph_resource.request", instance msgraph_resource.request
+  2026-11-11T12:55:44.388Z [DEBUG] ProviderTransformer: "msgraph_resource.policy (expand)" (*tofu.nodeExpandApplyableResource) needs provider["registry.opentofu.org/microsoft/msgraph"]
+  2026-11-11T12:55:44.388Z [DEBUG] ProviderTransformer: "msgraph_resource.request (expand)" (*tofu.nodeExpandApplyableResource) needs provider["registry.opentofu.org/microsoft/msgraph"]
+  2026-11-11T12:55:44.388Z [DEBUG] ProviderTransformer: "msgraph_resource.request" (*tofu.NodeApplyableResourceInstance) needs provider["registry.opentofu.org/microsoft/msgraph"]
+  2026-11-11T12:55:44.388Z [DEBUG] ReferenceTransformer: "var.access_package_id (expand, reference)" references: []
+  2026-11-11T12:55:44.388Z [DEBUG] ReferenceTransformer: "var.user_object_id (expand, reference)" references: []
+  2026-11-11T12:55:44.388Z [DEBUG] ReferenceTransformer: "var.policy_display_name" references: []
+  2026-11-11T12:55:44.388Z [DEBUG] ReferenceTransformer: "msgraph_resource.policy (expand)" references: [var.policy_display_name var.policy_display_name (expand, reference) var.policy_description var.policy_description (expand, reference) var.access_package_id (expand, reference) var.access_package_id]
+  2026-11-11T12:55:44.388Z [DEBUG] ReferenceTransformer: "var.access_package_id" references: []
+  2026-11-11T12:55:44.388Z [DEBUG] ReferenceTransformer: "var.policy_display_name (expand, reference)" references: []
+  2026-11-11T12:55:44.388Z [DEBUG] ReferenceTransformer: "var.policy_description" references: []
+  2026-11-11T12:55:44.388Z [DEBUG] ReferenceTransformer: "var.policy_description (expand, reference)" references: []
+  2026-11-11T12:55:44.388Z [DEBUG] ReferenceTransformer: "output.request (expand)" references: [msgraph_resource.request (expand) msgraph_resource.request msgraph_resource.request]
+  2026-11-11T12:55:44.388Z [DEBUG] ReferenceTransformer: "msgraph_resource.request (expand)" references: [var.user_object_id (expand, reference) var.user_object_id msgraph_resource.policy (expand) var.access_package_id (expand, reference) var.access_package_id]
+  2026-11-11T12:55:44.388Z [DEBUG] ReferenceTransformer: "var.user_object_id" references: []
+  2026-11-11T12:55:44.388Z [DEBUG] ReferenceTransformer: "output.request_id (expand)" references: [msgraph_resource.request (expand) msgraph_resource.request msgraph_resource.request]
+  2026-11-11T12:55:44.388Z [DEBUG] ReferenceTransformer: "output.policy_id (expand)" references: [msgraph_resource.policy (expand)]
+  2026-11-11T12:55:44.388Z [DEBUG] ReferenceTransformer: "msgraph_resource.request" references: [var.user_object_id (expand, reference) var.user_object_id msgraph_resource.policy (expand) var.access_package_id (expand, reference) var.access_package_id]
+  2026-11-11T12:55:44.388Z [DEBUG] ReferenceTransformer: "provider[\"registry.opentofu.org/microsoft/msgraph\"]" references: []
+  2026-11-11T12:55:44.389Z [INFO]  backend/local: apply calling Apply
+  2026-11-11T12:55:44.389Z [DEBUG] Building and walking apply graph for NormalMode plan
+  2026-11-11T12:55:44.389Z [DEBUG] Resource state not found for node "msgraph_resource.request", instance msgraph_resource.request
+  2026-11-11T12:55:44.389Z [DEBUG] ProviderTransformer: "msgraph_resource.request (expand)" (*tofu.nodeExpandApplyableResource) needs provider["registry.opentofu.org/microsoft/msgraph"]
+  2026-11-11T12:55:44.389Z [DEBUG] ProviderTransformer: "msgraph_resource.request" (*tofu.NodeApplyableResourceInstance) needs provider["registry.opentofu.org/microsoft/msgraph"]
+  2026-11-11T12:55:44.389Z [DEBUG] ProviderTransformer: "msgraph_resource.policy (expand)" (*tofu.nodeExpandApplyableResource) needs provider["registry.opentofu.org/microsoft/msgraph"]
+  2026-11-11T12:55:44.390Z [DEBUG] ReferenceTransformer: "var.policy_description (expand, reference)" references: []
+  2026-11-11T12:55:44.390Z [DEBUG] ReferenceTransformer: "output.policy_id (expand)" references: [msgraph_resource.policy (expand)]
+  2026-11-11T12:55:44.390Z [DEBUG] ReferenceTransformer: "msgraph_resource.request" references: [var.user_object_id var.user_object_id (expand, reference) msgraph_resource.policy (expand) var.access_package_id var.access_package_id (expand, reference)]
+  2026-11-11T12:55:44.390Z [DEBUG] ReferenceTransformer: "msgraph_resource.policy (expand)" references: [var.policy_display_name (expand, reference) var.policy_display_name var.policy_description (expand, reference) var.policy_description var.access_package_id var.access_package_id (expand, reference)]
+  2026-11-11T12:55:44.390Z [DEBUG] ReferenceTransformer: "var.user_object_id" references: []
+  2026-11-11T12:55:44.390Z [DEBUG] ReferenceTransformer: "output.request_id (expand)" references: [msgraph_resource.request msgraph_resource.request msgraph_resource.request (expand)]
+  2026-11-11T12:55:44.390Z [DEBUG] ReferenceTransformer: "var.policy_display_name (expand, reference)" references: []
+  2026-11-11T12:55:44.390Z [DEBUG] ReferenceTransformer: "output.request (expand)" references: [msgraph_resource.request msgraph_resource.request msgraph_resource.request (expand)]
+  2026-11-11T12:55:44.390Z [DEBUG] ReferenceTransformer: "provider[\"registry.opentofu.org/microsoft/msgraph\"]" references: []
+  2026-11-11T12:55:44.390Z [DEBUG] ReferenceTransformer: "var.access_package_id" references: []
+  2026-11-11T12:55:44.390Z [DEBUG] ReferenceTransformer: "var.access_package_id (expand, reference)" references: []
+  2026-11-11T12:55:44.390Z [DEBUG] ReferenceTransformer: "var.user_object_id (expand, reference)" references: []
+  2026-11-11T12:55:44.390Z [DEBUG] ReferenceTransformer: "msgraph_resource.request (expand)" references: [var.user_object_id var.user_object_id (expand, reference) msgraph_resource.policy (expand) var.access_package_id var.access_package_id (expand, reference)]
+  2026-11-11T12:55:44.390Z [DEBUG] ReferenceTransformer: "var.policy_display_name" references: []
+  2026-11-11T12:55:44.390Z [DEBUG] ReferenceTransformer: "var.policy_description" references: []
+  2026-11-11T12:55:44.390Z [DEBUG] Starting graph walk: walkApply
+  2026-11-11T12:55:44.391Z [DEBUG] created provider logger: level=debug
+  2026-11-11T12:55:44.391Z [DEBUG] provider: configuring client automatic mTLS
+  2026-11-11T12:55:44.396Z [DEBUG] provider: starting plugin: path=.terraform/providers/registry.opentofu.org/microsoft/msgraph/0.6.0/linux_amd64/terraform-provider-msgraph_v0.6.0 args=[".terraform/providers/registry.opentofu.org/microsoft/msgraph/0.6.0/linux_amd64/terraform-provider-msgraph_v0.6.0"]
+  2026-11-11T12:55:44.396Z [DEBUG] provider: plugin started: path=.terraform/providers/registry.opentofu.org/microsoft/msgraph/0.6.0/linux_amd64/terraform-provider-msgraph_v0.6.0 pid=2610
+  2026-11-11T12:55:44.396Z [DEBUG] provider: waiting for RPC address: plugin=.terraform/providers/registry.opentofu.org/microsoft/msgraph/0.6.0/linux_amd64/terraform-provider-msgraph_v0.6.0
+  2026-11-11T12:55:44.401Z [INFO]  provider.terraform-provider-msgraph_v0.6.0: configuring server automatic mTLS: timestamp=2026-11-11T12:55:44.401Z
+  2026-11-11T12:55:44.406Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: plugin address: address=/tmp/plugin1274449440 network=unix timestamp=2026-11-11T12:55:44.406Z
+  2026-11-11T12:55:44.406Z [DEBUG] provider: using plugin: version=6
+  2026-11-11T12:55:44.415Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:44 [DEBUG] building chained token credential
+  2026-11-11T12:55:44.415Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:44 [DEBUG] oidc credential or AKS Workload Identity enabled
+  2026-11-11T12:55:44.415Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:44 [DEBUG] building oidc credential
+  2026-11-11T12:55:44.415Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:44 [DEBUG] azure pipelines credential enabled
+  2026-11-11T12:55:44.415Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:44 [DEBUG] building azure pipeline credential
+  2026-11-11T12:55:44.415Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:44 [DEBUG] failed to initialize azure pipelines credential: no service connection ID specified
+  2026-11-11T12:55:44.415Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:44 [DEBUG] building client secret credential
+  2026-11-11T12:55:44.415Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:44 [DEBUG] failed to initialize client secret credential: secret can't be empty string
+  2026-11-11T12:55:44.415Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:44 [DEBUG] building client certificate credential
+  2026-11-11T12:55:44.415Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:44 [DEBUG] failed to initialize client certificate credential: no certificate data provided
+  2026-11-11T12:55:44.415Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:44 [DEBUG] cli credential enabled
+  2026-11-11T12:55:44.415Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:44 [DEBUG] building azure cli credential
+  2026-11-11T12:55:44.415Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:44 [DEBUG] Genereated Provider Correlation Request Id: 590e9e55-23f9-5979-80fe-9f40490eae46
+  2026-11-11T12:55:44.416Z [DEBUG] skipping FixUpBlockAttrs
+  2026-11-11T12:55:44.418Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: Marking Computed attributes with null configuration values as unknown (known after apply) in the plan to prevent potential Terraform errors: @caller=github.com/hashicorp/terraform-plugin-framework@v1.19.0/internal/fwserver/server_planresourcechange.go:250 tf_provider_addr=registry.terraform.io/microsoft/msgraph @module=sdk.framework tf_req_id=2bcd5f0d-41a6-9018-ee66-3e21a06d0eb4 tf_resource_type=msgraph_resource tf_rpc=PlanResourceChange timestamp=2026-11-11T12:55:44.418Z
+  2026-11-11T12:55:44.418Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: marking computed attribute that is null in the config as unknown: tf_resource_type=msgraph_resource @caller=github.com/hashicorp/terraform-plugin-framework@v1.19.0/internal/fwserver/server_planresourcechange.go:538 tf_req_id=2bcd5f0d-41a6-9018-ee66-3e21a06d0eb4 tf_rpc=PlanResourceChange @module=sdk.framework tf_attribute_path="AttributeName(\"output\")" tf_provider_addr=registry.terraform.io/microsoft/msgraph timestamp=2026-11-11T12:55:44.418Z
+  2026-11-11T12:55:44.418Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: marking computed attribute that is null in the config as unknown: tf_req_id=2bcd5f0d-41a6-9018-ee66-3e21a06d0eb4 tf_resource_type=msgraph_resource tf_rpc=PlanResourceChange @caller=github.com/hashicorp/terraform-plugin-framework@v1.19.0/internal/fwserver/server_planresourcechange.go:538 @module=sdk.framework tf_attribute_path="AttributeName(\"id\")" tf_provider_addr=registry.terraform.io/microsoft/msgraph timestamp=2026-11-11T12:55:44.418Z
+  2026-11-11T12:55:44.419Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: marking computed attribute that is null in the config as unknown: @caller=github.com/hashicorp/terraform-plugin-framework@v1.19.0/internal/fwserver/server_planresourcechange.go:538 @module=sdk.framework tf_provider_addr=registry.terraform.io/microsoft/msgraph tf_rpc=PlanResourceChange tf_attribute_path="AttributeName(\"resource_url\")" tf_req_id=2bcd5f0d-41a6-9018-ee66-3e21a06d0eb4 tf_resource_type=msgraph_resource timestamp=2026-11-11T12:55:44.418Z
+  2026-11-11T12:55:44.421Z [INFO]  Starting apply for msgraph_resource.request
+  2026-11-11T12:55:44.421Z [DEBUG] skipping FixUpBlockAttrs
+  2026-11-11T12:55:44.421Z [DEBUG] msgraph_resource.request: applying the planned Create change
+  2026-11-11T12:55:44.423Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:44 [DEBUG] Nov 11 12:55:44.422730 Retry: =====> Try=1 for POST https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/assignmentRequests
+  2026-11-11T12:55:44.424Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:44 [DEBUG] Nov 11 12:55:44.422869 Retry: =====> Try=1 for GET https://login.microsoftonline.com/common/discovery/instance?api-version=1.1&authorization_endpoint=REDACTED
+  2026-11-11T12:55:44.424Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:44 [DEBUG] Nov 11 12:55:44.422884 Request: ==> OUTGOING REQUEST (Try=1)
+  2026-11-11T12:55:44.424Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    GET https://login.microsoftonline.com/common/discovery/instance?api-version=1.1&authorization_endpoint=REDACTED
+  2026-11-11T12:55:44.424Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Client-Request-Id: REDACTED
+  2026-11-11T12:55:44.424Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Return-Client-Request-Id: REDACTED
+  2026-11-11T12:55:44.424Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    User-Agent: azsdk-go-azidentity/v1.14.1 (go1.26.5; linux)
+  2026-11-11T12:55:44.424Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Client-Cpu: REDACTED
+  2026-11-11T12:55:44.424Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Client-Os: REDACTED
+  2026-11-11T12:55:44.424Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Client-Sku: REDACTED
+  2026-11-11T12:55:44.424Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Client-Ver: REDACTED
+  2026-11-11T12:55:44.424Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0
+  2026-11-11T12:55:44.489Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:44 [DEBUG] Nov 11 12:55:44.489363 Response: ==> REQUEST/RESPONSE (Try=1/66.435127ms, OpTime=66.449769ms) -- RESPONSE RECEIVED
+  2026-11-11T12:55:44.489Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    GET https://login.microsoftonline.com/common/discovery/instance?api-version=1.1&authorization_endpoint=REDACTED
+  2026-11-11T12:55:44.489Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Client-Request-Id: REDACTED
+  2026-11-11T12:55:44.489Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Return-Client-Request-Id: REDACTED
+  2026-11-11T12:55:44.489Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    User-Agent: azsdk-go-azidentity/v1.14.1 (go1.26.5; linux)
+  2026-11-11T12:55:44.489Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Client-Cpu: REDACTED
+  2026-11-11T12:55:44.489Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Client-Os: REDACTED
+  2026-11-11T12:55:44.489Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Client-Sku: REDACTED
+  2026-11-11T12:55:44.489Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Client-Ver: REDACTED
+  2026-11-11T12:55:44.489Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    --------------------------------------------------------------------------------
+  2026-11-11T12:55:44.489Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    RESPONSE Status: 200 OK
+  2026-11-11T12:55:44.489Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Access-Control-Allow-Methods: REDACTED
+  2026-11-11T12:55:44.489Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Access-Control-Allow-Origin: REDACTED
+  2026-11-11T12:55:44.489Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Cache-Control: max-age=86400, private
+  2026-11-11T12:55:44.489Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Client-Request-Id: REDACTED
+  2026-11-11T12:55:44.489Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Content-Length: 980
+  2026-11-11T12:55:44.489Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Content-Security-Policy-Report-Only: REDACTED
+  2026-11-11T12:55:44.489Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Content-Type: application/json; charset=utf-8
+  2026-11-11T12:55:44.489Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Date: Wed, 11 Nov 2026 12:55:44 GMT
+  2026-11-11T12:55:44.489Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    P3p: REDACTED
+  2026-11-11T12:55:44.489Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Set-Cookie: REDACTED
+  2026-11-11T12:55:44.489Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Strict-Transport-Security: REDACTED
+  2026-11-11T12:55:44.489Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Content-Type-Options: REDACTED
+  2026-11-11T12:55:44.489Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Ms-Ests-Server: REDACTED
+  2026-11-11T12:55:44.489Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Ms-Httpver: REDACTED
+  2026-11-11T12:55:44.489Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Ms-Request-Id: ffa536c9-4111-441b-ba61-f3a1a3391c00
+  2026-11-11T12:55:44.489Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Ms-Srs: REDACTED
+  2026-11-11T12:55:44.489Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Xss-Protection: REDACTED
+  2026-11-11T12:55:44.489Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0
+  2026-11-11T12:55:44.489Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:44 [DEBUG] Nov 11 12:55:44.489385 Retry: response 200
+  2026-11-11T12:55:44.489Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:44 [DEBUG] Nov 11 12:55:44.489389 Retry: exit due to non-retriable status code
+  2026-11-11T12:55:44.489Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:44 [DEBUG] Nov 11 12:55:44.489544 Retry: =====> Try=1 for GET https://login.microsoftonline.com/<TENANT_ID>/v2.0/.well-known/openid-configuration?
+  2026-11-11T12:55:44.489Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:44 [DEBUG] Nov 11 12:55:44.489572 Request: ==> OUTGOING REQUEST (Try=1)
+  2026-11-11T12:55:44.489Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    GET https://login.microsoftonline.com/<TENANT_ID>/v2.0/.well-known/openid-configuration?
+  2026-11-11T12:55:44.489Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Client-Request-Id: REDACTED
+  2026-11-11T12:55:44.489Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Return-Client-Request-Id: REDACTED
+  2026-11-11T12:55:44.489Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    User-Agent: azsdk-go-azidentity/v1.14.1 (go1.26.5; linux)
+  2026-11-11T12:55:44.489Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Client-Cpu: REDACTED
+  2026-11-11T12:55:44.489Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Client-Os: REDACTED
+  2026-11-11T12:55:44.489Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Client-Sku: REDACTED
+  2026-11-11T12:55:44.489Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Client-Ver: REDACTED
+  2026-11-11T12:55:44.489Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0
+  2026-11-11T12:55:44.660Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:44 [DEBUG] Nov 11 12:55:44.660034 Response: ==> REQUEST/RESPONSE (Try=1/170.412118ms, OpTime=170.421883ms) -- RESPONSE RECEIVED
+  2026-11-11T12:55:44.660Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    GET https://login.microsoftonline.com/<TENANT_ID>/v2.0/.well-known/openid-configuration?
+  2026-11-11T12:55:44.660Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Client-Request-Id: REDACTED
+  2026-11-11T12:55:44.660Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Return-Client-Request-Id: REDACTED
+  2026-11-11T12:55:44.660Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    User-Agent: azsdk-go-azidentity/v1.14.1 (go1.26.5; linux)
+  2026-11-11T12:55:44.660Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Client-Cpu: REDACTED
+  2026-11-11T12:55:44.660Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Client-Os: REDACTED
+  2026-11-11T12:55:44.660Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Client-Sku: REDACTED
+  2026-11-11T12:55:44.660Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Client-Ver: REDACTED
+  2026-11-11T12:55:44.660Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    --------------------------------------------------------------------------------
+  2026-11-11T12:55:44.660Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    RESPONSE Status: 200 OK
+  2026-11-11T12:55:44.660Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Access-Control-Allow-Methods: REDACTED
+  2026-11-11T12:55:44.660Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Access-Control-Allow-Origin: REDACTED
+  2026-11-11T12:55:44.660Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Cache-Control: max-age=86400, private
+  2026-11-11T12:55:44.660Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Client-Request-Id: REDACTED
+  2026-11-11T12:55:44.660Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Content-Length: 1964
+  2026-11-11T12:55:44.660Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Content-Security-Policy-Report-Only: REDACTED
+  2026-11-11T12:55:44.660Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Content-Type: application/json; charset=utf-8
+  2026-11-11T12:55:44.660Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Date: Wed, 11 Nov 2026 12:55:44 GMT
+  2026-11-11T12:55:44.660Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    P3p: REDACTED
+  2026-11-11T12:55:44.660Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Set-Cookie: REDACTED
+  2026-11-11T12:55:44.660Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Strict-Transport-Security: REDACTED
+  2026-11-11T12:55:44.660Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Content-Type-Options: REDACTED
+  2026-11-11T12:55:44.660Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Ms-Ests-Server: REDACTED
+  2026-11-11T12:55:44.660Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Ms-Httpver: REDACTED
+  2026-11-11T12:55:44.660Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Ms-Request-Id: 39adea5b-c32c-4234-a9ff-ebff82666c00
+  2026-11-11T12:55:44.660Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Ms-Srs: REDACTED
+  2026-11-11T12:55:44.660Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Xss-Protection: REDACTED
+  2026-11-11T12:55:44.660Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0
+  2026-11-11T12:55:44.660Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:44 [DEBUG] Nov 11 12:55:44.660056 Retry: response 200
+  2026-11-11T12:55:44.660Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:44 [DEBUG] Nov 11 12:55:44.660060 Retry: exit due to non-retriable status code
+  2026-11-11T12:55:44.848Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:44 [DEBUG] Nov 11 12:55:44.848604 Retry: =====> Try=1 for POST https://login.microsoftonline.com/<TENANT_ID>/oauth2/v2.0/token
+  2026-11-11T12:55:44.848Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:44 [DEBUG] Nov 11 12:55:44.848651 Request: ==> OUTGOING REQUEST (Try=1)
+  2026-11-11T12:55:44.848Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    POST https://login.microsoftonline.com/<TENANT_ID>/oauth2/v2.0/token
+  2026-11-11T12:55:44.848Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Client-Request-Id: REDACTED
+  2026-11-11T12:55:44.848Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Content-Length: 2422
+  2026-11-11T12:55:44.848Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Content-Type: application/x-www-form-urlencoded; charset=utf-8
+  2026-11-11T12:55:44.848Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Return-Client-Request-Id: REDACTED
+  2026-11-11T12:55:44.848Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    User-Agent: azsdk-go-azidentity/v1.14.1 (go1.26.5; linux)
+  2026-11-11T12:55:44.848Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Client-Cpu: REDACTED
+  2026-11-11T12:55:44.848Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Client-Os: REDACTED
+  2026-11-11T12:55:44.848Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Client-Sku: REDACTED
+  2026-11-11T12:55:44.848Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Client-Ver: REDACTED
+  2026-11-11T12:55:44.848Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0
+  2026-11-11T12:55:45.122Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:45 [DEBUG] Nov 11 12:55:45.122481 Response: ==> REQUEST/RESPONSE (Try=1/273.778012ms, OpTime=273.791833ms) -- RESPONSE RECEIVED
+  2026-11-11T12:55:45.122Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    POST https://login.microsoftonline.com/<TENANT_ID>/oauth2/v2.0/token
+  2026-11-11T12:55:45.122Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Client-Request-Id: REDACTED
+  2026-11-11T12:55:45.122Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Content-Length: 2422
+  2026-11-11T12:55:45.122Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Content-Type: application/x-www-form-urlencoded; charset=utf-8
+  2026-11-11T12:55:45.122Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Return-Client-Request-Id: REDACTED
+  2026-11-11T12:55:45.122Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    User-Agent: azsdk-go-azidentity/v1.14.1 (go1.26.5; linux)
+  2026-11-11T12:55:45.122Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Client-Cpu: REDACTED
+  2026-11-11T12:55:45.122Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Client-Os: REDACTED
+  2026-11-11T12:55:45.122Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Client-Sku: REDACTED
+  2026-11-11T12:55:45.122Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Client-Ver: REDACTED
+  2026-11-11T12:55:45.122Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    --------------------------------------------------------------------------------
+  2026-11-11T12:55:45.123Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    RESPONSE Status: 200 OK
+  2026-11-11T12:55:45.123Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Cache-Control: no-store, no-cache
+  2026-11-11T12:55:45.123Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Client-Request-Id: REDACTED
+  2026-11-11T12:55:45.123Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Content-Length: 2346
+  2026-11-11T12:55:45.123Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Content-Security-Policy-Report-Only: REDACTED
+  2026-11-11T12:55:45.123Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Content-Type: application/json; charset=utf-8
+  2026-11-11T12:55:45.123Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Date: Wed, 11 Nov 2026 12:55:44 GMT
+  2026-11-11T12:55:45.123Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Expires: -1
+  2026-11-11T12:55:45.123Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    P3p: REDACTED
+  2026-11-11T12:55:45.123Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Pragma: no-cache
+  2026-11-11T12:55:45.123Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Set-Cookie: REDACTED
+  2026-11-11T12:55:45.123Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Strict-Transport-Security: REDACTED
+  2026-11-11T12:55:45.123Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Content-Type-Options: REDACTED
+  2026-11-11T12:55:45.123Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Ms-Clientdata: REDACTED
+  2026-11-11T12:55:45.123Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Ms-Clitelem: REDACTED
+  2026-11-11T12:55:45.123Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Ms-Ests-Server: REDACTED
+  2026-11-11T12:55:45.123Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Ms-Httpver: REDACTED
+  2026-11-11T12:55:45.123Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Ms-Request-Id: 1944134f-c8d7-481b-9ce7-da8a3e3f2100
+  2026-11-11T12:55:45.123Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Ms-Srs: REDACTED
+  2026-11-11T12:55:45.123Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Xss-Protection: REDACTED
+  2026-11-11T12:55:45.123Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0
+  2026-11-11T12:55:45.123Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:45 [DEBUG] Nov 11 12:55:45.122499 Retry: response 200
+  2026-11-11T12:55:45.123Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:45 [DEBUG] Nov 11 12:55:45.122503 Retry: exit due to non-retriable status code
+  2026-11-11T12:55:45.123Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:45 [DEBUG] Nov 11 12:55:45.122715 Authentication: ClientAssertionCredential.GetToken() acquired a token for scope "https://graph.microsoft.com/.default"
+  2026-11-11T12:55:45.123Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:45 [DEBUG] Nov 11 12:55:45.122722 Authentication: ChainedTokenCredential authenticated with *provider.OidcCredential
+  2026-11-11T12:55:45.123Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:45 [DEBUG] Nov 11 12:55:45.122755 Request: ==> OUTGOING REQUEST (Try=1)
+  2026-11-11T12:55:45.123Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    POST https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/assignmentRequests
+  2026-11-11T12:55:45.123Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Accept: application/json
+  2026-11-11T12:55:45.123Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Authorization: REDACTED
+  2026-11-11T12:55:45.123Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Content-Length: 208
+  2026-11-11T12:55:45.123Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Content-Type: application/json
+  2026-11-11T12:55:45.123Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    User-Agent: HashiCorp Terraform/1.13.0 (+https://www.terraform.io) terraform-provider-msgraph/v0.6.0 pid-222c6c49-1b0a-5959-a213-6608f9eb8820
+  2026-11-11T12:55:45.123Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Ms-Correlation-Request-Id: 590e9e55-23f9-5979-80fe-9f40490eae46
+  2026-11-11T12:55:45.123Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0
+  2026-11-11T12:55:46.060Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:46 [DEBUG] Nov 11 12:55:46.059965 Response: ==> REQUEST/RESPONSE (Try=1/937.176576ms, OpTime=937.192279ms) -- RESPONSE RECEIVED
+  2026-11-11T12:55:46.060Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    POST https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/assignmentRequests
+  2026-11-11T12:55:46.060Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Accept: application/json
+  2026-11-11T12:55:46.060Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Authorization: REDACTED
+  2026-11-11T12:55:46.060Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Content-Length: 208
+  2026-11-11T12:55:46.060Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Content-Type: application/json
+  2026-11-11T12:55:46.060Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    User-Agent: HashiCorp Terraform/1.13.0 (+https://www.terraform.io) terraform-provider-msgraph/v0.6.0 pid-222c6c49-1b0a-5959-a213-6608f9eb8820
+  2026-11-11T12:55:46.060Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Ms-Correlation-Request-Id: 590e9e55-23f9-5979-80fe-9f40490eae46
+  2026-11-11T12:55:46.060Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    --------------------------------------------------------------------------------
+  2026-11-11T12:55:46.060Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    RESPONSE Status: 409 Conflict
+  2026-11-11T12:55:46.060Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Client-Request-Id: REDACTED
+  2026-11-11T12:55:46.060Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Content-Type: application/json
+  2026-11-11T12:55:46.060Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Date: Wed, 11 Nov 2026 12:55:45 GMT
+  2026-11-11T12:55:46.060Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Location: https://igaelm-asev3-ecapi-neu.igaelm-asev3-environment-neu.p.azurewebsites.net/api/v1/assignmentRequests
+  2026-11-11T12:55:46.060Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Request-Id: cc0bf1c9-2704-4afe-90d6-23d30d551b72
+  2026-11-11T12:55:46.060Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Strict-Transport-Security: max-age=31536000
+  2026-11-11T12:55:46.060Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    Vary: Accept-Encoding
+  2026-11-11T12:55:46.060Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:    X-Ms-Ags-Diagnostic: REDACTED
+  2026-11-11T12:55:46.060Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0
+  2026-11-11T12:55:46.060Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:46 [DEBUG] Live traffic: {"request":{"headers":{"Accept":"application/json","Authorization":"REDACTED","Content-Length":"208","Content-Type":"application/json","User-Agent":"HashiCorp Terraform/1.13.0 (+https://www.terraform.io) terraform-provider-msgraph/v0.6.0 pid-222c6c49-1b0a-5959-a213-6608f9eb8820","X-Ms-Correlation-Request-Id":"590e9e55-23f9-5979-80fe-9f40490eae46"},"method":"POST","url":"https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/assignmentRequests","body":"{\"assignment\":{\"accessPackageId\":\"21d188d5-0e76-493c-8c2a-42c7765b3019\",\"assignmentPolicyId\":\"d2252485-7f2f-4fa2-b47d-d17bd2566500\",\"targetId\":\"4fa3dad0-47cc-4d7e-ad28-e24a732cd1b8\"},\"requestType\":\"adminAdd\"}"},"response":{"statusCode":409,"headers":{"Client-Request-Id":"cc0bf1c9-2704-4afe-90d6-23d30d551b72","Content-Type":"application/json","Date":"Wed, 11 Nov 2026 12:55:45 GMT","Location":"https://igaelm-asev3-ecapi-neu.igaelm-asev3-environment-neu.p.azurewebsites.net/api/v1/assignmentRequests","Request-Id":"cc0bf1c9-2704-4afe-90d6-23d30d551b72","Strict-Transport-Security":"max-age=31536000","Vary":"Accept-Encoding","X-Ms-Ags-Diagnostic":"{\"ServerInfo\":{\"DataCenter\":\"Central US\",\"Slice\":\"E\",\"Ring\":\"4\",\"ScaleUnit\":\"002\",\"RoleInstance\":\"DS3PEPF0001C484\"}}"},"body":"{\"error\":{\"code\":\"InvalidRequestExistingGrant\",\"message\":\"There is already an existing access package assignment with id: 067e7de9-39d6-4e5d-9c95-e6456be7f05b\",\"details\":[],\"innerError\":{\"date\":\"2026-11-11T12:55:46\",\"request-id\":\"cc0bf1c9-2704-4afe-90d6-23d30d551b72\",\"client-request-id\":\"cc0bf1c9-2704-4afe-90d6-23d30d551b72\"}}}"}}
+  2026-11-11T12:55:46.060Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:46 [DEBUG] Nov 11 12:55:46.060058 Retry: response 409
+  2026-11-11T12:55:46.060Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:46 [DEBUG] Nov 11 12:55:46.060062 Retry: exit due to non-retriable status code
+  2026-11-11T12:55:46.060Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 12:55:46 [DEBUG] Nov 11 12:55:46.060095 ResponseError: POST https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/assignmentRequests
+  2026-11-11T12:55:46.060Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: --------------------------------------------------------------------------------
+  2026-11-11T12:55:46.060Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: RESPONSE 409: 409 Conflict
+  2026-11-11T12:55:46.060Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: ERROR CODE: InvalidRequestExistingGrant
+  2026-11-11T12:55:46.060Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: --------------------------------------------------------------------------------
+  2026-11-11T12:55:46.060Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: {
+  2026-11-11T12:55:46.060Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:   "error": {
+  2026-11-11T12:55:46.060Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:     "code": "InvalidRequestExistingGrant",
+  2026-11-11T12:55:46.060Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:     "message": "There is already an existing access package assignment with id: 067e7de9-39d6-4e5d-9c95-e6456be7f05b",
+  2026-11-11T12:55:46.060Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:     "details": [],
+  2026-11-11T12:55:46.060Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:     "innerError": {
+  2026-11-11T12:55:46.060Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:       "date": "2026-11-11T12:55:46",
+  2026-11-11T12:55:46.060Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:       "request-id": "cc0bf1c9-2704-4afe-90d6-23d30d551b72",
+  2026-11-11T12:55:46.060Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:       "client-request-id": "cc0bf1c9-2704-4afe-90d6-23d30d551b72"
+  2026-11-11T12:55:46.060Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:     }
+  2026-11-11T12:55:46.060Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0:   }
+  2026-11-11T12:55:46.060Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: }
+  2026-11-11T12:55:46.060Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: --------------------------------------------------------------------------------
+  2026-11-11T12:55:46.060Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0
+  2026-11-11T12:55:46.060Z [ERROR] provider.terraform-provider-msgraph_v0.6.0: Response contains error diagnostic:
+    diagnostic_detail=
+    | POST https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/assignmentRequests
+    | --------------------------------------------------------------------------------
+    | RESPONSE 409: 409 Conflict
+    | ERROR CODE: InvalidRequestExistingGrant
+    | --------------------------------------------------------------------------------
+    | {
+    |   "error": {
+    |     "code": "InvalidRequestExistingGrant",
+    |     "message": "There is already an existing access package assignment with id: 067e7de9-39d6-4e5d-9c95-e6456be7f05b",
+    |     "details": [],
+    |     "innerError": {
+    |       "date": "2026-11-11T12:55:46",
+    |       "request-id": "cc0bf1c9-2704-4afe-90d6-23d30d551b72",
+    |       "client-request-id": "cc0bf1c9-2704-4afe-90d6-23d30d551b72"
+    |     }
+    |   }
+    | }
+    | --------------------------------------------------------------------------------
+     tf_proto_version=6.11 tf_resource_type=msgraph_resource tf_rpc=ApplyResourceChange @caller=github.com/hashicorp/terraform-plugin-go@v0.31.0/tfprotov6/internal/diag/diagnostics.go:58 @module=sdk.proto diagnostic_severity=ERROR diagnostic_summary="Failed to create resource" tf_provider_addr=registry.terraform.io/microsoft/msgraph tf_req_id=b9c1a186-21db-a394-c681-a1a7c1c8c177 timestamp=2026-11-11T12:55:46.060Z
+  2026-11-11T12:55:46.061Z [DEBUG] State storage *remote.State declined to persist a state snapshot
+  2026-11-11T12:55:46.061Z [ERROR] vertex "msgraph_resource.request" error: Failed to create resource
+  2026-11-11T12:55:46.061Z [DEBUG] states/remote: state read serial is: 3; serial is: 3
+  2026-11-11T12:55:46.061Z [DEBUG] states/remote: state read lineage is: 94ce3ec8-7474-836f-0bbe-fa6b5da6d110; lineage is: 94ce3ec8-7474-836f-0bbe-fa6b5da6d110
+  
+  Error: Failed to create resource
+  
+    with msgraph_resource.request,
+    on main.tf line 32, in resource "msgraph_resource" "request":
+    32: resource "msgraph_resource" "request" {
+  
+  POST
+  https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/assignmentRequests
+  --------------------------------------------------------------------------------
+  RESPONSE 409: 409 Conflict
+  ERROR CODE: InvalidRequestExistingGrant
+  --------------------------------------------------------------------------------
+  {
+    "error": {
+      "code": "InvalidRequestExistingGrant",
+      "message": "There is already an existing access package assignment with id: 067e7de9-39d6-4e5d-9c95-e6456be7f05b",
+      "details": [],
+      "innerError": {
+        "date": "2026-11-11T12:55:46",
+        "request-id": "cc0bf1c9-2704-4afe-90d6-23d30d551b72",
+        "client-request-id": "cc0bf1c9-2704-4afe-90d6-23d30d551b72"
+      }
+    }
+  }
+  --------------------------------------------------------------------------------
+  
+  2026-11-11T12:55:46.533Z [DEBUG] provider.stdio: received EOF, stopping recv loop: err="rpc error: code = Unavailable desc = error reading from server: EOF"
+  2026-11-11T12:55:46.534Z [INFO]  provider: plugin process exited: plugin=.terraform/providers/registry.opentofu.org/microsoft/msgraph/0.6.0/linux_amd64/terraform-provider-msgraph_v0.6.0 id=2610
+  2026-11-11T12:55:46.534Z [DEBUG] provider: plugin exited
+  
+  exit status 1
+
+======================================== outcome
+Outcome:    failure

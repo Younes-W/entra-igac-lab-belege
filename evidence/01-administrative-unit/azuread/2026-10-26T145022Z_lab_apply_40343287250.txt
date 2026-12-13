@@ -1,0 +1,60 @@
+Resource:   01-administrative-unit
+Provider:   azuread
+Account:    lab
+Command:    apply
+Expected:   Privileged identity has now AdministrativeUnit.ReadWrite.All (granted after the least-privilege identity's apply failed with 403). Per docs this is sufficient: apply succeeds, 1 added. Source: https://learn.microsoft.com/en-us/graph/api/directory-post-administrativeunits?view=graph-rest-1.0&tabs=http
+Time (UTC): 2026-10-26T14:49:51Z
+Commit:     eac228f9451423a40b8a8a8b6c16930ed45f87c9
+Run:        https://github.com/Younes-W/entra-igac-lab/actions/runs/40343287250
+terragrunt version v1.2.1
+======================================== init
+14:49:58.733 INFO   Downloading OpenTofu/Terraform configurations from /home/runner/work/entra-igac-lab/entra-igac-lab/infra/catalog/units/01-administrative-unit/azuread into ./.terragrunt-cache/hzDpRkEsMYwGqOdB-cxXam8mSc8/6y3ex-yRVaJxyJQFGmXQn2EHnuw
+14:49:58.782 STDOUT tofu: Initializing the backend...
+14:50:00.750 STDOUT tofu: Successfully configured the backend "azurerm"! OpenTofu will automatically
+14:50:00.750 STDOUT tofu: use this backend unless the backend configuration changes.
+14:50:01.085 STDOUT tofu: Initializing provider plugins...
+14:50:01.085 STDOUT tofu: - Reusing previous version of hashicorp/azuread from the dependency lock file
+14:50:02.091 STDOUT tofu: - Installing hashicorp/azuread v3.10.0 to the shared cache directory...
+14:50:03.006 STDOUT tofu: - Installed hashicorp/azuread v3.10.0 (signed, key ID 0C0AF313E5FD9F80)
+14:50:03.006 STDOUT tofu: - Using hashicorp/azuread v3.10.0 from the shared cache directory
+14:50:03.006 STDOUT tofu: Providers are signed by their developers.
+14:50:03.006 STDOUT tofu: If you'd like to know more about provider signing, you can read about it here:
+14:50:03.006 STDOUT tofu: https://opentofu.org/docs/cli/plugins/signing/
+14:50:03.006 STDOUT tofu: OpenTofu has been successfully initialized!
+14:50:03.007 STDOUT tofu: You may now begin working with OpenTofu. Try running "tofu plan" to see
+14:50:03.007 STDOUT tofu: any changes that are required for your infrastructure. All OpenTofu commands
+14:50:03.007 STDOUT tofu: should now work.
+14:50:03.007 STDOUT tofu: If you ever set or change modules or backend configuration for OpenTofu,
+14:50:03.007 STDOUT tofu: rerun this command to reinitialize your working directory. If you forget, other
+14:50:03.007 STDOUT tofu: commands will detect it and remind you to do so if necessary.
+======================================== versions
+OpenTofu v1.13.2
+on linux_amd64
++ provider registry.opentofu.org/hashicorp/azuread v3.10.0
+======================================== apply
+14:50:05.761 STDOUT tofu: Acquiring state lock. This may take a few moments...
+14:50:07.235 STDOUT tofu: OpenTofu used the selected providers to generate the following execution
+14:50:07.235 STDOUT tofu: plan. Resource actions are indicated with the following symbols:
+14:50:07.235 STDOUT tofu:   + create
+14:50:07.235 STDOUT tofu: OpenTofu will perform the following actions:
+14:50:07.235 STDOUT tofu:   # azuread_administrative_unit.this will be created
+14:50:07.235 STDOUT tofu:   + resource "azuread_administrative_unit" "this" {
+14:50:07.235 STDOUT tofu:       + description               = "Administrative unit for the bachelor thesis lab"
+14:50:07.235 STDOUT tofu:       + display_name              = "igac-lab-au"
+14:50:07.235 STDOUT tofu:       + hidden_membership_enabled = false
+14:50:07.235 STDOUT tofu:       + id                        = (known after apply)
+14:50:07.235 STDOUT tofu:       + members                   = (known after apply)
+14:50:07.235 STDOUT tofu:       + object_id                 = (known after apply)
+14:50:07.235 STDOUT tofu:       + prevent_duplicate_names   = false
+14:50:07.235 STDOUT tofu:     }
+14:50:07.235 STDOUT tofu: Plan: 1 to add, 0 to change, 0 to destroy.
+14:50:07.235 STDOUT tofu: Changes to Outputs:
+14:50:07.235 STDOUT tofu:   + object_id = (known after apply)
+14:50:08.049 STDOUT tofu: azuread_administrative_unit.this: Creating...
+14:50:10.143 STDOUT tofu: azuread_administrative_unit.this: Creation complete after 2s [id=/directory/administrativeUnits/f2cf1dab-f208-445a-b678-6562f63ef2cb]
+14:50:10.869 STDOUT tofu: Releasing state lock. This may take a few moments...
+14:50:11.113 STDOUT tofu: Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
+14:50:11.113 STDOUT tofu: Outputs:
+14:50:11.113 STDOUT tofu: object_id = "f2cf1dab-f208-445a-b678-6562f63ef2cb"
+======================================== outcome
+Outcome:    success

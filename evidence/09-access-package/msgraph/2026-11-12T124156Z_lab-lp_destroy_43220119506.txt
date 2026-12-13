@@ -1,0 +1,74 @@
+Resource:   09-access-package
+Provider:   msgraph
+Account:    lab-lp
+Command:    destroy
+Expected:   DELETE returns 204 (Catalog owner suffices per Graph docs). msgraph then polls GET until 404 three times in a row (source v0.6.0); if a catalog-scoped role gets 403 instead of 404 for deleted objects as in unit 12 (B12.7, B12.8), the destroy fails with an error while the access package is actually deleted. Assumption, tests whether the 403 issue is platform-wide. Source: https://learn.microsoft.com/en-us/graph/api/accesspackage-delete?view=graph-rest-1.0
+Debug:      true
+Time (UTC): 2026-11-12T12:41:03Z
+Commit:     e31347661cb1e0689a801edfde138e686f4bad02
+Run:        https://github.com/Younes-W/entra-igac-lab/actions/runs/43220119506
+terragrunt version v1.2.1
+======================================== init
+12:41:11.826 INFO   Downloading OpenTofu/Terraform configurations from /home/runner/work/entra-igac-lab/entra-igac-lab/infra/catalog/units/09-access-package/msgraph into ./.terragrunt-cache/hzf6I75PS1tSN6dyWsNNMxXTzc4/Natgz0SrUokpLhFPqX69FP9Xe_w
+12:41:11.867 STDOUT tofu: Initializing the backend...
+12:41:13.631 STDOUT tofu: Successfully configured the backend "azurerm"! OpenTofu will automatically
+12:41:13.631 STDOUT tofu: use this backend unless the backend configuration changes.
+12:41:13.929 STDOUT tofu: Initializing provider plugins...
+12:41:13.929 STDOUT tofu: - Reusing previous version of microsoft/msgraph from the dependency lock file
+12:41:14.529 STDOUT tofu: - Installing microsoft/msgraph v0.6.0 to the shared cache directory...
+12:41:15.036 STDOUT tofu: - Installed microsoft/msgraph v0.6.0. Signature validation was skipped due to the registry not containing GPG keys for this provider
+12:41:15.036 STDOUT tofu: - Using microsoft/msgraph v0.6.0 from the shared cache directory
+12:41:15.036 STDOUT tofu: OpenTofu has been successfully initialized!
+12:41:15.036 STDOUT tofu: You may now begin working with OpenTofu. Try running "tofu plan" to see
+12:41:15.036 STDOUT tofu: any changes that are required for your infrastructure. All OpenTofu commands
+12:41:15.036 STDOUT tofu: should now work.
+12:41:15.036 STDOUT tofu: If you ever set or change modules or backend configuration for OpenTofu,
+12:41:15.036 STDOUT tofu: rerun this command to reinitialize your working directory. If you forget, other
+12:41:15.036 STDOUT tofu: commands will detect it and remind you to do so if necessary.
+======================================== versions
+OpenTofu v1.13.2
+on linux_amd64
++ provider registry.opentofu.org/microsoft/msgraph v0.6.0
+======================================== destroy
+12:41:28.236 STDOUT tofu: Acquiring state lock. This may take a few moments...
+12:41:28.684 STDOUT tofu: msgraph_resource.this: Refreshing state... [id=21d188d5-0e76-493c-8c2a-42c7765b3019]
+12:41:30.313 STDOUT tofu: OpenTofu used the selected providers to generate the following execution
+12:41:30.313 STDOUT tofu: plan. Resource actions are indicated with the following symbols:
+12:41:30.314 STDOUT tofu:   - destroy
+12:41:30.314 STDOUT tofu: OpenTofu will perform the following actions:
+12:41:30.314 STDOUT tofu:   # msgraph_resource.this will be destroyed
+12:41:30.314 STDOUT tofu:   - resource "msgraph_resource" "this" {
+12:41:30.314 STDOUT tofu:       - api_version             = "v1.0" -> null
+12:41:30.314 STDOUT tofu:       - body                    = {
+12:41:30.314 STDOUT tofu:           - catalog     = {
+12:41:30.314 STDOUT tofu:               - id = "091d4c98-2534-4dc3-a966-b75faa31a6bb"
+12:41:30.314 STDOUT tofu:             }
+12:41:30.314 STDOUT tofu:           - description = "Access package managed by OpenTofu"
+12:41:30.314 STDOUT tofu:           - displayName = "IGAC Lab Access Package"
+12:41:30.314 STDOUT tofu:         } -> null
+12:41:30.314 STDOUT tofu:       - id                      = "21d188d5-0e76-493c-8c2a-42c7765b3019" -> null
+12:41:30.314 STDOUT tofu:       - ignore_missing_property = true -> null
+12:41:30.314 STDOUT tofu:       - output                  = {} -> null
+12:41:30.314 STDOUT tofu:       - resource_url            = "identityGovernance/entitlementManagement/accessPackages/21d188d5-0e76-493c-8c2a-42c7765b3019" -> null
+12:41:30.314 STDOUT tofu:       - url                     = "identityGovernance/entitlementManagement/accessPackages" -> null
+12:41:30.314 STDOUT tofu:     }
+12:41:30.314 STDOUT tofu: Plan: 0 to add, 0 to change, 1 to destroy.
+12:41:30.314 STDOUT tofu: Changes to Outputs:
+12:41:30.314 STDOUT tofu:   - id = "21d188d5-0e76-493c-8c2a-42c7765b3019" -> null
+12:41:30.343 STDOUT tofu: msgraph_resource.this: Destroying... [id=21d188d5-0e76-493c-8c2a-42c7765b3019]
+12:41:40.344 STDOUT tofu: msgraph_resource.this: Still destroying... [id=21d188d5-0e76-493c-8c2a-42c7765b3019, 10s elapsed]
+12:41:42.854 STDOUT tofu: msgraph_resource.this: Destruction complete after 13s
+12:41:43.553 STDOUT tofu: Releasing state lock. This may take a few moments...
+12:41:43.744 STDOUT tofu: Destroy complete! Resources: 1 destroyed.
+======================================== guardrail G1
+Access package: 21d188d5-0e76-493c-8c2a-42c7765b3019
+GET assignments returned 400: {"error":{"code":"InvalidEntitlement","message":"The entitlement 21d188d5-0e76-493c-8c2a-42c7765b3019 is invalid.","details":[],"innerError":{"date":"2026-11-12T12:41:45","request-id":"e6e05afc-abdd-4a30-aa67-aae4b8a9650a","client-request-id":"e6e05afc-abdd-4a30-aa67-aae4b8a9650a"}}}
+Guardrail G1: failed, Graph query not possible
+======================================== outcome
+Outcome:    success, guardrail G1 failed
+======================================== debug log
+2026-11-12T12:41:30.273Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/12 12:41:30 [DEBUG] Live traffic: {"request":{"headers":{"Accept":"application/json","Authorization":"REDACTED","User-Agent":"HashiCorp Terraform/1.13.0 (+https://www.terraform.io) terraform-provider-msgraph/v0.6.0 pid-222c6c49-1b0a-5959-a213-6608f9eb8820","X-Ms-Correlation-Request-Id":"b3d6c1bf-a837-fb0f-5ce6-f3cc19b948f3"},"method":"GET","url":"https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/accessPackages/21d188d5-0e76-493c-8c2a-42c7765b3019","body":""},"response":{"statusCode":200,"headers":{"Cache-Control":"private","Client-Request-Id":"987d9346-b182-40db-bb1a-93e26a328eb0","Content-Type":"application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8","Date":"Thu, 12 Nov 2026 12:41:29 GMT","Odata-Version":"4.0","Request-Id":"987d9346-b182-40db-bb1a-93e26a328eb0","Strict-Transport-Security":"max-age=31536000","Vary":"Accept-Encoding","X-Ms-Ags-Diagnostic":"{\"ServerInfo\":{\"DataCenter\":\"West US 2\",\"Slice\":\"E\",\"Ring\":\"4\",\"ScaleUnit\":\"004\",\"RoleInstance\":\"MW2PEPF00013F54\"}}"},"body":"{\"@odata.context\":\"https://graph.microsoft.com/v1.0/$metadata#identityGovernance/entitlementManagement/accessPackages/$entity\",\"id\":\"21d188d5-0e76-493c-8c2a-42c7765b3019\",\"displayName\":\"IGAC Lab Access Package\",\"uniqueName\":null,\"description\":\"Access package managed by OpenTofu\",\"isHidden\":false,\"createdDateTime\":\"2026-11-10T17:58:13.767Z\",\"modifiedDateTime\":\"2026-11-12T12:40:05.85Z\"}"}}
+2026-11-12T12:41:31.998Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/12 12:41:31 [DEBUG] Live traffic: {"request":{"headers":{"Accept":"application/json","Authorization":"REDACTED","User-Agent":"HashiCorp Terraform/1.13.0 (+https://www.terraform.io) terraform-provider-msgraph/v0.6.0 pid-222c6c49-1b0a-5959-a213-6608f9eb8820","X-Ms-Correlation-Request-Id":"690aac4f-e078-0c62-5191-59bfcd92ee9f"},"method":"DELETE","url":"https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/accessPackages/21d188d5-0e76-493c-8c2a-42c7765b3019","body":""},"response":{"statusCode":204,"headers":{"Client-Request-Id":"8521c6a4-936b-4bfd-b4b9-09267d0efc67","Date":"Thu, 12 Nov 2026 12:41:31 GMT","Request-Id":"8521c6a4-936b-4bfd-b4b9-09267d0efc67","Strict-Transport-Security":"max-age=31536000","X-Ms-Ags-Diagnostic":"{\"ServerInfo\":{\"DataCenter\":\"West US 2\",\"Slice\":\"E\",\"Ring\":\"4\",\"ScaleUnit\":\"001\",\"RoleInstance\":\"MW2PEPF00014A42\"}}"},"body":""}}
+2026-11-12T12:41:32.261Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/12 12:41:32 [DEBUG] Live traffic: {"request":{"headers":{"Accept":"application/json","Authorization":"REDACTED","User-Agent":"HashiCorp Terraform/1.13.0 (+https://www.terraform.io) terraform-provider-msgraph/v0.6.0 pid-222c6c49-1b0a-5959-a213-6608f9eb8820","X-Ms-Correlation-Request-Id":"690aac4f-e078-0c62-5191-59bfcd92ee9f"},"method":"GET","url":"https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/accessPackages/21d188d5-0e76-493c-8c2a-42c7765b3019","body":""},"response":{"statusCode":404,"headers":{"Client-Request-Id":"5a8fd8cf-5632-4b92-9bab-6041691000cc","Content-Type":"application/json","Date":"Thu, 12 Nov 2026 12:41:31 GMT","Request-Id":"5a8fd8cf-5632-4b92-9bab-6041691000cc","Strict-Transport-Security":"max-age=31536000","Vary":"Accept-Encoding","X-Ms-Ags-Diagnostic":"{\"ServerInfo\":{\"DataCenter\":\"West US 2\",\"Slice\":\"E\",\"Ring\":\"4\",\"ScaleUnit\":\"001\",\"RoleInstance\":\"MW2PEPF00014A42\"}}"},"body":"{\"error\":{\"code\":\"AccessPackageNotFound\",\"message\":\"The access package was not found.\",\"details\":[],\"innerError\":{\"date\":\"2026-11-12T12:41:32\",\"request-id\":\"5a8fd8cf-5632-4b92-9bab-6041691000cc\",\"client-request-id\":\"5a8fd8cf-5632-4b92-9bab-6041691000cc\"}}}"}}
+2026-11-12T12:41:37.491Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/12 12:41:37 [DEBUG] Live traffic: {"request":{"headers":{"Accept":"application/json","Authorization":"REDACTED","User-Agent":"HashiCorp Terraform/1.13.0 (+https://www.terraform.io) terraform-provider-msgraph/v0.6.0 pid-222c6c49-1b0a-5959-a213-6608f9eb8820","X-Ms-Correlation-Request-Id":"690aac4f-e078-0c62-5191-59bfcd92ee9f"},"method":"GET","url":"https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/accessPackages/21d188d5-0e76-493c-8c2a-42c7765b3019","body":""},"response":{"statusCode":404,"headers":{"Client-Request-Id":"6c1d96cf-91ea-4459-af74-16e9e1b76e21","Content-Type":"application/json","Date":"Thu, 12 Nov 2026 12:41:36 GMT","Request-Id":"6c1d96cf-91ea-4459-af74-16e9e1b76e21","Strict-Transport-Security":"max-age=31536000","Vary":"Accept-Encoding","X-Ms-Ags-Diagnostic":"{\"ServerInfo\":{\"DataCenter\":\"West US 2\",\"Slice\":\"E\",\"Ring\":\"4\",\"ScaleUnit\":\"001\",\"RoleInstance\":\"MW2PEPF00014A42\"}}"},"body":"{\"error\":{\"code\":\"AccessPackageNotFound\",\"message\":\"The access package was not found.\",\"details\":[],\"innerError\":{\"date\":\"2026-11-12T12:41:37\",\"request-id\":\"6c1d96cf-91ea-4459-af74-16e9e1b76e21\",\"client-request-id\":\"6c1d96cf-91ea-4459-af74-16e9e1b76e21\"}}}"}}
+2026-11-12T12:41:42.853Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/12 12:41:42 [DEBUG] Live traffic: {"request":{"headers":{"Accept":"application/json","Authorization":"REDACTED","User-Agent":"HashiCorp Terraform/1.13.0 (+https://www.terraform.io) terraform-provider-msgraph/v0.6.0 pid-222c6c49-1b0a-5959-a213-6608f9eb8820","X-Ms-Correlation-Request-Id":"690aac4f-e078-0c62-5191-59bfcd92ee9f"},"method":"GET","url":"https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/accessPackages/21d188d5-0e76-493c-8c2a-42c7765b3019","body":""},"response":{"statusCode":404,"headers":{"Client-Request-Id":"759b67e7-4441-466c-a64e-33bc7590ec56","Content-Type":"application/json","Date":"Thu, 12 Nov 2026 12:41:42 GMT","Request-Id":"759b67e7-4441-466c-a64e-33bc7590ec56","Strict-Transport-Security":"max-age=31536000","Vary":"Accept-Encoding","X-Ms-Ags-Diagnostic":"{\"ServerInfo\":{\"DataCenter\":\"West US 2\",\"Slice\":\"E\",\"Ring\":\"4\",\"ScaleUnit\":\"001\",\"RoleInstance\":\"MW2PEPF00014A42\"}}"},"body":"{\"error\":{\"code\":\"AccessPackageNotFound\",\"message\":\"The access package was not found.\",\"details\":[],\"innerError\":{\"date\":\"2026-11-12T12:41:42\",\"request-id\":\"759b67e7-4441-466c-a64e-33bc7590ec56\",\"client-request-id\":\"759b67e7-4441-466c-a64e-33bc7590ec56\"}}}"}}

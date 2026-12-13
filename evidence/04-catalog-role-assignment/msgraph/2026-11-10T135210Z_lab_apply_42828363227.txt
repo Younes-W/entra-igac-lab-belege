@@ -1,0 +1,62 @@
+Resource:   04-catalog-role-assignment
+Provider:   msgraph
+Account:    lab
+Command:    apply
+Expected:   Graph rejected directoryScopeId "/" (400, AppScopeId null) although the docs specify it for tenant-wide entitlement management scope. Untested assumption: appScopeId "/" is accepted, apply succeeds, 1 added.
+Time (UTC): 2026-11-10T13:51:36Z
+Commit:     c6e40858e935092aa0256b7c497f9d2fda7bb59e
+Run:        https://github.com/Younes-W/entra-igac-lab/actions/runs/42828363227
+terragrunt version v1.2.1
+======================================== init
+13:51:40.738 INFO   Downloading OpenTofu/Terraform configurations from /home/runner/work/entra-igac-lab/entra-igac-lab/infra/catalog/units/04-catalog-role-assignment/msgraph into ./.terragrunt-cache/FJVljQO7VKszWA_ay_XfyEzOrHc/P9hQJYL3cNZ052Hsn_Sb8zcoZtw
+13:51:40.796 STDOUT tofu: Initializing the backend...
+13:51:42.216 STDOUT tofu: Successfully configured the backend "azurerm"! OpenTofu will automatically
+13:51:42.216 STDOUT tofu: use this backend unless the backend configuration changes.
+13:51:42.428 STDOUT tofu: Initializing provider plugins...
+13:51:42.428 STDOUT tofu: - Reusing previous version of microsoft/msgraph from the dependency lock file
+13:51:42.814 STDOUT tofu: - Installing microsoft/msgraph v0.6.0 to the shared cache directory...
+13:51:43.479 STDOUT tofu: - Installed microsoft/msgraph v0.6.0. Signature validation was skipped due to the registry not containing GPG keys for this provider
+13:51:43.479 STDOUT tofu: - Using microsoft/msgraph v0.6.0 from the shared cache directory
+13:51:43.479 STDOUT tofu: OpenTofu has been successfully initialized!
+13:51:43.479 STDOUT tofu: You may now begin working with OpenTofu. Try running "tofu plan" to see
+13:51:43.479 STDOUT tofu: any changes that are required for your infrastructure. All OpenTofu commands
+13:51:43.479 STDOUT tofu: should now work.
+13:51:43.479 STDOUT tofu: If you ever set or change modules or backend configuration for OpenTofu,
+13:51:43.479 STDOUT tofu: rerun this command to reinitialize your working directory. If you forget, other
+13:51:43.479 STDOUT tofu: commands will detect it and remind you to do so if necessary.
+======================================== versions
+OpenTofu v1.13.2
+on linux_amd64
++ provider registry.opentofu.org/microsoft/msgraph v0.6.0
+======================================== apply
+13:51:45.561 STDOUT tofu: Acquiring state lock. This may take a few moments...
+13:51:45.821 STDOUT tofu: OpenTofu used the selected providers to generate the following execution
+13:51:45.821 STDOUT tofu: plan. Resource actions are indicated with the following symbols:
+13:51:45.821 STDOUT tofu:   + create
+13:51:45.821 STDOUT tofu: OpenTofu will perform the following actions:
+13:51:45.821 STDOUT tofu:   # msgraph_resource.this will be created
+13:51:45.821 STDOUT tofu:   + resource "msgraph_resource" "this" {
+13:51:45.821 STDOUT tofu:       + api_version             = "v1.0"
+13:51:45.821 STDOUT tofu:       + body                    = {
+13:51:45.821 STDOUT tofu:           + appScopeId       = "/"
+13:51:45.821 STDOUT tofu:           + principalId      = "22a7c151-548e-48c9-83e3-27dd657ba314"
+13:51:45.821 STDOUT tofu:           + roleDefinitionId = "ba92d953-d8e0-4e39-a797-0cbedb0a89e8"
+13:51:45.821 STDOUT tofu:         }
+13:51:45.821 STDOUT tofu:       + id                      = (known after apply)
+13:51:45.821 STDOUT tofu:       + ignore_missing_property = true
+13:51:45.821 STDOUT tofu:       + output                  = (known after apply)
+13:51:45.821 STDOUT tofu:       + resource_url            = (known after apply)
+13:51:45.821 STDOUT tofu:       + url                     = "roleManagement/entitlementManagement/roleAssignments"
+13:51:45.821 STDOUT tofu:     }
+13:51:45.821 STDOUT tofu: Plan: 1 to add, 0 to change, 0 to destroy.
+13:51:45.822 STDOUT tofu: Changes to Outputs:
+13:51:45.822 STDOUT tofu:   + id = (known after apply)
+13:51:45.864 STDOUT tofu: msgraph_resource.this: Creating...
+13:51:55.865 STDOUT tofu: msgraph_resource.this: Still creating... [10s elapsed]
+13:51:59.719 STDOUT tofu: msgraph_resource.this: Creation complete after 14s [id=26abf8d1-f5af-4902-8570-7e4ef34cd5db]
+13:52:00.328 STDOUT tofu: Releasing state lock. This may take a few moments...
+13:52:00.336 STDOUT tofu: Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
+13:52:00.336 STDOUT tofu: Outputs:
+13:52:00.336 STDOUT tofu: id = "26abf8d1-f5af-4902-8570-7e4ef34cd5db"
+======================================== outcome
+Outcome:    success

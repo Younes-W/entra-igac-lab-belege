@@ -1,0 +1,36 @@
+Resource:   06-group
+Provider:   azuread
+Account:    lab-lp
+Command:    plan
+Expected:   Uncertain. Directory Readers removed at 10:54 UTC. Least-Privilege Identity is group owner and User Administrator on the AU containing the group. No changes = Directory Readers not needed for reading the group. 403 = role needed.
+Time (UTC): 2026-11-11T11:05:22Z
+Commit:     8e28c6937206467eca8eefb7f975314e193e1dda
+Run:        https://github.com/Younes-W/entra-igac-lab/actions/runs/43008988878
+terragrunt version v1.2.1
+======================================== init
+11:05:31.381 INFO   Downloading OpenTofu/Terraform configurations from /home/runner/work/entra-igac-lab/entra-igac-lab/infra/catalog/units/06-group/azuread into ./.terragrunt-cache/gcFu7rE7XAsSxVqq6fBouHIR4sE/h7BBL6pL2qFHc3l6GfT_NJAKuAQ
+11:05:31.431 STDOUT tofu: Initializing the backend...
+11:05:33.131 STDOUT tofu: Successfully configured the backend "azurerm"! OpenTofu will automatically
+11:05:33.131 STDOUT tofu: use this backend unless the backend configuration changes.
+11:05:33.369 STDOUT tofu: Initializing provider plugins...
+11:05:33.369 STDOUT tofu: - Reusing previous version of hashicorp/azuread from the dependency lock file
+11:05:33.414 STDOUT tofu: - Detected previously-installed hashicorp/azuread v3.10.0 in the shared cache directory
+11:05:33.415 STDOUT tofu: - Using hashicorp/azuread v3.10.0 from the shared cache directory
+11:05:33.415 STDOUT tofu: OpenTofu has been successfully initialized!
+11:05:33.415 STDOUT tofu: You may now begin working with OpenTofu. Try running "tofu plan" to see
+11:05:33.415 STDOUT tofu: any changes that are required for your infrastructure. All OpenTofu commands
+11:05:33.415 STDOUT tofu: should now work.
+11:05:33.415 STDOUT tofu: If you ever set or change modules or backend configuration for OpenTofu,
+11:05:33.415 STDOUT tofu: rerun this command to reinitialize your working directory. If you forget, other
+11:05:33.415 STDOUT tofu: commands will detect it and remind you to do so if necessary.
+======================================== versions
+OpenTofu v1.13.2
+on linux_amd64
++ provider registry.opentofu.org/hashicorp/azuread v3.10.0
+======================================== plan
+11:05:39.711 STDOUT tofu: Acquiring state lock. This may take a few moments...
+11:05:40.821 STDOUT tofu: azuread_group.this: Refreshing state... [id=/groups/59afd87d-c9c1-4494-9b60-a4644404e67a]
+11:05:42.034 STDOUT tofu: No changes. Your infrastructure matches the configuration.
+11:05:42.433 STDOUT tofu: Releasing state lock. This may take a few moments...
+======================================== outcome
+Outcome:    success

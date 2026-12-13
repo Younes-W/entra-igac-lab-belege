@@ -1,0 +1,36 @@
+Resource:   07-au-membership
+Provider:   azuread
+Account:    lab
+Command:    plan
+Expected:   No changes.
+Time (UTC): 2026-11-10T17:35:07Z
+Commit:     331529228a12eca0d209d6db6c427e9de246402a
+Run:        https://github.com/Younes-W/entra-igac-lab/actions/runs/42866421275
+terragrunt version v1.2.1
+======================================== init
+17:35:15.779 INFO   Downloading OpenTofu/Terraform configurations from /home/runner/work/entra-igac-lab/entra-igac-lab/infra/catalog/units/07-au-membership/azuread into ./.terragrunt-cache/OGe9RhQxtNyz_PMwtRzlwJaHUEA/t75561JRypHtL-2jUsw1JZHttV0
+17:35:15.825 STDOUT tofu: Initializing the backend...
+17:35:17.521 STDOUT tofu: Successfully configured the backend "azurerm"! OpenTofu will automatically
+17:35:17.521 STDOUT tofu: use this backend unless the backend configuration changes.
+17:35:17.797 STDOUT tofu: Initializing provider plugins...
+17:35:17.797 STDOUT tofu: - Reusing previous version of hashicorp/azuread from the dependency lock file
+17:35:17.837 STDOUT tofu: - Detected previously-installed hashicorp/azuread v3.10.0 in the shared cache directory
+17:35:17.838 STDOUT tofu: - Using hashicorp/azuread v3.10.0 from the shared cache directory
+17:35:17.838 STDOUT tofu: OpenTofu has been successfully initialized!
+17:35:17.838 STDOUT tofu: You may now begin working with OpenTofu. Try running "tofu plan" to see
+17:35:17.838 STDOUT tofu: any changes that are required for your infrastructure. All OpenTofu commands
+17:35:17.838 STDOUT tofu: should now work.
+17:35:17.838 STDOUT tofu: If you ever set or change modules or backend configuration for OpenTofu,
+17:35:17.838 STDOUT tofu: rerun this command to reinitialize your working directory. If you forget, other
+17:35:17.838 STDOUT tofu: commands will detect it and remind you to do so if necessary.
+======================================== versions
+OpenTofu v1.13.2
+on linux_amd64
++ provider registry.opentofu.org/hashicorp/azuread v3.10.0
+======================================== plan
+17:35:23.922 STDOUT tofu: Acquiring state lock. This may take a few moments...
+17:35:25.009 STDOUT tofu: azuread_administrative_unit_member.this: Refreshing state... [id=/directory/administrativeUnits/f2cf1dab-f208-445a-b678-6562f63ef2cb/members/4fa3dad0-47cc-4d7e-ad28-e24a732cd1b8]
+17:35:25.871 STDOUT tofu: No changes. Your infrastructure matches the configuration.
+17:35:26.271 STDOUT tofu: Releasing state lock. This may take a few moments...
+======================================== outcome
+Outcome:    success

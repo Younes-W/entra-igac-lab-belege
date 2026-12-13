@@ -1,0 +1,38 @@
+Resource:   12-assignment-policy
+Provider:   azuread
+Account:    lab-lp
+Command:    plan
+Expected:   No changes. azuread reads subject_type back as "ConnectedOrganizationMembers" (different case), the provider suppresses case-only diffs.
+Time (UTC): 2026-11-11T11:53:42Z
+Commit:     db6ed986d569eaa80e7ad17858fd75d2857f57ad
+Run:        https://github.com/Younes-W/entra-igac-lab/actions/runs/43015674490
+terragrunt version v1.2.1
+======================================== init
+11:53:50.079 INFO   Downloading OpenTofu/Terraform configurations from /home/runner/work/entra-igac-lab/entra-igac-lab/infra/catalog/units/12-assignment-policy/azuread into ./.terragrunt-cache/Mh-x5iSIJaCcKlZGUVu-CtJNKX4/MN2BA3ceNk0wFdMqSn3_frcLBKo
+11:53:50.124 STDOUT tofu: Initializing the backend...
+11:53:51.387 STDOUT tofu: Successfully configured the backend "azurerm"! OpenTofu will automatically
+11:53:51.387 STDOUT tofu: use this backend unless the backend configuration changes.
+11:53:51.589 STDOUT tofu: Initializing provider plugins...
+11:53:51.590 STDOUT tofu: - Reusing previous version of hashicorp/azuread from the dependency lock file
+11:53:51.962 STDOUT tofu: - Installing hashicorp/azuread v3.10.0 to the shared cache directory...
+11:53:52.639 STDOUT tofu: - Installed hashicorp/azuread v3.10.0 (signed, key ID 0C0AF313E5FD9F80)
+11:53:52.640 STDOUT tofu: - Using hashicorp/azuread v3.10.0 from the shared cache directory
+11:53:52.640 STDOUT tofu: Providers are signed by their developers.
+11:53:52.640 STDOUT tofu: If you'd like to know more about provider signing, you can read about it here:
+11:53:52.640 STDOUT tofu: https://opentofu.org/docs/cli/plugins/signing/
+11:53:52.640 STDOUT tofu: OpenTofu has been successfully initialized!
+11:53:52.640 STDOUT tofu: You may now begin working with OpenTofu. Try running "tofu plan" to see
+11:53:52.640 STDOUT tofu: any changes that are required for your infrastructure. All OpenTofu commands
+11:53:52.640 STDOUT tofu: should now work.
+11:53:52.640 STDOUT tofu: If you ever set or change modules or backend configuration for OpenTofu,
+11:53:52.640 STDOUT tofu: rerun this command to reinitialize your working directory. If you forget, other
+11:53:52.640 STDOUT tofu: commands will detect it and remind you to do so if necessary.
+======================================== versions
+OpenTofu v1.13.2
+on linux_amd64
++ provider registry.opentofu.org/hashicorp/azuread v3.10.0
+======================================== plan
+11:53:57.503 STDOUT tofu: azuread_access_package_assignment_policy.this: Refreshing state... [id=03b8c2af-6ca8-4b3f-a077-82fc7b7983f4]
+11:53:58.235 STDOUT tofu: No changes. Your infrastructure matches the configuration.
+======================================== outcome
+Outcome:    success

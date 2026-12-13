@@ -1,0 +1,36 @@
+Resource:   06-group
+Provider:   azuread
+Account:    lab-lp
+Command:    plan
+Expected:   No changes. Least-Privilege Identity can read the group it created (Directory Readers).
+Time (UTC): 2026-11-10T17:14:21Z
+Commit:     c76affe1428215705ed25e78abec273a301a1bca
+Run:        https://github.com/Younes-W/entra-igac-lab/actions/runs/42862828485
+terragrunt version v1.2.1
+======================================== init
+17:14:31.116 INFO   Downloading OpenTofu/Terraform configurations from /home/runner/work/entra-igac-lab/entra-igac-lab/infra/catalog/units/06-group/azuread into ./.terragrunt-cache/gcFu7rE7XAsSxVqq6fBouHIR4sE/h7BBL6pL2qFHc3l6GfT_NJAKuAQ
+17:14:31.162 STDOUT tofu: Initializing the backend...
+17:14:32.838 STDOUT tofu: Successfully configured the backend "azurerm"! OpenTofu will automatically
+17:14:32.838 STDOUT tofu: use this backend unless the backend configuration changes.
+17:14:33.042 STDOUT tofu: Initializing provider plugins...
+17:14:33.042 STDOUT tofu: - Reusing previous version of hashicorp/azuread from the dependency lock file
+17:14:33.098 STDOUT tofu: - Detected previously-installed hashicorp/azuread v3.10.0 in the shared cache directory
+17:14:33.098 STDOUT tofu: - Using hashicorp/azuread v3.10.0 from the shared cache directory
+17:14:33.098 STDOUT tofu: OpenTofu has been successfully initialized!
+17:14:33.098 STDOUT tofu: You may now begin working with OpenTofu. Try running "tofu plan" to see
+17:14:33.098 STDOUT tofu: any changes that are required for your infrastructure. All OpenTofu commands
+17:14:33.098 STDOUT tofu: should now work.
+17:14:33.098 STDOUT tofu: If you ever set or change modules or backend configuration for OpenTofu,
+17:14:33.098 STDOUT tofu: rerun this command to reinitialize your working directory. If you forget, other
+17:14:33.098 STDOUT tofu: commands will detect it and remind you to do so if necessary.
+======================================== versions
+OpenTofu v1.13.2
+on linux_amd64
++ provider registry.opentofu.org/hashicorp/azuread v3.10.0
+======================================== plan
+17:14:38.502 STDOUT tofu: Acquiring state lock. This may take a few moments...
+17:14:39.633 STDOUT tofu: azuread_group.this: Refreshing state... [id=/groups/59afd87d-c9c1-4494-9b60-a4644404e67a]
+17:14:41.845 STDOUT tofu: No changes. Your infrastructure matches the configuration.
+17:14:42.246 STDOUT tofu: Releasing state lock. This may take a few moments...
+======================================== outcome
+Outcome:    success

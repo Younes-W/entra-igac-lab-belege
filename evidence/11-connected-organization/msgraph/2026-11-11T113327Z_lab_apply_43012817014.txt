@@ -1,0 +1,69 @@
+Resource:   11-connected-organization
+Provider:   msgraph
+Account:    lab
+Command:    apply
+Expected:   1 added. No limited role exists: Connected Organization Administrator is documented but missing from the role definitions (v1.0 and beta). The Privileged Identity already has EntitlementManagement.ReadWrite.All. Source: https://learn.microsoft.com/en-us/graph/api/entitlementmanagement-post-connectedorganizations?view=graph-rest-1.0
+Time (UTC): 2026-11-11T11:32:56Z
+Commit:     cb2873de15e0d9f9e3fa6b806cab6caec67ba9e6
+Run:        https://github.com/Younes-W/entra-igac-lab/actions/runs/43012817014
+terragrunt version v1.2.1
+======================================== init
+11:32:59.761 INFO   Downloading OpenTofu/Terraform configurations from /home/runner/work/entra-igac-lab/entra-igac-lab/infra/catalog/units/11-connected-organization/msgraph into ./.terragrunt-cache/LWiMP075t6uKEl_uWDsFJ9KEbPc/Ufu1EgtgHt3iVAjI-1XM3u-zNW8
+11:32:59.807 STDOUT tofu: Initializing the backend...
+11:33:01.283 STDOUT tofu: Successfully configured the backend "azurerm"! OpenTofu will automatically
+11:33:01.283 STDOUT tofu: use this backend unless the backend configuration changes.
+11:33:01.531 STDOUT tofu: Initializing provider plugins...
+11:33:01.531 STDOUT tofu: - Reusing previous version of microsoft/msgraph from the dependency lock file
+11:33:01.959 STDOUT tofu: - Installing microsoft/msgraph v0.6.0 to the shared cache directory...
+11:33:02.504 STDOUT tofu: - Installed microsoft/msgraph v0.6.0. Signature validation was skipped due to the registry not containing GPG keys for this provider
+11:33:02.504 STDOUT tofu: - Using microsoft/msgraph v0.6.0 from the shared cache directory
+11:33:02.504 STDOUT tofu: OpenTofu has been successfully initialized!
+11:33:02.504 STDOUT tofu: You may now begin working with OpenTofu. Try running "tofu plan" to see
+11:33:02.504 STDOUT tofu: any changes that are required for your infrastructure. All OpenTofu commands
+11:33:02.504 STDOUT tofu: should now work.
+11:33:02.504 STDOUT tofu: If you ever set or change modules or backend configuration for OpenTofu,
+11:33:02.504 STDOUT tofu: rerun this command to reinitialize your working directory. If you forget, other
+11:33:02.504 STDOUT tofu: commands will detect it and remind you to do so if necessary.
+======================================== versions
+OpenTofu v1.13.2
+on linux_amd64
++ provider registry.opentofu.org/microsoft/msgraph v0.6.0
+======================================== apply
+11:33:04.417 STDOUT tofu: Acquiring state lock. This may take a few moments...
+11:33:04.767 STDOUT tofu: OpenTofu used the selected providers to generate the following execution
+11:33:04.767 STDOUT tofu: plan. Resource actions are indicated with the following symbols:
+11:33:04.767 STDOUT tofu:   + create
+11:33:04.767 STDOUT tofu: OpenTofu will perform the following actions:
+11:33:04.767 STDOUT tofu:   # msgraph_resource.this will be created
+11:33:04.767 STDOUT tofu:   + resource "msgraph_resource" "this" {
+11:33:04.767 STDOUT tofu:       + api_version             = "v1.0"
+11:33:04.767 STDOUT tofu:       + body                    = {
+11:33:04.767 STDOUT tofu:           + description     = "Connected organization managed by OpenTofu"
+11:33:04.767 STDOUT tofu:           + displayName     = "IGAC Lab Connected Organization"
+11:33:04.767 STDOUT tofu:           + identitySources = [
+11:33:04.767 STDOUT tofu:               + {
+11:33:04.767 STDOUT tofu:                   + "@odata.type" = "#microsoft.graph.domainIdentitySource"
+11:33:04.767 STDOUT tofu:                   + displayName   = "example.com"
+11:33:04.767 STDOUT tofu:                   + domainName    = "example.com"
+11:33:04.767 STDOUT tofu:                 },
+11:33:04.767 STDOUT tofu:             ]
+11:33:04.767 STDOUT tofu:           + state           = "configured"
+11:33:04.767 STDOUT tofu:         }
+11:33:04.768 STDOUT tofu:       + id                      = (known after apply)
+11:33:04.768 STDOUT tofu:       + ignore_missing_property = true
+11:33:04.768 STDOUT tofu:       + output                  = (known after apply)
+11:33:04.768 STDOUT tofu:       + resource_url            = (known after apply)
+11:33:04.768 STDOUT tofu:       + url                     = "identityGovernance/entitlementManagement/connectedOrganizations"
+11:33:04.768 STDOUT tofu:     }
+11:33:04.768 STDOUT tofu: Plan: 1 to add, 0 to change, 0 to destroy.
+11:33:04.768 STDOUT tofu: Changes to Outputs:
+11:33:04.768 STDOUT tofu:   + id = (known after apply)
+11:33:04.807 STDOUT tofu: msgraph_resource.this: Creating...
+11:33:14.811 STDOUT tofu: msgraph_resource.this: Still creating... [10s elapsed]
+11:33:17.364 STDOUT tofu: msgraph_resource.this: Creation complete after 12s [id=20b214bb-2441-44cd-88d6-f27cd4a3f3b0]
+11:33:18.014 STDOUT tofu: Releasing state lock. This may take a few moments...
+11:33:18.134 STDOUT tofu: Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
+11:33:18.135 STDOUT tofu: Outputs:
+11:33:18.135 STDOUT tofu: id = "20b214bb-2441-44cd-88d6-f27cd4a3f3b0"
+======================================== outcome
+Outcome:    success

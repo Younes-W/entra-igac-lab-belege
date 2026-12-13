@@ -1,0 +1,168 @@
+Resource:   13-access-package-assignment
+Provider:   msgraph
+Account:    lab-lp
+Command:    apply
+Expected:   Step 7: Graph docs name Catalog reader as least privileged role for GET assignmentRequests/{id}. Expected (assumption): POST 200, read-back still 403 as in B13.x, because Catalog owner should already include reader rights; timeout after 5 min. If GET returns 200, Catalog owner does not include Catalog reader. Source: https://learn.microsoft.com/en-us/graph/api/accesspackageassignmentrequest-get?view=graph-rest-1.0
+Debug:      true
+Time (UTC): 2026-11-12T14:23:49Z
+Commit:     8f11de9e4c84caa2548b201885cd3e678ea7df47
+Run:        https://github.com/Younes-W/entra-igac-lab/actions/runs/43236701385
+terragrunt version v1.2.1
+======================================== init
+14:23:58.541 INFO   Downloading OpenTofu/Terraform configurations from /home/runner/work/entra-igac-lab/entra-igac-lab/infra/catalog/units/13-access-package-assignment/msgraph into ./.terragrunt-cache/YFyskRUuSeVwcyrlSDiMvht5rSk/FNOVrkxqnTeXOeAaEOOfiwcGYYA
+14:23:58.598 STDOUT tofu: Initializing the backend...
+14:24:00.435 STDOUT tofu: Successfully configured the backend "azurerm"! OpenTofu will automatically
+14:24:00.435 STDOUT tofu: use this backend unless the backend configuration changes.
+14:24:00.738 STDOUT tofu: Initializing provider plugins...
+14:24:00.738 STDOUT tofu: - Reusing previous version of microsoft/msgraph from the dependency lock file
+14:24:00.755 STDOUT tofu: - Detected previously-installed microsoft/msgraph v0.6.0 in the shared cache directory
+14:24:00.755 STDOUT tofu: - Using microsoft/msgraph v0.6.0 from the shared cache directory
+14:24:00.755 STDOUT tofu: OpenTofu has been successfully initialized!
+14:24:00.755 STDOUT tofu: You may now begin working with OpenTofu. Try running "tofu plan" to see
+14:24:00.755 STDOUT tofu: any changes that are required for your infrastructure. All OpenTofu commands
+14:24:00.755 STDOUT tofu: should now work.
+14:24:00.755 STDOUT tofu: If you ever set or change modules or backend configuration for OpenTofu,
+14:24:00.755 STDOUT tofu: rerun this command to reinitialize your working directory. If you forget, other
+14:24:00.755 STDOUT tofu: commands will detect it and remind you to do so if necessary.
+======================================== versions
+OpenTofu v1.13.2
+on linux_amd64
++ provider registry.opentofu.org/microsoft/msgraph v0.6.0
+======================================== apply
+14:24:07.736 STDOUT tofu: Acquiring state lock. This may take a few moments...
+14:24:08.307 STDOUT tofu: OpenTofu used the selected providers to generate the following execution
+14:24:08.307 STDOUT tofu: plan. Resource actions are indicated with the following symbols:
+14:24:08.307 STDOUT tofu:   + create
+14:24:08.307 STDOUT tofu:  <= read (data resources)
+14:24:08.307 STDOUT tofu: OpenTofu will perform the following actions:
+14:24:08.307 STDOUT tofu:   # data.msgraph_resource.assignment will be read during apply
+14:24:08.307 STDOUT tofu:   # (config refers to values not yet known)
+14:24:08.307 STDOUT tofu:  <= data "msgraph_resource" "assignment" {
+14:24:08.307 STDOUT tofu:       + id                     = (known after apply)
+14:24:08.307 STDOUT tofu:       + output                 = (known after apply)
+14:24:08.307 STDOUT tofu:       + query_parameters       = {
+14:24:08.307 STDOUT tofu:           + "$expand" = [
+14:24:08.307 STDOUT tofu:               + "assignment",
+14:24:08.307 STDOUT tofu:             ]
+14:24:08.307 STDOUT tofu:         }
+14:24:08.307 STDOUT tofu:       + response_export_values = {
+14:24:08.307 STDOUT tofu:           + "id" = "assignment.id"
+14:24:08.307 STDOUT tofu:         }
+14:24:08.307 STDOUT tofu:       + url                    = (known after apply)
+14:24:08.307 STDOUT tofu:     }
+14:24:08.307 STDOUT tofu:   # msgraph_resource.request will be created
+14:24:08.307 STDOUT tofu:   + resource "msgraph_resource" "request" {
+14:24:08.307 STDOUT tofu:       + api_version             = "v1.0"
+14:24:08.307 STDOUT tofu:       + body                    = {
+14:24:08.307 STDOUT tofu:           + assignment  = {
+14:24:08.307 STDOUT tofu:               + accessPackageId    = "c538fab6-9a46-44cf-8e5f-515673f8f4b5"
+14:24:08.307 STDOUT tofu:               + assignmentPolicyId = "ad4719d3-39df-4896-9755-eb73dbc92049"
+14:24:08.307 STDOUT tofu:               + targetId           = "dce7597e-21a2-48ed-8be9-3741520cfed2"
+14:24:08.307 STDOUT tofu:             }
+14:24:08.307 STDOUT tofu:           + requestType = "adminAdd"
+14:24:08.307 STDOUT tofu:         }
+14:24:08.307 STDOUT tofu:       + id                      = (known after apply)
+14:24:08.307 STDOUT tofu:       + ignore_missing_property = true
+14:24:08.307 STDOUT tofu:       + output                  = (known after apply)
+14:24:08.307 STDOUT tofu:       + resource_url            = (known after apply)
+14:24:08.307 STDOUT tofu:       + response_export_values  = {
+14:24:08.307 STDOUT tofu:           + "state"  = "state"
+14:24:08.307 STDOUT tofu:           + "status" = "status"
+14:24:08.307 STDOUT tofu:         }
+14:24:08.308 STDOUT tofu:       + url                     = "identityGovernance/entitlementManagement/assignmentRequests"
+14:24:08.308 STDOUT tofu:       + timeouts {
+14:24:08.308 STDOUT tofu:           + create = "5m"
+14:24:08.308 STDOUT tofu:         }
+14:24:08.308 STDOUT tofu:     }
+14:24:08.308 STDOUT tofu:   # msgraph_resource_action.remove will be created
+14:24:08.308 STDOUT tofu:   + resource "msgraph_resource_action" "remove" {
+14:24:08.308 STDOUT tofu:       + api_version  = "v1.0"
+14:24:08.308 STDOUT tofu:       + body         = {
+14:24:08.308 STDOUT tofu:           + assignment  = {
+14:24:08.308 STDOUT tofu:               + id = (known after apply)
+14:24:08.308 STDOUT tofu:             }
+14:24:08.308 STDOUT tofu:           + requestType = "adminRemove"
+14:24:08.308 STDOUT tofu:         }
+14:24:08.308 STDOUT tofu:       + id           = (known after apply)
+14:24:08.308 STDOUT tofu:       + method       = "POST"
+14:24:08.308 STDOUT tofu:       + output       = (known after apply)
+14:24:08.308 STDOUT tofu:       + resource_url = "identityGovernance/entitlementManagement/assignmentRequests"
+14:24:08.308 STDOUT tofu:       + when         = "destroy"
+14:24:08.308 STDOUT tofu:     }
+14:24:08.308 STDOUT tofu: Plan: 2 to add, 0 to change, 0 to destroy.
+14:24:08.308 STDOUT tofu: Changes to Outputs:
+14:24:08.308 STDOUT tofu:   + assignment_id = (known after apply)
+14:24:08.308 STDOUT tofu:   + request       = (known after apply)
+14:24:08.308 STDOUT tofu:   + request_id    = (known after apply)
+14:24:08.368 STDOUT tofu: msgraph_resource.request: Creating...
+14:24:18.368 STDOUT tofu: msgraph_resource.request: Still creating... [10s elapsed]
+14:24:28.369 STDOUT tofu: msgraph_resource.request: Still creating... [20s elapsed]
+14:24:38.369 STDOUT tofu: msgraph_resource.request: Still creating... [30s elapsed]
+14:24:48.370 STDOUT tofu: msgraph_resource.request: Still creating... [40s elapsed]
+14:24:58.370 STDOUT tofu: msgraph_resource.request: Still creating... [50s elapsed]
+14:25:08.371 STDOUT tofu: msgraph_resource.request: Still creating... [1m0s elapsed]
+14:25:18.371 STDOUT tofu: msgraph_resource.request: Still creating... [1m10s elapsed]
+14:25:28.371 STDOUT tofu: msgraph_resource.request: Still creating... [1m20s elapsed]
+14:25:38.372 STDOUT tofu: msgraph_resource.request: Still creating... [1m30s elapsed]
+14:25:48.373 STDOUT tofu: msgraph_resource.request: Still creating... [1m40s elapsed]
+14:25:58.373 STDOUT tofu: msgraph_resource.request: Still creating... [1m50s elapsed]
+14:26:08.374 STDOUT tofu: msgraph_resource.request: Still creating... [2m0s elapsed]
+14:26:18.374 STDOUT tofu: msgraph_resource.request: Still creating... [2m10s elapsed]
+14:26:28.375 STDOUT tofu: msgraph_resource.request: Still creating... [2m20s elapsed]
+14:26:38.375 STDOUT tofu: msgraph_resource.request: Still creating... [2m30s elapsed]
+14:26:48.376 STDOUT tofu: msgraph_resource.request: Still creating... [2m40s elapsed]
+14:26:58.377 STDOUT tofu: msgraph_resource.request: Still creating... [2m50s elapsed]
+14:27:08.377 STDOUT tofu: msgraph_resource.request: Still creating... [3m0s elapsed]
+14:27:18.381 STDOUT tofu: msgraph_resource.request: Still creating... [3m10s elapsed]
+14:27:28.385 STDOUT tofu: msgraph_resource.request: Still creating... [3m20s elapsed]
+14:27:38.389 STDOUT tofu: msgraph_resource.request: Still creating... [3m30s elapsed]
+14:27:48.392 STDOUT tofu: msgraph_resource.request: Still creating... [3m40s elapsed]
+14:27:58.393 STDOUT tofu: msgraph_resource.request: Still creating... [3m50s elapsed]
+14:28:08.394 STDOUT tofu: msgraph_resource.request: Still creating... [4m0s elapsed]
+14:28:18.398 STDOUT tofu: msgraph_resource.request: Still creating... [4m10s elapsed]
+14:28:28.403 STDOUT tofu: msgraph_resource.request: Still creating... [4m20s elapsed]
+14:28:38.403 STDOUT tofu: msgraph_resource.request: Still creating... [4m30s elapsed]
+14:28:48.404 STDOUT tofu: msgraph_resource.request: Still creating... [4m40s elapsed]
+14:28:58.404 STDOUT tofu: msgraph_resource.request: Still creating... [4m50s elapsed]
+14:29:08.371 STDERR tofu: Error: Error
+14:29:08.372 STDERR tofu:   with msgraph_resource.request,
+14:29:08.372 STDERR tofu:   on main.tf line 1, in resource "msgraph_resource" "request":
+14:29:08.372 STDERR tofu:    1: resource "msgraph_resource" "request" {
+14:29:08.372 STDERR tofu: waiting for creation of
+14:29:08.372 STDERR tofu: identityGovernance/entitlementManagement/assignmentRequests: timeout while
+14:29:08.372 STDERR tofu: waiting for state to become 'Done' (timeout: 4m56.973612088s)
+14:29:08.771 STDOUT tofu: Releasing state lock. This may take a few moments...
+14:29:09.450 INFO   TIP (debugging-docs): For help troubleshooting errors, visit https://docs.terragrunt.com/troubleshooting/debugging
+14:29:09.450 ERROR  error occurred:
+
+* Failed to execute "tofu apply -input=false -auto-approve -no-color" in ./.terragrunt-cache/YFyskRUuSeVwcyrlSDiMvht5rSk/FNOVrkxqnTeXOeAaEOOfiwcGYYA
+  
+  Error: Error
+  
+    with msgraph_resource.request,
+    on main.tf line 1, in resource "msgraph_resource" "request":
+     1: resource "msgraph_resource" "request" {
+  
+  waiting for creation of
+  identityGovernance/entitlementManagement/assignmentRequests: timeout while
+  waiting for state to become 'Done' (timeout: 4m56.973612088s)
+  
+  exit status 1
+
+======================================== outcome
+Outcome:    failure
+======================================== debug log
+2026-11-12T14:24:11.395Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/12 14:24:11 [DEBUG] Live traffic: {"request":{"headers":{"Accept":"application/json","Authorization":"REDACTED","Content-Length":"208","Content-Type":"application/json","User-Agent":"HashiCorp Terraform/1.13.0 (+https://www.terraform.io) terraform-provider-msgraph/v0.6.0 pid-222c6c49-1b0a-5959-a213-6608f9eb8820","X-Ms-Correlation-Request-Id":"c7548725-6435-7c83-2c9d-ab3cd0411746"},"method":"POST","url":"https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/assignmentRequests","body":"{\"assignment\":{\"accessPackageId\":\"c538fab6-9a46-44cf-8e5f-515673f8f4b5\",\"assignmentPolicyId\":\"ad4719d3-39df-4896-9755-eb73dbc92049\",\"targetId\":\"dce7597e-21a2-48ed-8be9-3741520cfed2\"},\"requestType\":\"adminAdd\"}"},"response":{"statusCode":200,"headers":{"Cache-Control":"private","Client-Request-Id":"dd2743e1-5309-4845-8d70-aa2c9ca228ec","Content-Type":"application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8","Date":"Thu, 12 Nov 2026 14:24:10 GMT","Location":"https://igaelm-asev3-ecapi-neu.igaelm-asev3-environment-neu.p.azurewebsites.net/api/v1/assignmentRequests","Odata-Version":"4.0","Request-Id":"dd2743e1-5309-4845-8d70-aa2c9ca228ec","Strict-Transport-Security":"max-age=31536000","Vary":"Accept-Encoding","X-Ms-Ags-Diagnostic":"{\"ServerInfo\":{\"DataCenter\":\"West US 2\",\"Slice\":\"E\",\"Ring\":\"4\",\"ScaleUnit\":\"002\",\"RoleInstance\":\"MWH0EPF000A30D9\"}}"},"body":"{\"@odata.context\":\"https://graph.microsoft.com/v1.0/$metadata#identityGovernance/entitlementManagement/assignmentRequests/$entity\",\"id\":\"a00a0633-a9c1-4886-b336-1c11519b16b0\",\"requestType\":\"adminAdd\",\"state\":\"submitted\",\"status\":\"Accepted\",\"createdDateTime\":\"2026-11-12T14:24:11.3028566Z\",\"completedDateTime\":null,\"justification\":null,\"parameters\":null,\"schedule\":{\"startDateTime\":null,\"recurrence\":null,\"expiration\":{\"endDateTime\":null,\"duration\":null,\"type\":\"notSpecified\"}},\"answers\":[],\"customExtensionCalloutInstances\":[]}"}}
+2026-11-12T14:24:11.993Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/12 14:24:11 [DEBUG] Live traffic: {"request":{"headers":{"Accept":"application/json","Authorization":"REDACTED","User-Agent":"HashiCorp Terraform/1.13.0 (+https://www.terraform.io) terraform-provider-msgraph/v0.6.0 pid-222c6c49-1b0a-5959-a213-6608f9eb8820","X-Ms-Correlation-Request-Id":"c7548725-6435-7c83-2c9d-ab3cd0411746"},"method":"GET","url":"https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/assignmentRequests/a00a0633-a9c1-4886-b336-1c11519b16b0","body":""},"response":{"statusCode":403,"headers":{"Client-Request-Id":"e84cfdc9-032a-4ec1-8dae-b0fae9071b2f","Content-Type":"application/json","Date":"Thu, 12 Nov 2026 14:24:11 GMT","Request-Id":"e84cfdc9-032a-4ec1-8dae-b0fae9071b2f","Strict-Transport-Security":"max-age=31536000","Vary":"Accept-Encoding","X-Ms-Ags-Diagnostic":"{\"ServerInfo\":{\"DataCenter\":\"West US 2\",\"Slice\":\"E\",\"Ring\":\"4\",\"ScaleUnit\":\"002\",\"RoleInstance\":\"MWH0EPF000A30D9\"}}"},"body":"{\"error\":{\"code\":\"UnAuthorized\",\"message\":\"User is not authorized to perform the operation. Reason: Unauthorized\",\"details\":[],\"innerError\":{\"date\":\"2026-11-12T14:24:11\",\"request-id\":\"e84cfdc9-032a-4ec1-8dae-b0fae9071b2f\",\"client-request-id\":\"e84cfdc9-032a-4ec1-8dae-b0fae9071b2f\"}}}"}}
+2026-11-12T14:24:13.601Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/12 14:24:13 [DEBUG] Live traffic: {"request":{"headers":{"Accept":"application/json","Authorization":"REDACTED","User-Agent":"HashiCorp Terraform/1.13.0 (+https://www.terraform.io) terraform-provider-msgraph/v0.6.0 pid-222c6c49-1b0a-5959-a213-6608f9eb8820","X-Ms-Correlation-Request-Id":"c7548725-6435-7c83-2c9d-ab3cd0411746"},"method":"GET","url":"https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/assignmentRequests/a00a0633-a9c1-4886-b336-1c11519b16b0","body":""},"response":{"statusCode":403,"headers":{"Client-Request-Id":"a524d5a5-8b8b-4b5e-9e82-601f58eeb5cc","Content-Type":"application/json","Date":"Thu, 12 Nov 2026 14:24:12 GMT","Request-Id":"a524d5a5-8b8b-4b5e-9e82-601f58eeb5cc","Strict-Transport-Security":"max-age=31536000","Vary":"Accept-Encoding","X-Ms-Ags-Diagnostic":"{\"ServerInfo\":{\"DataCenter\":\"West US 2\",\"Slice\":\"E\",\"Ring\":\"4\",\"ScaleUnit\":\"002\",\"RoleInstance\":\"MWH0EPF000A30D9\"}}"},"body":"{\"error\":{\"code\":\"UnAuthorized\",\"message\":\"User is not authorized to perform the operation. Reason: Unauthorized\",\"details\":[],\"innerError\":{\"date\":\"2026-11-12T14:24:13\",\"request-id\":\"a524d5a5-8b8b-4b5e-9e82-601f58eeb5cc\",\"client-request-id\":\"a524d5a5-8b8b-4b5e-9e82-601f58eeb5cc\"}}}"}}
+2026-11-12T14:24:16.132Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/12 14:24:16 [DEBUG] Live traffic: {"request":{"headers":{"Accept":"application/json","Authorization":"REDACTED","User-Agent":"HashiCorp Terraform/1.13.0 (+https://www.terraform.io) terraform-provider-msgraph/v0.6.0 pid-222c6c49-1b0a-5959-a213-6608f9eb8820","X-Ms-Correlation-Request-Id":"c7548725-6435-7c83-2c9d-ab3cd0411746"},"method":"GET","url":"https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/assignmentRequests/a00a0633-a9c1-4886-b336-1c11519b16b0","body":""},"response":{"statusCode":403,"headers":{"Client-Request-Id":"2d661e09-d751-4eaf-9c1c-b326b4a302dc","Content-Type":"application/json","Date":"Thu, 12 Nov 2026 14:24:15 GMT","Request-Id":"2d661e09-d751-4eaf-9c1c-b326b4a302dc","Strict-Transport-Security":"max-age=31536000","Vary":"Accept-Encoding","X-Ms-Ags-Diagnostic":"{\"ServerInfo\":{\"DataCenter\":\"West US 2\",\"Slice\":\"E\",\"Ring\":\"4\",\"ScaleUnit\":\"002\",\"RoleInstance\":\"MWH0EPF000A30D9\"}}"},"body":"{\"error\":{\"code\":\"UnAuthorized\",\"message\":\"User is not authorized to perform the operation. Reason: Unauthorized\",\"details\":[],\"innerError\":{\"date\":\"2026-11-12T14:24:16\",\"request-id\":\"2d661e09-d751-4eaf-9c1c-b326b4a302dc\",\"client-request-id\":\"2d661e09-d751-4eaf-9c1c-b326b4a302dc\"}}}"}}
+2026-11-12T14:24:23.317Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/12 14:24:23 [DEBUG] Live traffic: {"request":{"headers":{"Accept":"application/json","Authorization":"REDACTED","User-Agent":"HashiCorp Terraform/1.13.0 (+https://www.terraform.io) terraform-provider-msgraph/v0.6.0 pid-222c6c49-1b0a-5959-a213-6608f9eb8820","X-Ms-Correlation-Request-Id":"c7548725-6435-7c83-2c9d-ab3cd0411746"},"method":"GET","url":"https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/assignmentRequests/a00a0633-a9c1-4886-b336-1c11519b16b0","body":""},"response":{"statusCode":403,"headers":{"Client-Request-Id":"d9ee3f81-024a-45cd-a9bf-e52a8d6b8666","Content-Type":"application/json","Date":"Thu, 12 Nov 2026 14:24:22 GMT","Request-Id":"d9ee3f81-024a-45cd-a9bf-e52a8d6b8666","Strict-Transport-Security":"max-age=31536000","Vary":"Accept-Encoding","X-Ms-Ags-Diagnostic":"{\"ServerInfo\":{\"DataCenter\":\"West US 2\",\"Slice\":\"E\",\"Ring\":\"4\",\"ScaleUnit\":\"002\",\"RoleInstance\":\"MWH0EPF000A30D9\"}}"},"body":"{\"error\":{\"code\":\"UnAuthorized\",\"message\":\"User is not authorized to perform the operation. Reason: Unauthorized\",\"details\":[],\"innerError\":{\"date\":\"2026-11-12T14:24:23\",\"request-id\":\"d9ee3f81-024a-45cd-a9bf-e52a8d6b8666\",\"client-request-id\":\"d9ee3f81-024a-45cd-a9bf-e52a8d6b8666\"}}}"}}
+2026-11-12T14:24:34.737Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/12 14:24:34 [DEBUG] Live traffic: {"request":{"headers":{"Accept":"application/json","Authorization":"REDACTED","User-Agent":"HashiCorp Terraform/1.13.0 (+https://www.terraform.io) terraform-provider-msgraph/v0.6.0 pid-222c6c49-1b0a-5959-a213-6608f9eb8820","X-Ms-Correlation-Request-Id":"c7548725-6435-7c83-2c9d-ab3cd0411746"},"method":"GET","url":"https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/assignmentRequests/a00a0633-a9c1-4886-b336-1c11519b16b0","body":""},"response":{"statusCode":403,"headers":{"Client-Request-Id":"106ea8a9-80f0-4f97-9769-c5f5e46976c9","Content-Type":"application/json","Date":"Thu, 12 Nov 2026 14:24:33 GMT","Request-Id":"106ea8a9-80f0-4f97-9769-c5f5e46976c9","Strict-Transport-Security":"max-age=31536000","Vary":"Accept-Encoding","X-Ms-Ags-Diagnostic":"{\"ServerInfo\":{\"DataCenter\":\"West US 2\",\"Slice\":\"E\",\"Ring\":\"4\",\"ScaleUnit\":\"002\",\"RoleInstance\":\"MWH0EPF000A30D9\"}}"},"body":"{\"error\":{\"code\":\"UnAuthorized\",\"message\":\"User is not authorized to perform the operation. Reason: Unauthorized\",\"details\":[],\"innerError\":{\"date\":\"2026-11-12T14:24:34\",\"request-id\":\"106ea8a9-80f0-4f97-9769-c5f5e46976c9\",\"client-request-id\":\"106ea8a9-80f0-4f97-9769-c5f5e46976c9\"}}}"}}
+2026-11-12T14:25:06.041Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/12 14:25:06 [DEBUG] Live traffic: {"request":{"headers":{"Accept":"application/json","Authorization":"REDACTED","User-Agent":"HashiCorp Terraform/1.13.0 (+https://www.terraform.io) terraform-provider-msgraph/v0.6.0 pid-222c6c49-1b0a-5959-a213-6608f9eb8820","X-Ms-Correlation-Request-Id":"c7548725-6435-7c83-2c9d-ab3cd0411746"},"method":"GET","url":"https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/assignmentRequests/a00a0633-a9c1-4886-b336-1c11519b16b0","body":""},"response":{"statusCode":403,"headers":{"Client-Request-Id":"e3d39532-2fb9-4bfa-ba33-ed246e3208f7","Content-Type":"application/json","Date":"Thu, 12 Nov 2026 14:25:06 GMT","Request-Id":"e3d39532-2fb9-4bfa-ba33-ed246e3208f7","Strict-Transport-Security":"max-age=31536000","Vary":"Accept-Encoding","X-Ms-Ags-Diagnostic":"{\"ServerInfo\":{\"DataCenter\":\"West US 2\",\"Slice\":\"E\",\"Ring\":\"4\",\"ScaleUnit\":\"002\",\"RoleInstance\":\"MWH0EPF000A30D9\"}}"},"body":"{\"error\":{\"code\":\"UnAuthorized\",\"message\":\"User is not authorized to perform the operation. Reason: Unauthorized\",\"details\":[],\"innerError\":{\"date\":\"2026-11-12T14:25:06\",\"request-id\":\"e3d39532-2fb9-4bfa-ba33-ed246e3208f7\",\"client-request-id\":\"e3d39532-2fb9-4bfa-ba33-ed246e3208f7\"}}}"}}
+2026-11-12T14:26:09.430Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/12 14:26:09 [DEBUG] Live traffic: {"request":{"headers":{"Accept":"application/json","Authorization":"REDACTED","User-Agent":"HashiCorp Terraform/1.13.0 (+https://www.terraform.io) terraform-provider-msgraph/v0.6.0 pid-222c6c49-1b0a-5959-a213-6608f9eb8820","X-Ms-Correlation-Request-Id":"c7548725-6435-7c83-2c9d-ab3cd0411746"},"method":"GET","url":"https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/assignmentRequests/a00a0633-a9c1-4886-b336-1c11519b16b0","body":""},"response":{"statusCode":403,"headers":{"Client-Request-Id":"b228fde7-631f-4628-8d06-a4df6f2ef7ba","Content-Type":"application/json","Date":"Thu, 12 Nov 2026 14:26:09 GMT","Request-Id":"b228fde7-631f-4628-8d06-a4df6f2ef7ba","Strict-Transport-Security":"max-age=31536000","Vary":"Accept-Encoding","X-Ms-Ags-Diagnostic":"{\"ServerInfo\":{\"DataCenter\":\"West US 2\",\"Slice\":\"E\",\"Ring\":\"4\",\"ScaleUnit\":\"002\",\"RoleInstance\":\"MWH0EPF000A30D9\"}}"},"body":"{\"error\":{\"code\":\"UnAuthorized\",\"message\":\"User is not authorized to perform the operation. Reason: Unauthorized\",\"details\":[],\"innerError\":{\"date\":\"2026-11-12T14:26:09\",\"request-id\":\"b228fde7-631f-4628-8d06-a4df6f2ef7ba\",\"client-request-id\":\"b228fde7-631f-4628-8d06-a4df6f2ef7ba\"}}}"}}
+2026-11-12T14:28:00.230Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/12 14:28:00 [DEBUG] Live traffic: {"request":{"headers":{"Accept":"application/json","Authorization":"REDACTED","User-Agent":"HashiCorp Terraform/1.13.0 (+https://www.terraform.io) terraform-provider-msgraph/v0.6.0 pid-222c6c49-1b0a-5959-a213-6608f9eb8820","X-Ms-Correlation-Request-Id":"c7548725-6435-7c83-2c9d-ab3cd0411746"},"method":"GET","url":"https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/assignmentRequests/a00a0633-a9c1-4886-b336-1c11519b16b0","body":""},"response":{"statusCode":403,"headers":{"Client-Request-Id":"31549fbf-3bdc-4f2b-845b-44ed74d1e3d6","Content-Type":"application/json","Date":"Thu, 12 Nov 2026 14:28:00 GMT","Request-Id":"31549fbf-3bdc-4f2b-845b-44ed74d1e3d6","Strict-Transport-Security":"max-age=31536000","Vary":"Accept-Encoding","X-Ms-Ags-Diagnostic":"{\"ServerInfo\":{\"DataCenter\":\"West US 2\",\"Slice\":\"E\",\"Ring\":\"4\",\"ScaleUnit\":\"006\",\"RoleInstance\":\"CO1PEPF00019FE4\"}}"},"body":"{\"error\":{\"code\":\"UnAuthorized\",\"message\":\"User is not authorized to perform the operation. Reason: Unauthorized\",\"details\":[],\"innerError\":{\"date\":\"2026-11-12T14:28:00\",\"request-id\":\"31549fbf-3bdc-4f2b-845b-44ed74d1e3d6\",\"client-request-id\":\"31549fbf-3bdc-4f2b-845b-44ed74d1e3d6\"}}}"}}
+2026-11-12T14:29:08.370Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/12 14:29:08 [WARN] WaitForState timeout after 4m56.973612088s
+2026-11-12T14:29:08.370Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/12 14:29:08 [WARN] WaitForState starting 30s refresh grace period
+2026-11-12T14:29:08.370Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/12 14:29:08 [ERROR] Context cancelation detected, abandoning grace period
+2026-11-12T14:29:08.370Z [ERROR] provider.terraform-provider-msgraph_v0.6.0: Response contains error diagnostic: @caller=github.com/hashicorp/terraform-plugin-go@v0.31.0/tfprotov6/internal/diag/diagnostics.go:58 @module=sdk.proto diagnostic_severity=ERROR tf_req_id=47a82499-f462-4044-3790-af25765b612d tf_resource_type=msgraph_resource diagnostic_detail="waiting for creation of identityGovernance/entitlementManagement/assignmentRequests: timeout while waiting for state to become 'Done' (timeout: 4m56.973612088s)" diagnostic_summary=Error tf_proto_version=6.11 tf_provider_addr=registry.terraform.io/microsoft/msgraph tf_rpc=ApplyResourceChange timestamp=2026-11-12T14:29:08.370Z
+2026-11-12T14:29:08.371Z [ERROR] vertex "msgraph_resource.request" error: Error

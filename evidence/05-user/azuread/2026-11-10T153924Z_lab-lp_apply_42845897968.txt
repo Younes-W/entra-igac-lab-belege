@@ -1,0 +1,91 @@
+Resource:   05-user
+Provider:   azuread
+Account:    lab-lp
+Command:    apply
+Expected:   Rerun 15+ minutes after Directory Readers assignment to rule out propagation delay. Expected still 403.
+Time (UTC): 2026-11-10T15:38:49Z
+Commit:     fe53a3a52a83d3caf2e6da6cb3518aac6b6e18d5
+Run:        https://github.com/Younes-W/entra-igac-lab/actions/runs/42845897968
+terragrunt version v1.2.1
+======================================== init
+15:39:06.567 INFO   Downloading OpenTofu/Terraform configurations from /home/runner/work/entra-igac-lab/entra-igac-lab/infra/catalog/units/05-user/azuread into ./.terragrunt-cache/uVw_X4RT3y3DwoUQAVJBg6ImWRQ/tQB6JPcttDCmdpmbxIJNwpDzqGk
+15:39:06.616 STDOUT tofu: Initializing the backend...
+15:39:08.286 STDOUT tofu: Successfully configured the backend "azurerm"! OpenTofu will automatically
+15:39:08.286 STDOUT tofu: use this backend unless the backend configuration changes.
+15:39:08.571 STDOUT tofu: Initializing provider plugins...
+15:39:08.571 STDOUT tofu: - Reusing previous version of hashicorp/random from the dependency lock file
+15:39:08.571 STDOUT tofu: - Reusing previous version of hashicorp/azuread from the dependency lock file
+15:39:09.019 STDOUT tofu: - Installing hashicorp/azuread v3.10.0 to the shared cache directory...
+15:39:09.035 STDOUT tofu: - Installing hashicorp/random v3.7.2 to the shared cache directory...
+15:39:09.649 STDOUT tofu: - Installed hashicorp/random v3.7.2 (signed, key ID 0C0AF313E5FD9F80)
+15:39:09.649 STDOUT tofu: - Using hashicorp/random v3.7.2 from the shared cache directory
+15:39:10.118 STDOUT tofu: - Installed hashicorp/azuread v3.10.0 (signed, key ID 0C0AF313E5FD9F80)
+15:39:10.118 STDOUT tofu: - Using hashicorp/azuread v3.10.0 from the shared cache directory
+15:39:10.118 STDOUT tofu: Providers are signed by their developers.
+15:39:10.118 STDOUT tofu: If you'd like to know more about provider signing, you can read about it here:
+15:39:10.118 STDOUT tofu: https://opentofu.org/docs/cli/plugins/signing/
+15:39:10.119 STDOUT tofu: OpenTofu has been successfully initialized!
+15:39:10.119 STDOUT tofu: You may now begin working with OpenTofu. Try running "tofu plan" to see
+15:39:10.119 STDOUT tofu: any changes that are required for your infrastructure. All OpenTofu commands
+15:39:10.119 STDOUT tofu: should now work.
+15:39:10.119 STDOUT tofu: If you ever set or change modules or backend configuration for OpenTofu,
+15:39:10.119 STDOUT tofu: rerun this command to reinitialize your working directory. If you forget, other
+15:39:10.119 STDOUT tofu: commands will detect it and remind you to do so if necessary.
+======================================== versions
+OpenTofu v1.13.2
+on linux_amd64
++ provider registry.opentofu.org/hashicorp/azuread v3.10.0
++ provider registry.opentofu.org/hashicorp/random v3.7.2
+======================================== apply
+15:39:12.533 STDOUT tofu: Acquiring state lock. This may take a few moments...
+15:39:12.544 STDERR tofu: Error: Error acquiring the state lock
+15:39:12.544 STDERR tofu: Error message: PUT
+15:39:12.544 STDERR tofu: https://<storage-account>.blob.core.windows.net/stct-igac-lab/catalog%2Funits%2F05-user%2Fazuread%2Fterraform.tfstate
+15:39:12.544 STDERR tofu: --------------------------------------------------------------------------------
+15:39:12.544 STDERR tofu: RESPONSE 403: 403 This request is not authorized to perform this operation
+15:39:12.544 STDERR tofu: using this permission.
+15:39:12.544 STDERR tofu: ERROR CODE: AuthorizationPermissionMismatch
+15:39:12.544 STDERR tofu: --------------------------------------------------------------------------------
+15:39:12.544 STDERR tofu: ﻿<?xml version="1.0"
+15:39:12.544 STDERR tofu: encoding="utf-8"?><Error><Code>AuthorizationPermissionMismatch</Code><Message>This
+15:39:12.544 STDERR tofu: request is not authorized to perform this operation using this permission.
+15:39:12.544 STDERR tofu: RequestId:b5b0a064-501e-00ed-6929-7168d2000000
+15:39:12.544 STDERR tofu: Time:2026-11-10T15:39:12.3338902Z</Message></Error>
+15:39:12.544 STDERR tofu: --------------------------------------------------------------------------------
+15:39:12.544 STDERR tofu: blob metadata "terraformlockid" was empty
+15:39:12.544 STDERR tofu: OpenTofu acquires a state lock to protect the state from being written
+15:39:12.544 STDERR tofu: by multiple users at the same time. Please resolve the issue above and try
+15:39:12.544 STDERR tofu: again. For most commands, you can disable locking with the "-lock=false"
+15:39:12.544 STDERR tofu: flag, but this is not recommended.
+15:39:12.548 INFO   TIP (debugging-docs): For help troubleshooting errors, visit https://docs.terragrunt.com/troubleshooting/debugging
+15:39:12.549 ERROR  error occurred:
+
+* Failed to execute "tofu apply -input=false -auto-approve -no-color" in ./.terragrunt-cache/uVw_X4RT3y3DwoUQAVJBg6ImWRQ/tQB6JPcttDCmdpmbxIJNwpDzqGk
+  
+  Error: Error acquiring the state lock
+  
+  Error message: PUT
+  https://<storage-account>.blob.core.windows.net/stct-igac-lab/catalog%2Funits%2F05-user%2Fazuread%2Fterraform.tfstate
+  --------------------------------------------------------------------------------
+  RESPONSE 403: 403 This request is not authorized to perform this operation
+  using this permission.
+  ERROR CODE: AuthorizationPermissionMismatch
+  --------------------------------------------------------------------------------
+  ﻿<?xml version="1.0"
+  encoding="utf-8"?><Error><Code>AuthorizationPermissionMismatch</Code><Message>This
+  request is not authorized to perform this operation using this permission.
+  RequestId:b5b0a064-501e-00ed-6929-7168d2000000
+  Time:2026-11-10T15:39:12.3338902Z</Message></Error>
+  --------------------------------------------------------------------------------
+  
+  blob metadata "terraformlockid" was empty
+  
+  OpenTofu acquires a state lock to protect the state from being written
+  by multiple users at the same time. Please resolve the issue above and try
+  again. For most commands, you can disable locking with the "-lock=false"
+  flag, but this is not recommended.
+  
+  exit status 1
+
+======================================== outcome
+Outcome:    failure

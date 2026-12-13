@@ -1,0 +1,135 @@
+Resource:   06-group
+Provider:   azuread
+Account:    lab-lp
+Command:    apply
+Expected:   Create the group again with the Least-Privilege Identity, now without Directory Readers (removed 11.11.), only User Administrator on the AU. Graph docs require additional directory read rights for app-only callers, so per docs this should fail. Open whether it does; phase 1 already showed the docs are too strict on Graph permissions. Source: https://learn.microsoft.com/en-us/graph/api/administrativeunit-post-members?view=graph-rest-1.0
+Debug:      true
+Time (UTC): 2026-11-12T12:54:33Z
+Commit:     09b5c952a26dc62666c9482ac6cdf916c795b89a
+Run:        https://github.com/Younes-W/entra-igac-lab/actions/runs/43222189570
+terragrunt version v1.2.1
+======================================== init
+12:54:41.941 INFO   Downloading OpenTofu/Terraform configurations from /home/runner/work/entra-igac-lab/entra-igac-lab/infra/catalog/units/06-group/azuread into ./.terragrunt-cache/gcFu7rE7XAsSxVqq6fBouHIR4sE/h7BBL6pL2qFHc3l6GfT_NJAKuAQ
+12:54:41.975 STDOUT tofu: Initializing the backend...
+12:54:44.011 STDOUT tofu: Successfully configured the backend "azurerm"! OpenTofu will automatically
+12:54:44.011 STDOUT tofu: use this backend unless the backend configuration changes.
+12:54:44.343 STDOUT tofu: Initializing provider plugins...
+12:54:44.343 STDOUT tofu: - Reusing previous version of hashicorp/azuread from the dependency lock file
+12:54:44.383 STDOUT tofu: - Detected previously-installed hashicorp/azuread v3.10.0 in the shared cache directory
+12:54:44.383 STDOUT tofu: - Using hashicorp/azuread v3.10.0 from the shared cache directory
+12:54:44.383 STDOUT tofu: OpenTofu has been successfully initialized!
+12:54:44.383 STDOUT tofu: You may now begin working with OpenTofu. Try running "tofu plan" to see
+12:54:44.383 STDOUT tofu: any changes that are required for your infrastructure. All OpenTofu commands
+12:54:44.383 STDOUT tofu: should now work.
+12:54:44.383 STDOUT tofu: If you ever set or change modules or backend configuration for OpenTofu,
+12:54:44.383 STDOUT tofu: rerun this command to reinitialize your working directory. If you forget, other
+12:54:44.383 STDOUT tofu: commands will detect it and remind you to do so if necessary.
+======================================== versions
+OpenTofu v1.13.2
+on linux_amd64
++ provider registry.opentofu.org/hashicorp/azuread v3.10.0
+======================================== apply
+12:54:51.862 STDOUT tofu: Acquiring state lock. This may take a few moments...
+12:54:53.218 STDOUT tofu: OpenTofu used the selected providers to generate the following execution
+12:54:53.218 STDOUT tofu: plan. Resource actions are indicated with the following symbols:
+12:54:53.218 STDOUT tofu:   + create
+12:54:53.218 STDOUT tofu: OpenTofu will perform the following actions:
+12:54:53.218 STDOUT tofu:   # azuread_group.this will be created
+12:54:53.218 STDOUT tofu:   + resource "azuread_group" "this" {
+12:54:53.218 STDOUT tofu:       + administrative_unit_ids        = [
+12:54:53.218 STDOUT tofu:           + "f2cf1dab-f208-445a-b678-6562f63ef2cb",
+12:54:53.218 STDOUT tofu:         ]
+12:54:53.218 STDOUT tofu:       + auto_subscribe_new_members     = (known after apply)
+12:54:53.218 STDOUT tofu:       + display_name                   = "IGAC Lab Group"
+12:54:53.218 STDOUT tofu:       + external_senders_allowed       = (known after apply)
+12:54:53.218 STDOUT tofu:       + hide_from_address_lists        = (known after apply)
+12:54:53.218 STDOUT tofu:       + hide_from_outlook_clients      = (known after apply)
+12:54:53.218 STDOUT tofu:       + id                             = (known after apply)
+12:54:53.218 STDOUT tofu:       + mail                           = (known after apply)
+12:54:53.218 STDOUT tofu:       + mail_nickname                  = (known after apply)
+12:54:53.218 STDOUT tofu:       + members                        = (known after apply)
+12:54:53.218 STDOUT tofu:       + object_id                      = (known after apply)
+12:54:53.218 STDOUT tofu:       + onpremises_domain_name         = (known after apply)
+12:54:53.218 STDOUT tofu:       + onpremises_group_type          = (known after apply)
+12:54:53.218 STDOUT tofu:       + onpremises_netbios_name        = (known after apply)
+12:54:53.218 STDOUT tofu:       + onpremises_sam_account_name    = (known after apply)
+12:54:53.218 STDOUT tofu:       + onpremises_security_identifier = (known after apply)
+12:54:53.218 STDOUT tofu:       + onpremises_sync_enabled        = (known after apply)
+12:54:53.218 STDOUT tofu:       + owners                         = (known after apply)
+12:54:53.218 STDOUT tofu:       + preferred_language             = (known after apply)
+12:54:53.218 STDOUT tofu:       + prevent_duplicate_names        = false
+12:54:53.218 STDOUT tofu:       + proxy_addresses                = (known after apply)
+12:54:53.218 STDOUT tofu:       + security_enabled               = true
+12:54:53.218 STDOUT tofu:       + visibility                     = (known after apply)
+12:54:53.218 STDOUT tofu:       + writeback_enabled              = false
+12:54:53.218 STDOUT tofu:     }
+12:54:53.218 STDOUT tofu: Plan: 1 to add, 0 to change, 0 to destroy.
+12:54:53.218 STDOUT tofu: Changes to Outputs:
+12:54:53.218 STDOUT tofu:   + object_id = (known after apply)
+12:54:54.049 STDOUT tofu: azuread_group.this: Creating...
+12:54:54.310 STDERR tofu: Error: Creating group in Directory Administrative Unit (Administrative Unit: "f2cf1dab-f208-445a-b678-6562f63ef2cb")
+12:54:54.311 STDERR tofu:   with azuread_group.this,
+12:54:54.311 STDERR tofu:   on main.tf line 1, in resource "azuread_group" "this":
+12:54:54.311 STDERR tofu:    1: resource "azuread_group" "this" {
+12:54:54.311 STDERR tofu: unexpected status 403 (403 Forbidden) with error:
+12:54:54.311 STDERR tofu: Authorization_RequestDenied: Insufficient privileges to complete the
+12:54:54.311 STDERR tofu: operation.
+12:54:54.711 STDOUT tofu: Releasing state lock. This may take a few moments...
+12:54:54.974 INFO   TIP (debugging-docs): For help troubleshooting errors, visit https://docs.terragrunt.com/troubleshooting/debugging
+12:54:54.974 ERROR  error occurred:
+
+* Failed to execute "tofu apply -input=false -auto-approve -no-color" in ./.terragrunt-cache/gcFu7rE7XAsSxVqq6fBouHIR4sE/h7BBL6pL2qFHc3l6GfT_NJAKuAQ
+  
+  Error: Creating group in Directory Administrative Unit (Administrative Unit: "f2cf1dab-f208-445a-b678-6562f63ef2cb")
+  
+    with azuread_group.this,
+    on main.tf line 1, in resource "azuread_group" "this":
+     1: resource "azuread_group" "this" {
+  
+  unexpected status 403 (403 Forbidden) with error:
+  Authorization_RequestDenied: Insufficient privileges to complete the
+  operation.
+  
+  exit status 1
+
+======================================== outcome
+Outcome:    failure
+======================================== debug log
+2026-11-12T12:54:52.406Z [WARN]  ValidateProviderConfig from "registry.opentofu.org/hashicorp/azuread" changed the config value, but that value is unused
+2026-11-12T12:54:53.215Z [WARN]  Provider "provider[\"registry.opentofu.org/hashicorp/azuread\"]" produced an invalid plan for azuread_group.this, but we are tolerating it because it is using the legacy plugin SDK.
+2026-11-12T12:54:53.242Z [WARN]  ValidateProviderConfig from "registry.opentofu.org/hashicorp/azuread" changed the config value, but that value is unused
+2026-11-12T12:54:54.048Z [WARN]  Provider "provider[\"registry.opentofu.org/hashicorp/azuread\"]" produced an invalid plan for azuread_group.this, but we are tolerating it because it is using the legacy plugin SDK.
+2026-11-12T12:54:54.051Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 12:54:54 [DEBUG] ============================ Begin AzureAD Request ============================
+Request ID: 9a62a9dd-24c0-4ca7-4ec3-fd6226d71b60
+
+POST /beta/directory/administrativeUnits/f2cf1dab-f208-445a-b678-6562f63ef2cb/members HTTP/1.1
+Host: graph.microsoft.com
+User-Agent: HashiCorp Terraform/1.13.0 (+https://www.terraform.io) Terraform Plugin SDK/2.40.1 terraform-provider-azuread/dev HashiCorp/go-azure-sdk (Go-http-Client/1.1 MicrosoftGraph-administrativeunitmember/beta) pid-222c6c49-1b0a-5959-a213-6608f9eb8820
+Content-Length: 399
+Accept: application/json; charset=utf-8; IEEE754Compatible=false
+Content-Type: application/json; charset=utf-8
+Odata-Maxversion: 4.0
+Odata-Version: 4.0
+Accept-Encoding: gzip
+
+{"@odata.type":"#microsoft.graph.group","description":null,"displayName":"IGAC Lab Group","groupTypes":[],"isAssignableToRole":false,"mailEnabled":false,"mailNickname":"67a31aa6-3","membershipRule":null,"owners@odata.bind":["https://graph.microsoft.com/beta/directoryObjects/22a7c151-548e-48c9-83e3-27dd657ba314"],"resourceBehaviorOptions":[],"resourceProvisioningOptions":[],"securityEnabled":true}
+============================= End AzureAD Request =============================: timestamp=2026-11-12T12:54:54.051Z
+2026-11-12T12:54:54.310Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 12:54:54 [DEBUG] ============================ Begin AzureAD Response ===========================
+POST https://graph.microsoft.com/beta/directory/administrativeUnits/f2cf1dab-f208-445a-b678-6562f63ef2cb/members
+Request ID: 9a62a9dd-24c0-4ca7-4ec3-fd6226d71b60
+
+HTTP/2.0 403 Forbidden
+Cache-Control: no-cache
+Client-Request-Id: 760a5f46-4d19-4633-9249-1726f61d0b58
+Content-Type: application/json
+Date: Thu, 12 Nov 2026 12:54:54 GMT
+Request-Id: 760a5f46-4d19-4633-9249-1726f61d0b58
+Strict-Transport-Security: max-age=31536000
+Vary: Accept-Encoding
+X-Ms-Ags-Diagnostic: {"ServerInfo":{"DataCenter":"West US 2","Slice":"E","Ring":"4","ScaleUnit":"003","RoleInstance":"CO1PEPF000172A9"}}
+X-Ms-Resource-Unit: 1
+
+{"error":{"code":"Authorization_RequestDenied","message":"Insufficient privileges to complete the operation.","innerError":{"date":"2026-11-12T12:54:54","request-id":"760a5f46-4d19-4633-9249-1726f61d0b58","client-request-id":"760a5f46-4d19-4633-9249-1726f61d0b58"}}}
+============================= End AzureAD Response ============================: timestamp=2026-11-12T12:54:54.310Z
+2026-11-12T12:54:54.310Z [ERROR] provider.terraform-provider-azuread: Response contains error diagnostic: @caller=/home/runner/work/terraform-provider-azuread/terraform-provider-azuread/provider/vendor/github.com/hashicorp/terraform-plugin-go/tfprotov5/internal/diag/diagnostics.go:58 diagnostic_severity=ERROR tf_proto_version=5.11 tf_provider_addr=registry.terraform.io/hashicorp/azuread tf_req_id=81b14ab9-16a5-61d6-6166-c2fd8d74aa60 @module=sdk.proto diagnostic_detail="unexpected status 403 (403 Forbidden) with error: Authorization_RequestDenied: Insufficient privileges to complete the operation." diagnostic_summary="Creating group in Directory Administrative Unit (Administrative Unit: \"f2cf1dab-f208-445a-b678-6562f63ef2cb\")" tf_resource_type=azuread_group tf_rpc=ApplyResourceChange timestamp=2026-11-12T12:54:54.310Z
+2026-11-12T12:54:54.310Z [ERROR] vertex "azuread_group.this" error: Creating group in Directory Administrative Unit (Administrative Unit: "f2cf1dab-f208-445a-b678-6562f63ef2cb")

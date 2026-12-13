@@ -1,0 +1,156 @@
+Resource:   08-catalog-resource
+Provider:   azuread
+Account:    lab-lp
+Command:    destroy
+Expected:   Group is removed from the catalog by the Least-Privilege Identity as Catalog owner via a beta resource request with requestType AdminRemove (same endpoint as AdminAdd in phase 1). azuread does not poll afterwards (source code v3.10.0). The group itself still exists (deleted later in unit 06).
+Debug:      true
+Time (UTC): 2026-11-12T12:44:01Z
+Commit:     be00438049b745f3c39d117303e7a9e7049d49ce
+Run:        https://github.com/Younes-W/entra-igac-lab/actions/runs/43220570318
+terragrunt version v1.2.1
+======================================== init
+12:44:10.166 INFO   Downloading OpenTofu/Terraform configurations from /home/runner/work/entra-igac-lab/entra-igac-lab/infra/catalog/units/08-catalog-resource/azuread into ./.terragrunt-cache/xSITM4yrtY-ojToo9-tKN_R5_8k/QlEb9Ip3RHfzXlgWNKW83VhLRJs
+12:44:10.216 STDOUT tofu: Initializing the backend...
+12:44:11.727 STDOUT tofu: Successfully configured the backend "azurerm"! OpenTofu will automatically
+12:44:11.727 STDOUT tofu: use this backend unless the backend configuration changes.
+12:44:11.999 STDOUT tofu: Initializing provider plugins...
+12:44:11.999 STDOUT tofu: - Reusing previous version of hashicorp/azuread from the dependency lock file
+12:44:12.046 STDOUT tofu: - Detected previously-installed hashicorp/azuread v3.10.0 in the shared cache directory
+12:44:12.046 STDOUT tofu: - Using hashicorp/azuread v3.10.0 from the shared cache directory
+12:44:12.047 STDOUT tofu: OpenTofu has been successfully initialized!
+12:44:12.047 STDOUT tofu: You may now begin working with OpenTofu. Try running "tofu plan" to see
+12:44:12.047 STDOUT tofu: any changes that are required for your infrastructure. All OpenTofu commands
+12:44:12.047 STDOUT tofu: should now work.
+12:44:12.047 STDOUT tofu: If you ever set or change modules or backend configuration for OpenTofu,
+12:44:12.047 STDOUT tofu: rerun this command to reinitialize your working directory. If you forget, other
+12:44:12.047 STDOUT tofu: commands will detect it and remind you to do so if necessary.
+======================================== versions
+OpenTofu v1.13.2
+on linux_amd64
++ provider registry.opentofu.org/hashicorp/azuread v3.10.0
+======================================== destroy
+12:44:18.854 STDOUT tofu: Acquiring state lock. This may take a few moments...
+12:44:19.947 STDOUT tofu: azuread_access_package_resource_catalog_association.this: Refreshing state... [id=091d4c98-2534-4dc3-a966-b75faa31a6bb/59afd87d-c9c1-4494-9b60-a4644404e67a]
+12:44:21.207 STDOUT tofu: OpenTofu used the selected providers to generate the following execution
+12:44:21.207 STDOUT tofu: plan. Resource actions are indicated with the following symbols:
+12:44:21.207 STDOUT tofu:   - destroy
+12:44:21.207 STDOUT tofu: OpenTofu will perform the following actions:
+12:44:21.207 STDOUT tofu:   # azuread_access_package_resource_catalog_association.this will be destroyed
+12:44:21.207 STDOUT tofu:   - resource "azuread_access_package_resource_catalog_association" "this" {
+12:44:21.207 STDOUT tofu:       - catalog_id             = "091d4c98-2534-4dc3-a966-b75faa31a6bb" -> null
+12:44:21.207 STDOUT tofu:       - id                     = "091d4c98-2534-4dc3-a966-b75faa31a6bb/59afd87d-c9c1-4494-9b60-a4644404e67a" -> null
+12:44:21.207 STDOUT tofu:       - resource_origin_id     = "59afd87d-c9c1-4494-9b60-a4644404e67a" -> null
+12:44:21.207 STDOUT tofu:       - resource_origin_system = "AadGroup" -> null
+12:44:21.207 STDOUT tofu:     }
+12:44:21.207 STDOUT tofu: Plan: 0 to add, 0 to change, 1 to destroy.
+12:44:21.207 STDOUT tofu: Changes to Outputs:
+12:44:21.207 STDOUT tofu:   - id = "091d4c98-2534-4dc3-a966-b75faa31a6bb/59afd87d-c9c1-4494-9b60-a4644404e67a" -> null
+12:44:22.044 STDOUT tofu: azuread_access_package_resource_catalog_association.this: Destroying... [id=091d4c98-2534-4dc3-a966-b75faa31a6bb/59afd87d-c9c1-4494-9b60-a4644404e67a]
+12:44:23.101 STDOUT tofu: azuread_access_package_resource_catalog_association.this: Destruction complete after 1s
+12:44:23.777 STDOUT tofu: Releasing state lock. This may take a few moments...
+12:44:23.914 STDOUT tofu: Destroy complete! Resources: 1 destroyed.
+======================================== outcome
+Outcome:    success
+======================================== debug log
+2026-11-12T12:44:19.340Z [WARN]  ValidateProviderConfig from "registry.opentofu.org/hashicorp/azuread" changed the config value, but that value is unused
+2026-11-12T12:44:19.948Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 12:44:19 [DEBUG] ============================ Begin AzureAD Request ============================
+Request ID: 94028d60-e184-cacc-8c6b-75428488488a
+
+GET /beta/identityGovernance/entitlementManagement/accessPackageCatalogs/091d4c98-2534-4dc3-a966-b75faa31a6bb/accessPackageResources?%24filter=originId+eq+%2759afd87d-c9c1-4494-9b60-a4644404e67a%27 HTTP/1.1
+Host: graph.microsoft.com
+User-Agent: HashiCorp Terraform/1.13.0 (+https://www.terraform.io) Terraform Plugin SDK/2.40.1 terraform-provider-azuread/dev HashiCorp/go-azure-sdk (Go-http-Client/1.1 MicrosoftGraph-entitlementmanagementaccesspackagecatalogaccesspackageresource/beta) pid-222c6c49-1b0a-5959-a213-6608f9eb8820
+Accept: application/json; charset=utf-8; IEEE754Compatible=false
+Content-Type: application/json; charset=utf-8
+Odata-Maxversion: 4.0
+Odata-Version: 4.0
+Accept-Encoding: gzip
+
+
+============================= End AzureAD Request =============================: timestamp=2026-11-12T12:44:19.948Z
+2026-11-12T12:44:20.580Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 12:44:20 [DEBUG] ============================ Begin AzureAD Response ===========================
+GET https://graph.microsoft.com/beta/identityGovernance/entitlementManagement/accessPackageCatalogs/091d4c98-2534-4dc3-a966-b75faa31a6bb/accessPackageResources?%24filter=originId+eq+%2759afd87d-c9c1-4494-9b60-a4644404e67a%27
+Request ID: 94028d60-e184-cacc-8c6b-75428488488a
+
+HTTP/2.0 200 OK
+Cache-Control: private
+Client-Request-Id: 6de902bd-423b-4257-be77-d7b101c799f1
+Content-Type: application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8
+Date: Thu, 12 Nov 2026 12:44:20 GMT
+Deprecation: Wed, 01 Mar 2023 23:59:59 GMT
+Odata-Version: 4.0
+Request-Id: 6de902bd-423b-4257-be77-d7b101c799f1
+Strict-Transport-Security: max-age=31536000
+Sunset: Sat, 01 Mar 2025 23:59:59 GMT
+Vary: Accept-Encoding
+X-Ms-Ags-Diagnostic: {"ServerInfo":{"DataCenter":"West Central US","Slice":"E","Ring":"2","ScaleUnit":"000","RoleInstance":"CY4PEPF000373B8"}}
+
+{"@odata.context":"https://graph.microsoft.com/beta/$metadata#identityGovernance/entitlementManagement/accessPackageCatalogs('091d4c98-2534-4dc3-a966-b75faa31a6bb')/accessPackageResources","value":[{"id":"f3b02333-a94a-44ef-84d6-a0a8e728ef44","displayName":"IGAC Lab Group","description":null,"url":"https://myaccount.microsoft.com/groups/59afd87d-c9c1-4494-9b60-a4644404e67a?tid=<TENANT_ID>","resourceType":"Security Group","originId":"59afd87d-c9c1-4494-9b60-a4644404e67a","originSystem":"AadGroup","isPendingOnboarding":false,"addedBy":"app-igac-lab-tf-least-priv","addedOn":"2026-11-10T17:45:22.277Z","attributes":[]}]}
+============================= End AzureAD Response ============================: timestamp=2026-11-12T12:44:20.580Z
+2026-11-12T12:44:20.635Z [WARN]  ValidateProviderConfig from "registry.opentofu.org/hashicorp/azuread" changed the config value, but that value is unused
+2026-11-12T12:44:21.254Z [WARN]  ValidateProviderConfig from "registry.opentofu.org/hashicorp/azuread" changed the config value, but that value is unused
+2026-11-12T12:44:22.046Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 12:44:22 [DEBUG] ============================ Begin AzureAD Request ============================
+Request ID: 04c1ad09-d0f6-abda-c445-1e83b1f9dec0
+
+GET /beta/identityGovernance/entitlementManagement/accessPackageCatalogs/091d4c98-2534-4dc3-a966-b75faa31a6bb/accessPackageResources?%24filter=originId+eq+%2759afd87d-c9c1-4494-9b60-a4644404e67a%27 HTTP/1.1
+Host: graph.microsoft.com
+User-Agent: HashiCorp Terraform/1.13.0 (+https://www.terraform.io) Terraform Plugin SDK/2.40.1 terraform-provider-azuread/dev HashiCorp/go-azure-sdk (Go-http-Client/1.1 MicrosoftGraph-entitlementmanagementaccesspackagecatalogaccesspackageresource/beta) pid-222c6c49-1b0a-5959-a213-6608f9eb8820
+Accept: application/json; charset=utf-8; IEEE754Compatible=false
+Content-Type: application/json; charset=utf-8
+Odata-Maxversion: 4.0
+Odata-Version: 4.0
+Accept-Encoding: gzip
+
+
+============================= End AzureAD Request =============================: timestamp=2026-11-12T12:44:22.046Z
+2026-11-12T12:44:22.389Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 12:44:22 [DEBUG] ============================ Begin AzureAD Response ===========================
+GET https://graph.microsoft.com/beta/identityGovernance/entitlementManagement/accessPackageCatalogs/091d4c98-2534-4dc3-a966-b75faa31a6bb/accessPackageResources?%24filter=originId+eq+%2759afd87d-c9c1-4494-9b60-a4644404e67a%27
+Request ID: 04c1ad09-d0f6-abda-c445-1e83b1f9dec0
+
+HTTP/2.0 200 OK
+Cache-Control: private
+Client-Request-Id: 3b6bc515-ce64-4e10-a8fd-a7ea466dbaee
+Content-Type: application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8
+Date: Thu, 12 Nov 2026 12:44:21 GMT
+Deprecation: Wed, 01 Mar 2023 23:59:59 GMT
+Odata-Version: 4.0
+Request-Id: 3b6bc515-ce64-4e10-a8fd-a7ea466dbaee
+Strict-Transport-Security: max-age=31536000
+Sunset: Sat, 01 Mar 2025 23:59:59 GMT
+Vary: Accept-Encoding
+X-Ms-Ags-Diagnostic: {"ServerInfo":{"DataCenter":"West Central US","Slice":"E","Ring":"2","ScaleUnit":"001","RoleInstance":"CY4PEPF0001DD10"}}
+
+{"@odata.context":"https://graph.microsoft.com/beta/$metadata#identityGovernance/entitlementManagement/accessPackageCatalogs('091d4c98-2534-4dc3-a966-b75faa31a6bb')/accessPackageResources","value":[{"id":"f3b02333-a94a-44ef-84d6-a0a8e728ef44","displayName":"IGAC Lab Group","description":null,"url":"https://myaccount.microsoft.com/groups/59afd87d-c9c1-4494-9b60-a4644404e67a?tid=<TENANT_ID>","resourceType":"Security Group","originId":"59afd87d-c9c1-4494-9b60-a4644404e67a","originSystem":"AadGroup","isPendingOnboarding":false,"addedBy":"app-igac-lab-tf-least-priv","addedOn":"2026-11-10T17:45:22.277Z","attributes":[]}]}
+============================= End AzureAD Response ============================: timestamp=2026-11-12T12:44:22.389Z
+2026-11-12T12:44:22.390Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 12:44:22 [DEBUG] ============================ Begin AzureAD Request ============================
+Request ID: b677b058-1ec3-b5ec-caeb-fc10d76986f6
+
+POST /beta/identityGovernance/entitlementManagement/accessPackageResourceRequests HTTP/1.1
+Host: graph.microsoft.com
+User-Agent: HashiCorp Terraform/1.13.0 (+https://www.terraform.io) Terraform Plugin SDK/2.40.1 terraform-provider-azuread/dev HashiCorp/go-azure-sdk (Go-http-Client/1.1 MicrosoftGraph-entitlementmanagementaccesspackageresourcerequest/beta) pid-222c6c49-1b0a-5959-a213-6608f9eb8820
+Content-Length: 325
+Accept: application/json; charset=utf-8; IEEE754Compatible=false
+Content-Type: application/json; charset=utf-8
+Odata-Maxversion: 4.0
+Odata-Version: 4.0
+Accept-Encoding: gzip
+
+{"@odata.type":"#microsoft.graph.accessPackageResourceRequest","accessPackageResource":{"@odata.type":"#microsoft.graph.accessPackageResource","originId":"59afd87d-c9c1-4494-9b60-a4644404e67a","originSystem":"AadGroup"},"catalogId":"091d4c98-2534-4dc3-a966-b75faa31a6bb","executeImmediately":true,"requestType":"AdminRemove"}
+============================= End AzureAD Request =============================: timestamp=2026-11-12T12:44:22.390Z
+2026-11-12T12:44:23.101Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 12:44:23 [DEBUG] ============================ Begin AzureAD Response ===========================
+POST https://graph.microsoft.com/beta/identityGovernance/entitlementManagement/accessPackageResourceRequests
+Request ID: b677b058-1ec3-b5ec-caeb-fc10d76986f6
+
+HTTP/2.0 201 Created
+Cache-Control: private
+Client-Request-Id: 71351518-12f9-4459-a96e-b36cafd10f00
+Content-Type: application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8
+Date: Thu, 12 Nov 2026 12:44:22 GMT
+Location: https://igaelm-asev3-ecapi-neu.igaelm-asev3-environment-neu.p.azurewebsites.net/api/v1/accessPackageResourceRequests('ec56dfbe-6d36-4b26-8fa2-abead7e9866a')
+Odata-Version: 4.0
+Request-Id: 71351518-12f9-4459-a96e-b36cafd10f00
+Strict-Transport-Security: max-age=31536000
+Vary: Accept-Encoding
+X-Ms-Ags-Diagnostic: {"ServerInfo":{"DataCenter":"West Central US","Slice":"E","Ring":"2","ScaleUnit":"001","RoleInstance":"CY4PEPF0003B500"}}
+
+{"@odata.context":"https://graph.microsoft.com/beta/$metadata#identityGovernance/entitlementManagement/accessPackageResourceRequests/$entity","id":"ec56dfbe-6d36-4b26-8fa2-abead7e9866a","requestType":"AdminRemove","requestState":"Delivered","requestStatus":"Fulfilled","catalogId":"091d4c98-2534-4dc3-a966-b75faa31a6bb","executeImmediately":false,"justification":null,"expirationDateTime":null}
+============================= End AzureAD Response ============================: timestamp=2026-11-12T12:44:23.100Z

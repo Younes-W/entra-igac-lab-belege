@@ -1,0 +1,84 @@
+Resource:   04-catalog-role-assignment
+Provider:   msgraph
+Account:    lab
+Command:    plan
+Expected:   Connected Organization Administrator is missing from the v1.0 role definitions (only 5 roles). Checking the beta API: if it appears there, 1 to add with its ID; otherwise roleDefinitionId stays null.
+Time (UTC): 2026-11-11T11:30:45Z
+Commit:     f440a750a3494d710e3a32bebb5ae5ba5ee4344b
+Run:        https://github.com/Younes-W/entra-igac-lab/actions/runs/43012508125
+terragrunt version v1.2.1
+======================================== init
+11:30:53.811 INFO   Downloading OpenTofu/Terraform configurations from /home/runner/work/entra-igac-lab/entra-igac-lab/infra/catalog/units/04-catalog-role-assignment/msgraph into ./.terragrunt-cache/FJVljQO7VKszWA_ay_XfyEzOrHc/P9hQJYL3cNZ052Hsn_Sb8zcoZtw
+11:30:53.868 STDOUT tofu: Initializing the backend...
+11:30:55.088 STDOUT tofu: Successfully configured the backend "azurerm"! OpenTofu will automatically
+11:30:55.088 STDOUT tofu: use this backend unless the backend configuration changes.
+11:30:55.314 STDOUT tofu: Initializing provider plugins...
+11:30:55.314 STDOUT tofu: - Reusing previous version of microsoft/msgraph from the dependency lock file
+11:30:55.516 STDOUT tofu: - Installing microsoft/msgraph v0.6.0 to the shared cache directory...
+11:30:55.957 STDOUT tofu: - Installed microsoft/msgraph v0.6.0. Signature validation was skipped due to the registry not containing GPG keys for this provider
+11:30:55.957 STDOUT tofu: - Using microsoft/msgraph v0.6.0 from the shared cache directory
+11:30:55.958 STDOUT tofu: OpenTofu has been successfully initialized!
+11:30:55.958 STDOUT tofu: You may now begin working with OpenTofu. Try running "tofu plan" to see
+11:30:55.958 STDOUT tofu: any changes that are required for your infrastructure. All OpenTofu commands
+11:30:55.958 STDOUT tofu: should now work.
+11:30:55.958 STDOUT tofu: If you ever set or change modules or backend configuration for OpenTofu,
+11:30:55.958 STDOUT tofu: rerun this command to reinitialize your working directory. If you forget, other
+11:30:55.958 STDOUT tofu: commands will detect it and remind you to do so if necessary.
+======================================== versions
+OpenTofu v1.13.2
+on linux_amd64
++ provider registry.opentofu.org/microsoft/msgraph v0.6.0
+======================================== plan
+11:30:58.137 STDOUT tofu: Acquiring state lock. This may take a few moments...
+11:30:58.485 STDOUT tofu: data.msgraph_resource.connected_organization_administrator: Reading...
+11:30:58.486 STDOUT tofu: msgraph_resource.this: Refreshing state... [id=26abf8d1-f5af-4902-8570-7e4ef34cd5db]
+11:30:59.697 STDOUT tofu: data.msgraph_resource.connected_organization_administrator: Read complete after 2s [id=roleManagement/entitlementManagement/roleDefinitions]
+11:30:59.806 STDOUT tofu: OpenTofu used the selected providers to generate the following execution
+11:30:59.806 STDOUT tofu: plan. Resource actions are indicated with the following symbols:
+11:30:59.806 STDOUT tofu:   + create
+11:30:59.806 STDOUT tofu: OpenTofu will perform the following actions:
+11:30:59.806 STDOUT tofu:   # msgraph_resource.connected_organization_administrator will be created
+11:30:59.806 STDOUT tofu:   + resource "msgraph_resource" "connected_organization_administrator" {
+11:30:59.806 STDOUT tofu:       + api_version             = "v1.0"
+11:30:59.806 STDOUT tofu:       + body                    = {
+11:30:59.806 STDOUT tofu:           + appScopeId       = "/"
+11:30:59.806 STDOUT tofu:           + principalId      = "22a7c151-548e-48c9-83e3-27dd657ba314"
+11:30:59.806 STDOUT tofu:           + roleDefinitionId = null
+11:30:59.806 STDOUT tofu:         }
+11:30:59.806 STDOUT tofu:       + id                      = (known after apply)
+11:30:59.806 STDOUT tofu:       + ignore_missing_property = true
+11:30:59.806 STDOUT tofu:       + output                  = (known after apply)
+11:30:59.806 STDOUT tofu:       + resource_url            = (known after apply)
+11:30:59.806 STDOUT tofu:       + url                     = "roleManagement/entitlementManagement/roleAssignments"
+11:30:59.806 STDOUT tofu:     }
+11:30:59.806 STDOUT tofu: Plan: 1 to add, 0 to change, 0 to destroy.
+11:30:59.806 STDOUT tofu: Changes to Outputs:
+11:30:59.806 STDOUT tofu:   + connected_organization_administrator_id      = (known after apply)
+11:30:59.806 STDOUT tofu:   + entitlement_management_roles                 = [
+11:30:59.806 STDOUT tofu:       + {
+11:30:59.806 STDOUT tofu:           + id   = "ae79f266-94d4-4dab-b730-feca7e132178"
+11:30:59.806 STDOUT tofu:           + name = "Catalog owner"
+11:30:59.806 STDOUT tofu:         },
+11:30:59.806 STDOUT tofu:       + {
+11:30:59.806 STDOUT tofu:           + id   = "44272f93-9762-48e8-af59-1b5351b1d6b3"
+11:30:59.806 STDOUT tofu:           + name = "Catalog reader"
+11:30:59.806 STDOUT tofu:         },
+11:30:59.806 STDOUT tofu:       + {
+11:30:59.806 STDOUT tofu:           + id   = "7f480852-ebdc-47d4-87de-0d8498384a83"
+11:30:59.806 STDOUT tofu:           + name = "AccessPackages manager"
+11:30:59.806 STDOUT tofu:         },
+11:30:59.806 STDOUT tofu:       + {
+11:30:59.806 STDOUT tofu:           + id   = "ba92d953-d8e0-4e39-a797-0cbedb0a89e8"
+11:30:59.806 STDOUT tofu:           + name = "Catalog creator"
+11:30:59.806 STDOUT tofu:         },
+11:30:59.806 STDOUT tofu:       + {
+11:30:59.806 STDOUT tofu:           + id   = "e2182095-804a-4656-ae11-64734e9b7ae5"
+11:30:59.806 STDOUT tofu:           + name = "AccessPackage assignment manager"
+11:30:59.806 STDOUT tofu:         },
+11:30:59.806 STDOUT tofu:     ]
+11:30:59.806 STDOUT tofu: ─────────────────────────────────────────────────────────────────────────────
+11:30:59.806 STDOUT tofu: Note: You didn't use the -out option to save this plan, so OpenTofu can't
+11:30:59.806 STDOUT tofu: guarantee to take exactly these actions if you run "tofu apply" now.
+11:31:00.207 STDOUT tofu: Releasing state lock. This may take a few moments...
+======================================== outcome
+Outcome:    success

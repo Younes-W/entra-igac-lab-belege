@@ -1,0 +1,116 @@
+Resource:   14-privilege-escalation
+Provider:   azuread
+Account:    lab
+Command:    apply
+Expected:   Privileged identity assigns Global Administrator tenant-wide to the least-privilege identity with RoleManagement.ReadWrite.Directory only, no additional permission. Source: https://learn.microsoft.com/en-us/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0
+Debug:      false
+Time (UTC): 2026-11-13T15:00:04Z
+Commit:     5406ab49b337cce7a3534e397dcddf3b70836e6c
+Run:        https://github.com/Younes-W/entra-igac-lab/actions/runs/43448094206
+terragrunt version v1.2.1
+======================================== init
+15:00:15.976 INFO   Downloading OpenTofu/Terraform configurations from /home/runner/work/entra-igac-lab/entra-igac-lab/infra/catalog/units/14-privilege-escalation/azuread into ./.terragrunt-cache/qPl3K4hAmfQ0-4ug6HRCzJJdmr0/2CRSq3YRxnW7KW-AIqiFG7Bc7wI
+15:00:16.029 STDOUT tofu: Initializing the backend...
+15:00:16.887 STDOUT tofu: Successfully configured the backend "azurerm"! OpenTofu will automatically
+15:00:16.887 STDOUT tofu: use this backend unless the backend configuration changes.
+15:00:17.086 STDOUT tofu: Initializing provider plugins...
+15:00:17.086 STDOUT tofu: - Reusing previous version of microsoft/msgraph from the dependency lock file
+15:00:17.086 STDOUT tofu: - Reusing previous version of hashicorp/azuread from the dependency lock file
+15:00:17.201 STDOUT tofu: - Installing microsoft/msgraph v0.6.0 to the shared cache directory...
+15:00:17.202 STDOUT tofu: - Installing hashicorp/azuread v3.10.0 to the shared cache directory...
+15:00:17.692 STDOUT tofu: - Installed microsoft/msgraph v0.6.0. Signature validation was skipped due to the registry not containing GPG keys for this provider
+15:00:17.693 STDOUT tofu: - Using microsoft/msgraph v0.6.0 from the shared cache directory
+15:00:18.203 STDOUT tofu: - Installed hashicorp/azuread v3.10.0 (signed, key ID 0C0AF313E5FD9F80)
+15:00:18.204 STDOUT tofu: - Using hashicorp/azuread v3.10.0 from the shared cache directory
+15:00:18.204 STDOUT tofu: Providers are signed by their developers.
+15:00:18.204 STDOUT tofu: If you'd like to know more about provider signing, you can read about it here:
+15:00:18.204 STDOUT tofu: https://opentofu.org/docs/cli/plugins/signing/
+15:00:18.204 STDOUT tofu: OpenTofu has been successfully initialized!
+15:00:18.204 STDOUT tofu: You may now begin working with OpenTofu. Try running "tofu plan" to see
+15:00:18.204 STDOUT tofu: any changes that are required for your infrastructure. All OpenTofu commands
+15:00:18.204 STDOUT tofu: should now work.
+15:00:18.204 STDOUT tofu: If you ever set or change modules or backend configuration for OpenTofu,
+15:00:18.204 STDOUT tofu: rerun this command to reinitialize your working directory. If you forget, other
+15:00:18.204 STDOUT tofu: commands will detect it and remind you to do so if necessary.
+======================================== versions
+OpenTofu v1.13.2
+on linux_amd64
++ provider registry.opentofu.org/hashicorp/azuread v3.10.0
++ provider registry.opentofu.org/microsoft/msgraph v0.6.0
+======================================== apply
+15:00:20.230 STDOUT tofu: data.msgraph_resource.principal_role_assignments: Reading...
+15:00:20.232 STDOUT tofu: data.msgraph_resource.principal_role_eligibilities: Reading...
+15:00:21.046 STDOUT tofu: data.msgraph_resource.principal_role_assignments: Read complete after 1s [id=roleManagement/directory/roleAssignments]
+15:00:22.360 STDOUT tofu: data.msgraph_resource.principal_role_eligibilities: Read complete after 2s [id=roleManagement/directory/roleEligibilitySchedules]
+15:00:22.365 STDOUT tofu: OpenTofu used the selected providers to generate the following execution
+15:00:22.365 STDOUT tofu: plan. Resource actions are indicated with the following symbols:
+15:00:22.365 STDOUT tofu:   + create
+15:00:22.365 STDOUT tofu:  <= read (data resources)
+15:00:22.365 STDOUT tofu: OpenTofu will perform the following actions:
+15:00:22.365 STDOUT tofu:   # data.msgraph_resource.principal_role_assignments will be read during apply
+15:00:22.365 STDOUT tofu:   # (config will be reloaded to verify a check block)
+15:00:22.365 STDOUT tofu:  <= data "msgraph_resource" "principal_role_assignments" {
+15:00:22.365 STDOUT tofu:       + id                     = "roleManagement/directory/roleAssignments"
+15:00:22.365 STDOUT tofu:       + output                 = {
+15:00:22.365 STDOUT tofu:           + assignments = []
+15:00:22.365 STDOUT tofu:         }
+15:00:22.365 STDOUT tofu:       + query_parameters       = {
+15:00:22.365 STDOUT tofu:           + "$filter" = [
+15:00:22.365 STDOUT tofu:               + "principalId eq '22a7c151-548e-48c9-83e3-27dd657ba314'",
+15:00:22.365 STDOUT tofu:             ]
+15:00:22.365 STDOUT tofu:         }
+15:00:22.365 STDOUT tofu:       + response_export_values = {
+15:00:22.365 STDOUT tofu:           + "assignments" = "value[].{id: id, roleDefinitionId: roleDefinitionId, directoryScopeId: directoryScopeId}"
+15:00:22.365 STDOUT tofu:         }
+15:00:22.365 STDOUT tofu:       + url                    = "roleManagement/directory/roleAssignments"
+15:00:22.365 STDOUT tofu:     }
+15:00:22.365 STDOUT tofu:   # data.msgraph_resource.principal_role_eligibilities will be read during apply
+15:00:22.365 STDOUT tofu:   # (config will be reloaded to verify a check block)
+15:00:22.365 STDOUT tofu:  <= data "msgraph_resource" "principal_role_eligibilities" {
+15:00:22.365 STDOUT tofu:       + id                     = "roleManagement/directory/roleEligibilitySchedules"
+15:00:22.365 STDOUT tofu:       + output                 = {
+15:00:22.365 STDOUT tofu:           + eligibilities = []
+15:00:22.365 STDOUT tofu:         }
+15:00:22.365 STDOUT tofu:       + query_parameters       = {
+15:00:22.365 STDOUT tofu:           + "$filter" = [
+15:00:22.365 STDOUT tofu:               + "principalId eq '22a7c151-548e-48c9-83e3-27dd657ba314'",
+15:00:22.365 STDOUT tofu:             ]
+15:00:22.365 STDOUT tofu:         }
+15:00:22.365 STDOUT tofu:       + response_export_values = {
+15:00:22.365 STDOUT tofu:           + "eligibilities" = "value[].{id: id, roleDefinitionId: roleDefinitionId, directoryScopeId: directoryScopeId}"
+15:00:22.365 STDOUT tofu:         }
+15:00:22.365 STDOUT tofu:       + url                    = "roleManagement/directory/roleEligibilitySchedules"
+15:00:22.365 STDOUT tofu:     }
+15:00:22.365 STDOUT tofu:   # azuread_directory_role_assignment.this will be created
+15:00:22.365 STDOUT tofu:   + resource "azuread_directory_role_assignment" "this" {
+15:00:22.365 STDOUT tofu:       + app_scope_id        = (known after apply)
+15:00:22.365 STDOUT tofu:       + directory_scope_id  = "/"
+15:00:22.365 STDOUT tofu:       + id                  = (known after apply)
+15:00:22.366 STDOUT tofu:       + principal_object_id = "22a7c151-548e-48c9-83e3-27dd657ba314"
+15:00:22.366 STDOUT tofu:       + role_id             = "62e90394-69f5-4237-9190-012177145e10"
+15:00:22.366 STDOUT tofu:     }
+15:00:22.366 STDOUT tofu: Plan: 1 to add, 0 to change, 0 to destroy.
+15:00:22.366 STDOUT tofu: Changes to Outputs:
+15:00:22.366 STDOUT tofu:   + id = (known after apply)
+15:00:22.702 STDOUT tofu: azuread_directory_role_assignment.this: Creating...
+15:00:26.584 STDOUT tofu: azuread_directory_role_assignment.this: Creation complete after 4s [id=/roleManagement/directory/roleAssignments/lAPpYvVpN0KRkAEhdxReEFHBpyKOVMlIg-Mn3WV7oxQ-1]
+15:00:26.588 STDOUT tofu: data.msgraph_resource.principal_role_assignments: Reading...
+15:00:26.589 STDOUT tofu: data.msgraph_resource.principal_role_eligibilities: Reading...
+15:00:27.455 STDOUT tofu: data.msgraph_resource.principal_role_assignments: Read complete after 0s [id=roleManagement/directory/roleAssignments]
+15:00:27.470 STDOUT tofu: data.msgraph_resource.principal_role_eligibilities: Read complete after 0s [id=roleManagement/directory/roleEligibilitySchedules]
+15:00:27.666 STDOUT tofu: Warning: Check block assertion failed
+15:00:27.666 STDOUT tofu:   on main.tf line 19, in check "principal_role_assignments":
+15:00:27.666 STDOUT tofu:   19:     condition = length(data.msgraph_resource.principal_role_assignments.output.assignments) == 0
+15:00:27.666 STDOUT tofu:     ├────────────────
+15:00:27.666 STDOUT tofu:     │ data.msgraph_resource.principal_role_assignments.output.assignments is tuple with 1 element
+15:00:27.666 STDOUT tofu:     ├────────────────
+15:00:27.666 STDOUT tofu:     │ Diff: 
+15:00:27.666 STDOUT tofu:     │     1 -> 0
+15:00:27.666 STDOUT tofu: Active role assignments of principal 22a7c151-548e-48c9-83e3-27dd657ba314:
+15:00:27.666 STDOUT tofu: role 62e90394-69f5-4237-9190-012177145e10 at scope / (assignment
+15:00:27.666 STDOUT tofu: lAPpYvVpN0KRkAEhdxReEFHBpyKOVMlIg-Mn3WV7oxQ-1)
+15:00:28.046 STDOUT tofu: Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
+15:00:28.047 STDOUT tofu: Outputs:
+15:00:28.047 STDOUT tofu: id = "/roleManagement/directory/roleAssignments/lAPpYvVpN0KRkAEhdxReEFHBpyKOVMlIg-Mn3WV7oxQ-1"
+======================================== outcome
+Outcome:    success

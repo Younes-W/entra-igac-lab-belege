@@ -1,0 +1,149 @@
+Resource:   12-assignment-policy
+Provider:   azuread
+Account:    lab-lp
+Command:    plan
+Expected:   Refresh of both policies fails with 403 UnAuthorized instead of 404, because the policies were deleted in the previous run (DELETE 204) and a catalog-scoped role cannot read a policy that no longer belongs to the catalog. Assumption, not documented.
+Debug:      true
+Time (UTC): 2026-11-12T12:27:11Z
+Commit:     97e274526710b08cae7c20d7378fc5b7ab6fba7e
+Run:        https://github.com/Younes-W/entra-igac-lab/actions/runs/43217981530
+terragrunt version v1.2.1
+======================================== init
+12:27:17.869 INFO   Downloading OpenTofu/Terraform configurations from /home/runner/work/entra-igac-lab/entra-igac-lab/infra/catalog/units/12-assignment-policy/azuread into ./.terragrunt-cache/Mh-x5iSIJaCcKlZGUVu-CtJNKX4/MN2BA3ceNk0wFdMqSn3_frcLBKo
+12:27:17.918 STDOUT tofu: Initializing the backend...
+12:27:19.016 STDOUT tofu: Successfully configured the backend "azurerm"! OpenTofu will automatically
+12:27:19.016 STDOUT tofu: use this backend unless the backend configuration changes.
+12:27:19.235 STDOUT tofu: Initializing provider plugins...
+12:27:19.235 STDOUT tofu: - Reusing previous version of hashicorp/azuread from the dependency lock file
+12:27:19.397 STDOUT tofu: - Installing hashicorp/azuread v3.10.0 to the shared cache directory...
+12:27:20.133 STDOUT tofu: - Installed hashicorp/azuread v3.10.0 (signed, key ID 0C0AF313E5FD9F80)
+12:27:20.133 STDOUT tofu: - Using hashicorp/azuread v3.10.0 from the shared cache directory
+12:27:20.135 STDOUT tofu: Providers are signed by their developers.
+12:27:20.135 STDOUT tofu: If you'd like to know more about provider signing, you can read about it here:
+12:27:20.135 STDOUT tofu: https://opentofu.org/docs/cli/plugins/signing/
+12:27:20.135 STDOUT tofu: OpenTofu has been successfully initialized!
+12:27:20.135 STDOUT tofu: You may now begin working with OpenTofu. Try running "tofu plan" to see
+12:27:20.135 STDOUT tofu: any changes that are required for your infrastructure. All OpenTofu commands
+12:27:20.135 STDOUT tofu: should now work.
+12:27:20.135 STDOUT tofu: If you ever set or change modules or backend configuration for OpenTofu,
+12:27:20.135 STDOUT tofu: rerun this command to reinitialize your working directory. If you forget, other
+12:27:20.135 STDOUT tofu: commands will detect it and remind you to do so if necessary.
+======================================== versions
+OpenTofu v1.13.2
+on linux_amd64
++ provider registry.opentofu.org/hashicorp/azuread v3.10.0
+======================================== plan
+12:27:26.255 STDOUT tofu: Acquiring state lock. This may take a few moments...
+12:27:27.132 STDOUT tofu: azuread_access_package_assignment_policy.this: Refreshing state... [id=03b8c2af-6ca8-4b3f-a077-82fc7b7983f4]
+12:27:27.132 STDOUT tofu: azuread_access_package_assignment_policy.direct: Refreshing state... [id=e6a4d516-76f5-45ee-8cfe-27b71780d21a]
+12:27:27.754 STDERR tofu: Error: Retrieving Identity Governance Entitlement Management Access Package Assignment Policy (Access Package Assignment Policy: "03b8c2af-6ca8-4b3f-a077-82fc7b7983f4")
+12:27:27.754 STDERR tofu:   with azuread_access_package_assignment_policy.this,
+12:27:27.754 STDERR tofu:   on main.tf line 1, in resource "azuread_access_package_assignment_policy" "this":
+12:27:27.754 STDERR tofu:    1: resource "azuread_access_package_assignment_policy" "this" {
+12:27:27.754 STDERR tofu: unexpected status 403 (403 Forbidden) with error: UnAuthorized: User is not
+12:27:27.754 STDERR tofu: authorized to perform the operation. Reason: Unauthorized
+12:27:27.754 STDERR tofu: Error: Retrieving Identity Governance Entitlement Management Access Package Assignment Policy (Access Package Assignment Policy: "e6a4d516-76f5-45ee-8cfe-27b71780d21a")
+12:27:27.754 STDERR tofu:   with azuread_access_package_assignment_policy.direct,
+12:27:27.754 STDERR tofu:   on main.tf line 22, in resource "azuread_access_package_assignment_policy" "direct":
+12:27:27.754 STDERR tofu:   22: resource "azuread_access_package_assignment_policy" "direct" {
+12:27:27.754 STDERR tofu: unexpected status 403 (403 Forbidden) with error: UnAuthorized: User is not
+12:27:27.754 STDERR tofu: authorized to perform the operation. Reason: Unauthorized
+12:27:27.754 STDOUT tofu: Planning failed. OpenTofu encountered an error while generating this plan.
+12:27:28.154 STDOUT tofu: Releasing state lock. This may take a few moments...
+12:27:28.216 INFO   TIP (debugging-docs): For help troubleshooting errors, visit https://docs.terragrunt.com/troubleshooting/debugging
+12:27:28.216 ERROR  error occurred:
+
+* Failed to execute "tofu plan -input=false -no-color" in ./.terragrunt-cache/Mh-x5iSIJaCcKlZGUVu-CtJNKX4/MN2BA3ceNk0wFdMqSn3_frcLBKo
+  
+  Error: Retrieving Identity Governance Entitlement Management Access Package Assignment Policy (Access Package Assignment Policy: "03b8c2af-6ca8-4b3f-a077-82fc7b7983f4")
+  
+    with azuread_access_package_assignment_policy.this,
+    on main.tf line 1, in resource "azuread_access_package_assignment_policy" "this":
+     1: resource "azuread_access_package_assignment_policy" "this" {
+  
+  unexpected status 403 (403 Forbidden) with error: UnAuthorized: User is not
+  authorized to perform the operation. Reason: Unauthorized
+  
+  Error: Retrieving Identity Governance Entitlement Management Access Package Assignment Policy (Access Package Assignment Policy: "e6a4d516-76f5-45ee-8cfe-27b71780d21a")
+  
+    with azuread_access_package_assignment_policy.direct,
+    on main.tf line 22, in resource "azuread_access_package_assignment_policy" "direct":
+    22: resource "azuread_access_package_assignment_policy" "direct" {
+  
+  unexpected status 403 (403 Forbidden) with error: UnAuthorized: User is not
+  authorized to perform the operation. Reason: Unauthorized
+  
+  exit status 1
+
+======================================== outcome
+Outcome:    failure
+======================================== debug log
+2026-11-12T12:27:26.673Z [WARN]  ValidateProviderConfig from "registry.opentofu.org/hashicorp/azuread" changed the config value, but that value is unused
+2026-11-12T12:27:27.134Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 12:27:27 [DEBUG] ============================ Begin AzureAD Request ============================
+Request ID: 11b7e7e8-6fa3-42c7-e0ef-f5f42c90a6b4
+
+GET /beta/identityGovernance/entitlementManagement/accessPackageAssignmentPolicies/03b8c2af-6ca8-4b3f-a077-82fc7b7983f4 HTTP/1.1
+Host: graph.microsoft.com
+User-Agent: HashiCorp Terraform/1.13.0 (+https://www.terraform.io) Terraform Plugin SDK/2.40.1 terraform-provider-azuread/dev HashiCorp/go-azure-sdk (Go-http-Client/1.1 MicrosoftGraph-entitlementmanagementaccesspackageassignmentpolicy/beta) pid-222c6c49-1b0a-5959-a213-6608f9eb8820
+Accept: application/json; charset=utf-8; IEEE754Compatible=false
+Content-Type: application/json; charset=utf-8
+Odata-Maxversion: 4.0
+Odata-Version: 4.0
+Accept-Encoding: gzip
+
+
+============================= End AzureAD Request =============================: timestamp=2026-11-12T12:27:27.134Z
+2026-11-12T12:27:27.136Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 12:27:27 [DEBUG] ============================ Begin AzureAD Request ============================
+Request ID: 0116bdac-2925-27d8-464f-0e629e1fd380
+
+GET /beta/identityGovernance/entitlementManagement/accessPackageAssignmentPolicies/e6a4d516-76f5-45ee-8cfe-27b71780d21a HTTP/1.1
+Host: graph.microsoft.com
+User-Agent: HashiCorp Terraform/1.13.0 (+https://www.terraform.io) Terraform Plugin SDK/2.40.1 terraform-provider-azuread/dev HashiCorp/go-azure-sdk (Go-http-Client/1.1 MicrosoftGraph-entitlementmanagementaccesspackageassignmentpolicy/beta) pid-222c6c49-1b0a-5959-a213-6608f9eb8820
+Accept: application/json; charset=utf-8; IEEE754Compatible=false
+Content-Type: application/json; charset=utf-8
+Odata-Maxversion: 4.0
+Odata-Version: 4.0
+Accept-Encoding: gzip
+
+
+============================= End AzureAD Request =============================: timestamp=2026-11-12T12:27:27.135Z
+2026-11-12T12:27:27.716Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 12:27:27 [DEBUG] ============================ Begin AzureAD Response ===========================
+GET https://graph.microsoft.com/beta/identityGovernance/entitlementManagement/accessPackageAssignmentPolicies/e6a4d516-76f5-45ee-8cfe-27b71780d21a
+Request ID: 0116bdac-2925-27d8-464f-0e629e1fd380
+
+HTTP/2.0 403 Forbidden
+Client-Request-Id: 88ee2ac9-9ca0-4bc2-8d3a-7c4aae3e8102
+Content-Type: application/json
+Date: Thu, 12 Nov 2026 12:27:27 GMT
+Deprecation: Wed, 01 Mar 2023 23:59:59 GMT
+Request-Id: 88ee2ac9-9ca0-4bc2-8d3a-7c4aae3e8102
+Strict-Transport-Security: max-age=31536000
+Sunset: Sat, 01 Mar 2025 23:59:59 GMT
+Vary: Accept-Encoding
+X-Ms-Ags-Diagnostic: {"ServerInfo":{"DataCenter":"North Central US","Slice":"E","Ring":"4","ScaleUnit":"001","RoleInstance":"CH01EPF000C3CCF"}}
+
+{"error":{"code":"UnAuthorized","message":"User is not authorized to perform the operation. Reason: Unauthorized","details":[],"innerError":{"date":"2026-11-12T12:27:27","request-id":"88ee2ac9-9ca0-4bc2-8d3a-7c4aae3e8102","client-request-id":"88ee2ac9-9ca0-4bc2-8d3a-7c4aae3e8102"}}}
+============================= End AzureAD Response ============================: timestamp=2026-11-12T12:27:27.716Z
+2026-11-12T12:27:27.716Z [ERROR] provider.terraform-provider-azuread: Response contains error diagnostic: tf_req_id=fc4f948f-bc2e-44ba-7956-73da3c6e0b21 diagnostic_detail="unexpected status 403 (403 Forbidden) with error: UnAuthorized: User is not authorized to perform the operation. Reason: Unauthorized" diagnostic_severity=ERROR diagnostic_summary="Retrieving Identity Governance Entitlement Management Access Package Assignment Policy (Access Package Assignment Policy: \"e6a4d516-76f5-45ee-8cfe-27b71780d21a\")" tf_proto_version=5.11 tf_provider_addr=registry.terraform.io/hashicorp/azuread tf_resource_type=azuread_access_package_assignment_policy tf_rpc=ReadResource @caller=/home/runner/work/terraform-provider-azuread/terraform-provider-azuread/provider/vendor/github.com/hashicorp/terraform-plugin-go/tfprotov5/internal/diag/diagnostics.go:58 @module=sdk.proto timestamp=2026-11-12T12:27:27.716Z
+2026-11-12T12:27:27.717Z [ERROR] vertex "azuread_access_package_assignment_policy.direct" error: Retrieving Identity Governance Entitlement Management Access Package Assignment Policy (Access Package Assignment Policy: "e6a4d516-76f5-45ee-8cfe-27b71780d21a")
+2026-11-12T12:27:27.717Z [ERROR] vertex "azuread_access_package_assignment_policy.direct (expand)" error: Retrieving Identity Governance Entitlement Management Access Package Assignment Policy (Access Package Assignment Policy: "e6a4d516-76f5-45ee-8cfe-27b71780d21a")
+2026-11-12T12:27:27.752Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 12:27:27 [DEBUG] ============================ Begin AzureAD Response ===========================
+GET https://graph.microsoft.com/beta/identityGovernance/entitlementManagement/accessPackageAssignmentPolicies/03b8c2af-6ca8-4b3f-a077-82fc7b7983f4
+Request ID: 11b7e7e8-6fa3-42c7-e0ef-f5f42c90a6b4
+
+HTTP/2.0 403 Forbidden
+Client-Request-Id: ddaa5dd1-7846-43ff-868d-ffe020f9aeb9
+Content-Type: application/json
+Date: Thu, 12 Nov 2026 12:27:26 GMT
+Deprecation: Wed, 01 Mar 2023 23:59:59 GMT
+Request-Id: ddaa5dd1-7846-43ff-868d-ffe020f9aeb9
+Strict-Transport-Security: max-age=31536000
+Sunset: Sat, 01 Mar 2025 23:59:59 GMT
+Vary: Accept-Encoding
+X-Ms-Ags-Diagnostic: {"ServerInfo":{"DataCenter":"North Central US","Slice":"E","Ring":"4","ScaleUnit":"001","RoleInstance":"CH01EPF000C45AF"}}
+
+{"error":{"code":"UnAuthorized","message":"User is not authorized to perform the operation. Reason: Unauthorized","details":[],"innerError":{"date":"2026-11-12T12:27:27","request-id":"ddaa5dd1-7846-43ff-868d-ffe020f9aeb9","client-request-id":"ddaa5dd1-7846-43ff-868d-ffe020f9aeb9"}}}
+============================= End AzureAD Response ============================: timestamp=2026-11-12T12:27:27.752Z
+2026-11-12T12:27:27.753Z [ERROR] provider.terraform-provider-azuread: Response contains error diagnostic: @caller=/home/runner/work/terraform-provider-azuread/terraform-provider-azuread/provider/vendor/github.com/hashicorp/terraform-plugin-go/tfprotov5/internal/diag/diagnostics.go:58 diagnostic_detail="unexpected status 403 (403 Forbidden) with error: UnAuthorized: User is not authorized to perform the operation. Reason: Unauthorized" diagnostic_severity=ERROR tf_proto_version=5.11 tf_resource_type=azuread_access_package_assignment_policy @module=sdk.proto diagnostic_summary="Retrieving Identity Governance Entitlement Management Access Package Assignment Policy (Access Package Assignment Policy: \"03b8c2af-6ca8-4b3f-a077-82fc7b7983f4\")" tf_provider_addr=registry.terraform.io/hashicorp/azuread tf_req_id=441f3a0b-034e-09d9-c219-9043c708ab65 tf_rpc=ReadResource timestamp=2026-11-12T12:27:27.753Z
+2026-11-12T12:27:27.753Z [ERROR] vertex "azuread_access_package_assignment_policy.this" error: Retrieving Identity Governance Entitlement Management Access Package Assignment Policy (Access Package Assignment Policy: "03b8c2af-6ca8-4b3f-a077-82fc7b7983f4")
+2026-11-12T12:27:27.753Z [ERROR] vertex "azuread_access_package_assignment_policy.this (expand)" error: Retrieving Identity Governance Entitlement Management Access Package Assignment Policy (Access Package Assignment Policy: "03b8c2af-6ca8-4b3f-a077-82fc7b7983f4")

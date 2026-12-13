@@ -1,0 +1,39 @@
+Resource:   02-au-role-assignment
+Provider:   azuread
+Account:    lab
+Command:    plan
+Expected:   Drift test: Helpdesk Administrator was assigned by hand to the lab user with scope on the AU. Privileged Identity plan for 02 expected to show no changes, because azuread_directory_role_assignment only reads its own assignment by ID; the manual assignment is invisible to OpenTofu. Source: https://registry.terraform.io/providers/hashicorp/azuread/3.10.0/docs/resources/directory_role_assignment
+Debug:      true
+Time (UTC): 2026-11-11T17:42:19Z
+Commit:     bc66c11b374acac89c83f1ac3e7dacd54701f8d9
+Run:        https://github.com/Younes-W/entra-igac-lab/actions/runs/43070684599
+terragrunt version v1.2.1
+======================================== init
+17:42:27.416 INFO   Downloading OpenTofu/Terraform configurations from /home/runner/work/entra-igac-lab/entra-igac-lab/infra/catalog/units/02-au-role-assignment/azuread into ./.terragrunt-cache/Xa3k6dVY1PycOc4m6q0nfTOFi1o/o1IHVGularj9i1Fu85WtGA5gbgU
+17:42:27.454 STDOUT tofu: Initializing the backend...
+17:42:29.373 STDOUT tofu: Successfully configured the backend "azurerm"! OpenTofu will automatically
+17:42:29.374 STDOUT tofu: use this backend unless the backend configuration changes.
+17:42:29.611 STDOUT tofu: Initializing provider plugins...
+17:42:29.611 STDOUT tofu: - Reusing previous version of hashicorp/azuread from the dependency lock file
+17:42:29.645 STDOUT tofu: - Detected previously-installed hashicorp/azuread v3.10.0 in the shared cache directory
+17:42:29.645 STDOUT tofu: - Using hashicorp/azuread v3.10.0 from the shared cache directory
+17:42:29.645 STDOUT tofu: OpenTofu has been successfully initialized!
+17:42:29.645 STDOUT tofu: You may now begin working with OpenTofu. Try running "tofu plan" to see
+17:42:29.645 STDOUT tofu: any changes that are required for your infrastructure. All OpenTofu commands
+17:42:29.645 STDOUT tofu: should now work.
+17:42:29.646 STDOUT tofu: If you ever set or change modules or backend configuration for OpenTofu,
+17:42:29.646 STDOUT tofu: rerun this command to reinitialize your working directory. If you forget, other
+17:42:29.646 STDOUT tofu: commands will detect it and remind you to do so if necessary.
+======================================== versions
+OpenTofu v1.13.2
+on linux_amd64
++ provider registry.opentofu.org/hashicorp/azuread v3.10.0
+======================================== plan
+17:42:35.319 STDOUT tofu: Acquiring state lock. This may take a few moments...
+17:42:36.466 STDOUT tofu: azuread_directory_role_assignment.this: Refreshing state... [id=/roleManagement/directory/roleAssignments/5wuT_mJe20eRr5jDpJo4sVHBpyKOVMlIg-Mn3WV7oxSrHc_yCPJaRLZ4ZWL2PvLL-2]
+17:42:37.240 STDOUT tofu: No changes. Your infrastructure matches the configuration.
+17:42:37.641 STDOUT tofu: Releasing state lock. This may take a few moments...
+======================================== outcome
+Outcome:    success
+======================================== debug log
+2026-11-11T17:42:35.647Z [WARN]  ValidateProviderConfig from "registry.opentofu.org/hashicorp/azuread" changed the config value, but that value is unused

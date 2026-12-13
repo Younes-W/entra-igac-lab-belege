@@ -1,0 +1,77 @@
+Resource:   11-connected-organization
+Provider:   msgraph
+Account:    lab
+Command:    destroy
+Expected:   Connected organization is destroyed by the Privileged Identity with EntitlementManagement.ReadWrite.All (DELETE 204), no policy references it anymore (unit 12 destroyed, B12.9). Source: https://learn.microsoft.com/en-us/graph/api/connectedorganization-delete?view=graph-rest-1.0
+Debug:      true
+Time (UTC): 2026-11-12T12:33:49Z
+Commit:     e30a981c9e2eba235b0cc07bb79c9a11b958aab0
+Run:        https://github.com/Younes-W/entra-igac-lab/actions/runs/43219002328
+terragrunt version v1.2.1
+======================================== init
+12:33:52.337 INFO   Downloading OpenTofu/Terraform configurations from /home/runner/work/entra-igac-lab/entra-igac-lab/infra/catalog/units/11-connected-organization/msgraph into ./.terragrunt-cache/LWiMP075t6uKEl_uWDsFJ9KEbPc/Ufu1EgtgHt3iVAjI-1XM3u-zNW8
+12:33:52.383 STDOUT tofu: Initializing the backend...
+12:33:53.698 STDOUT tofu: Successfully configured the backend "azurerm"! OpenTofu will automatically
+12:33:53.698 STDOUT tofu: use this backend unless the backend configuration changes.
+12:33:53.900 STDOUT tofu: Initializing provider plugins...
+12:33:53.900 STDOUT tofu: - Reusing previous version of microsoft/msgraph from the dependency lock file
+12:33:54.207 STDOUT tofu: - Installing microsoft/msgraph v0.6.0 to the shared cache directory...
+12:33:54.662 STDOUT tofu: - Installed microsoft/msgraph v0.6.0. Signature validation was skipped due to the registry not containing GPG keys for this provider
+12:33:54.663 STDOUT tofu: - Using microsoft/msgraph v0.6.0 from the shared cache directory
+12:33:54.663 STDOUT tofu: OpenTofu has been successfully initialized!
+12:33:54.663 STDOUT tofu: You may now begin working with OpenTofu. Try running "tofu plan" to see
+12:33:54.663 STDOUT tofu: any changes that are required for your infrastructure. All OpenTofu commands
+12:33:54.663 STDOUT tofu: should now work.
+12:33:54.663 STDOUT tofu: If you ever set or change modules or backend configuration for OpenTofu,
+12:33:54.663 STDOUT tofu: rerun this command to reinitialize your working directory. If you forget, other
+12:33:54.663 STDOUT tofu: commands will detect it and remind you to do so if necessary.
+======================================== versions
+OpenTofu v1.13.2
+on linux_amd64
++ provider registry.opentofu.org/microsoft/msgraph v0.6.0
+======================================== destroy
+12:34:04.171 STDOUT tofu: msgraph_resource.this: Refreshing state... [id=20b214bb-2441-44cd-88d6-f27cd4a3f3b0]
+12:34:05.219 STDOUT tofu: OpenTofu used the selected providers to generate the following execution
+12:34:05.219 STDOUT tofu: plan. Resource actions are indicated with the following symbols:
+12:34:05.219 STDOUT tofu:   - destroy
+12:34:05.219 STDOUT tofu: OpenTofu will perform the following actions:
+12:34:05.219 STDOUT tofu:   # msgraph_resource.this will be destroyed
+12:34:05.219 STDOUT tofu:   - resource "msgraph_resource" "this" {
+12:34:05.219 STDOUT tofu:       - api_version             = "v1.0" -> null
+12:34:05.219 STDOUT tofu:       - body                    = {
+12:34:05.219 STDOUT tofu:           - description     = "Connected organization managed by OpenTofu"
+12:34:05.219 STDOUT tofu:           - displayName     = "IGAC Lab Connected Organization"
+12:34:05.219 STDOUT tofu:           - identitySources = [
+12:34:05.219 STDOUT tofu:               - {
+12:34:05.219 STDOUT tofu:                   - "@odata.type" = "#microsoft.graph.domainIdentitySource"
+12:34:05.219 STDOUT tofu:                   - displayName   = "example.com"
+12:34:05.219 STDOUT tofu:                   - domainName    = "example.com"
+12:34:05.219 STDOUT tofu:                 },
+12:34:05.219 STDOUT tofu:             ]
+12:34:05.219 STDOUT tofu:           - state           = "configured"
+12:34:05.219 STDOUT tofu:         } -> null
+12:34:05.219 STDOUT tofu:       - id                      = "20b214bb-2441-44cd-88d6-f27cd4a3f3b0" -> null
+12:34:05.219 STDOUT tofu:       - ignore_missing_property = true -> null
+12:34:05.219 STDOUT tofu:       - output                  = {} -> null
+12:34:05.219 STDOUT tofu:       - resource_url            = "identityGovernance/entitlementManagement/connectedOrganizations/20b214bb-2441-44cd-88d6-f27cd4a3f3b0" -> null
+12:34:05.219 STDOUT tofu:       - url                     = "identityGovernance/entitlementManagement/connectedOrganizations" -> null
+12:34:05.219 STDOUT tofu:     }
+12:34:05.219 STDOUT tofu: Plan: 0 to add, 0 to change, 1 to destroy.
+12:34:05.219 STDOUT tofu: Changes to Outputs:
+12:34:05.219 STDOUT tofu:   - id = "20b214bb-2441-44cd-88d6-f27cd4a3f3b0" -> null
+12:34:05.258 STDOUT tofu: msgraph_resource.this: Destroying... [id=20b214bb-2441-44cd-88d6-f27cd4a3f3b0]
+12:34:15.258 STDOUT tofu: msgraph_resource.this: Still destroying... [id=20b214bb-2441-44cd-88d6-f27cd4a3f3b0, 10s elapsed]
+12:34:17.283 STDOUT tofu: msgraph_resource.this: Destruction complete after 12s
+12:34:17.838 STDOUT tofu: Destroy complete! Resources: 1 destroyed.
+======================================== guardrail G1
+Access package: 21d188d5-0e76-493c-8c2a-42c7765b3019
+12:34:18Z attempt 1: 0 assignment(s), 0 not expired
+Guardrail G1: passed, no active assignments
+======================================== outcome
+Outcome:    success
+======================================== debug log
+2026-11-12T12:34:05.166Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/12 12:34:05 [DEBUG] Live traffic: {"request":{"headers":{"Accept":"application/json","Authorization":"REDACTED","User-Agent":"HashiCorp Terraform/1.13.0 (+https://www.terraform.io) terraform-provider-msgraph/v0.6.0 pid-222c6c49-1b0a-5959-a213-6608f9eb8820","X-Ms-Correlation-Request-Id":"0fe9d4a2-ef15-92b9-f409-c8f8c326690a"},"method":"GET","url":"https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/connectedOrganizations/20b214bb-2441-44cd-88d6-f27cd4a3f3b0","body":""},"response":{"statusCode":200,"headers":{"Cache-Control":"private","Client-Request-Id":"61ef6f02-6798-4921-82a0-e169f6289fde","Content-Type":"application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8","Date":"Thu, 12 Nov 2026 12:34:04 GMT","Odata-Version":"4.0","Request-Id":"61ef6f02-6798-4921-82a0-e169f6289fde","Strict-Transport-Security":"max-age=31536000","Vary":"Accept-Encoding","X-Ms-Ags-Diagnostic":"{\"ServerInfo\":{\"DataCenter\":\"East US 2\",\"Slice\":\"E\",\"Ring\":\"5\",\"ScaleUnit\":\"004\",\"RoleInstance\":\"BN1PEPF00017B77\"}}"},"body":"{\"@odata.context\":\"https://graph.microsoft.com/v1.0/$metadata#identityGovernance/entitlementManagement/connectedOrganizations/$entity\",\"id\":\"20b214bb-2441-44cd-88d6-f27cd4a3f3b0\",\"displayName\":\"IGAC Lab Connected Organization\",\"description\":\"Connected organization managed by OpenTofu\",\"createdDateTime\":\"2026-11-11T11:33:05.93Z\",\"modifiedDateTime\":\"2026-11-11T11:33:05.93Z\",\"state\":\"configured\",\"identitySources\":[{\"@odata.type\":\"#microsoft.graph.domainIdentitySource\",\"domainName\":\"example.com\",\"displayName\":\"example.com\"}]}"}}
+2026-11-12T12:34:06.346Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/12 12:34:06 [DEBUG] Live traffic: {"request":{"headers":{"Accept":"application/json","Authorization":"REDACTED","User-Agent":"HashiCorp Terraform/1.13.0 (+https://www.terraform.io) terraform-provider-msgraph/v0.6.0 pid-222c6c49-1b0a-5959-a213-6608f9eb8820","X-Ms-Correlation-Request-Id":"06902e40-663f-2603-f243-cfeecd397b8e"},"method":"DELETE","url":"https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/connectedOrganizations/20b214bb-2441-44cd-88d6-f27cd4a3f3b0","body":""},"response":{"statusCode":204,"headers":{"Client-Request-Id":"32aaed62-af5a-4529-a639-2acf7a56d23d","Date":"Thu, 12 Nov 2026 12:34:06 GMT","Request-Id":"32aaed62-af5a-4529-a639-2acf7a56d23d","Strict-Transport-Security":"max-age=31536000","X-Ms-Ags-Diagnostic":"{\"ServerInfo\":{\"DataCenter\":\"East US 2\",\"Slice\":\"E\",\"Ring\":\"5\",\"ScaleUnit\":\"004\",\"RoleInstance\":\"BN1PEPF00003BAD\"}}"},"body":""}}
+2026-11-12T12:34:06.745Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/12 12:34:06 [DEBUG] Live traffic: {"request":{"headers":{"Accept":"application/json","Authorization":"REDACTED","User-Agent":"HashiCorp Terraform/1.13.0 (+https://www.terraform.io) terraform-provider-msgraph/v0.6.0 pid-222c6c49-1b0a-5959-a213-6608f9eb8820","X-Ms-Correlation-Request-Id":"06902e40-663f-2603-f243-cfeecd397b8e"},"method":"GET","url":"https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/connectedOrganizations/20b214bb-2441-44cd-88d6-f27cd4a3f3b0","body":""},"response":{"statusCode":404,"headers":{"Client-Request-Id":"548fbea8-0f76-4345-b7ce-8b48b13dc026","Content-Type":"application/json","Date":"Thu, 12 Nov 2026 12:34:06 GMT","Request-Id":"548fbea8-0f76-4345-b7ce-8b48b13dc026","Strict-Transport-Security":"max-age=31536000","Vary":"Accept-Encoding","X-Ms-Ags-Diagnostic":"{\"ServerInfo\":{\"DataCenter\":\"East US 2\",\"Slice\":\"E\",\"Ring\":\"5\",\"ScaleUnit\":\"004\",\"RoleInstance\":\"BN1PEPF00003BAD\"}}"},"body":"{\"error\":{\"code\":\"ConnectedOrganizationNotFound\",\"message\":\"The connected organization was not found.\",\"details\":[],\"innerError\":{\"date\":\"2026-11-12T12:34:06\",\"request-id\":\"548fbea8-0f76-4345-b7ce-8b48b13dc026\",\"client-request-id\":\"548fbea8-0f76-4345-b7ce-8b48b13dc026\"}}}"}}
+2026-11-12T12:34:12.020Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/12 12:34:12 [DEBUG] Live traffic: {"request":{"headers":{"Accept":"application/json","Authorization":"REDACTED","User-Agent":"HashiCorp Terraform/1.13.0 (+https://www.terraform.io) terraform-provider-msgraph/v0.6.0 pid-222c6c49-1b0a-5959-a213-6608f9eb8820","X-Ms-Correlation-Request-Id":"06902e40-663f-2603-f243-cfeecd397b8e"},"method":"GET","url":"https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/connectedOrganizations/20b214bb-2441-44cd-88d6-f27cd4a3f3b0","body":""},"response":{"statusCode":404,"headers":{"Client-Request-Id":"a0171b74-2dcc-4f95-a9b7-59b313ae824e","Content-Type":"application/json","Date":"Thu, 12 Nov 2026 12:34:11 GMT","Request-Id":"a0171b74-2dcc-4f95-a9b7-59b313ae824e","Strict-Transport-Security":"max-age=31536000","Vary":"Accept-Encoding","X-Ms-Ags-Diagnostic":"{\"ServerInfo\":{\"DataCenter\":\"East US 2\",\"Slice\":\"E\",\"Ring\":\"5\",\"ScaleUnit\":\"004\",\"RoleInstance\":\"BN1PEPF00003BAD\"}}"},"body":"{\"error\":{\"code\":\"ConnectedOrganizationNotFound\",\"message\":\"The connected organization was not found.\",\"details\":[],\"innerError\":{\"date\":\"2026-11-12T12:34:12\",\"request-id\":\"a0171b74-2dcc-4f95-a9b7-59b313ae824e\",\"client-request-id\":\"a0171b74-2dcc-4f95-a9b7-59b313ae824e\"}}}"}}
+2026-11-12T12:34:17.282Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/12 12:34:17 [DEBUG] Live traffic: {"request":{"headers":{"Accept":"application/json","Authorization":"REDACTED","User-Agent":"HashiCorp Terraform/1.13.0 (+https://www.terraform.io) terraform-provider-msgraph/v0.6.0 pid-222c6c49-1b0a-5959-a213-6608f9eb8820","X-Ms-Correlation-Request-Id":"06902e40-663f-2603-f243-cfeecd397b8e"},"method":"GET","url":"https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/connectedOrganizations/20b214bb-2441-44cd-88d6-f27cd4a3f3b0","body":""},"response":{"statusCode":404,"headers":{"Client-Request-Id":"b9f962cc-db29-4cc5-880b-2569576a87c3","Content-Type":"application/json","Date":"Thu, 12 Nov 2026 12:34:17 GMT","Request-Id":"b9f962cc-db29-4cc5-880b-2569576a87c3","Strict-Transport-Security":"max-age=31536000","Vary":"Accept-Encoding","X-Ms-Ags-Diagnostic":"{\"ServerInfo\":{\"DataCenter\":\"East US 2\",\"Slice\":\"E\",\"Ring\":\"5\",\"ScaleUnit\":\"004\",\"RoleInstance\":\"BN1PEPF00003BAD\"}}"},"body":"{\"error\":{\"code\":\"ConnectedOrganizationNotFound\",\"message\":\"The connected organization was not found.\",\"details\":[],\"innerError\":{\"date\":\"2026-11-12T12:34:17\",\"request-id\":\"b9f962cc-db29-4cc5-880b-2569576a87c3\",\"client-request-id\":\"b9f962cc-db29-4cc5-880b-2569576a87c3\"}}}"}}

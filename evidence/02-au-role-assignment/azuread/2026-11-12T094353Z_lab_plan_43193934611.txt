@@ -1,0 +1,129 @@
+Resource:   02-au-role-assignment
+Provider:   azuread
+Account:    lab
+Command:    plan
+Expected:   G2 counter-check, Privileged Identity: shadow role (eligible Helpdesk Administrator for the lab user) removed in the portal; plan shows no changes and no check warnings, both checks stay silent.
+Debug:      true
+Time (UTC): 2026-11-12T09:43:20Z
+Commit:     5f9a3a446c724ad90fc58ed502b368f1edd49271
+Run:        https://github.com/Younes-W/entra-igac-lab/actions/runs/43193934611
+terragrunt version v1.2.1
+======================================== init
+09:43:29.771 INFO   Downloading OpenTofu/Terraform configurations from /home/runner/work/entra-igac-lab/entra-igac-lab/infra/catalog/units/02-au-role-assignment/azuread into ./.terragrunt-cache/Xa3k6dVY1PycOc4m6q0nfTOFi1o/o1IHVGularj9i1Fu85WtGA5gbgU
+09:43:29.813 STDOUT tofu: Initializing the backend...
+09:43:31.691 STDOUT tofu: Successfully configured the backend "azurerm"! OpenTofu will automatically
+09:43:31.691 STDOUT tofu: use this backend unless the backend configuration changes.
+09:43:31.991 STDOUT tofu: Initializing provider plugins...
+09:43:31.991 STDOUT tofu: - Reusing previous version of microsoft/msgraph from the dependency lock file
+09:43:31.991 STDOUT tofu: - Reusing previous version of hashicorp/azuread from the dependency lock file
+09:43:32.081 STDOUT tofu: - Detected previously-installed hashicorp/azuread v3.10.0 in the shared cache directory
+09:43:32.081 STDOUT tofu: - Using hashicorp/azuread v3.10.0 from the shared cache directory
+09:43:32.388 STDOUT tofu: - Installing microsoft/msgraph v0.6.0 to the shared cache directory...
+09:43:32.881 STDOUT tofu: - Installed microsoft/msgraph v0.6.0. Signature validation was skipped due to the registry not containing GPG keys for this provider
+09:43:32.881 STDOUT tofu: - Using microsoft/msgraph v0.6.0 from the shared cache directory
+09:43:32.882 STDOUT tofu: OpenTofu has been successfully initialized!
+09:43:32.882 STDOUT tofu: You may now begin working with OpenTofu. Try running "tofu plan" to see
+09:43:32.882 STDOUT tofu: any changes that are required for your infrastructure. All OpenTofu commands
+09:43:32.882 STDOUT tofu: should now work.
+09:43:32.882 STDOUT tofu: If you ever set or change modules or backend configuration for OpenTofu,
+09:43:32.882 STDOUT tofu: rerun this command to reinitialize your working directory. If you forget, other
+09:43:32.882 STDOUT tofu: commands will detect it and remind you to do so if necessary.
+======================================== versions
+OpenTofu v1.13.2
+on linux_amd64
++ provider registry.opentofu.org/hashicorp/azuread v3.10.0
++ provider registry.opentofu.org/microsoft/msgraph v0.6.0
+======================================== plan
+09:43:39.697 STDOUT tofu: Acquiring state lock. This may take a few moments...
+09:43:40.306 STDOUT tofu: data.msgraph_resource.au_role_assignments: Reading...
+09:43:40.306 STDOUT tofu: data.msgraph_resource.au_role_eligibilities: Reading...
+09:43:41.073 STDOUT tofu: azuread_directory_role_assignment.this: Refreshing state... [id=/roleManagement/directory/roleAssignments/5wuT_mJe20eRr5jDpJo4sVHBpyKOVMlIg-Mn3WV7oxSrHc_yCPJaRLZ4ZWL2PvLL-2]
+09:43:41.696 STDOUT tofu: data.msgraph_resource.au_role_assignments: Read complete after 2s [id=roleManagement/directory/roleAssignments]
+09:43:42.335 STDOUT tofu: data.msgraph_resource.au_role_eligibilities: Read complete after 2s [id=roleManagement/directory/roleEligibilitySchedules]
+09:43:42.343 STDOUT tofu: OpenTofu used the selected providers to generate the following execution
+09:43:42.344 STDOUT tofu: plan. Resource actions are indicated with the following symbols:
+09:43:42.344 STDOUT tofu:  <= read (data resources)
+09:43:42.344 STDOUT tofu: OpenTofu will perform the following actions:
+09:43:42.344 STDOUT tofu:   # data.msgraph_resource.au_role_assignments will be read during apply
+09:43:42.344 STDOUT tofu:   # (config will be reloaded to verify a check block)
+09:43:42.344 STDOUT tofu:  <= data "msgraph_resource" "au_role_assignments" {
+09:43:42.344 STDOUT tofu:       + id                     = "roleManagement/directory/roleAssignments"
+09:43:42.344 STDOUT tofu:       + output                 = {
+09:43:42.344 STDOUT tofu:           + assignments = [
+09:43:42.344 STDOUT tofu:               + {
+09:43:42.344 STDOUT tofu:                   + id               = "5wuT_mJe20eRr5jDpJo4sVHBpyKOVMlIg-Mn3WV7oxSrHc_yCPJaRLZ4ZWL2PvLL-2"
+09:43:42.344 STDOUT tofu:                   + principalId      = "22a7c151-548e-48c9-83e3-27dd657ba314"
+09:43:42.344 STDOUT tofu:                   + roleDefinitionId = "fe930be7-5e62-47db-91af-98c3a49a38b1"
+09:43:42.344 STDOUT tofu:                 },
+09:43:42.344 STDOUT tofu:             ]
+09:43:42.344 STDOUT tofu:         }
+09:43:42.344 STDOUT tofu:       + query_parameters       = {
+09:43:42.344 STDOUT tofu:           + "$filter" = [
+09:43:42.344 STDOUT tofu:               + "directoryScopeId eq '/administrativeUnits/f2cf1dab-f208-445a-b678-6562f63ef2cb'",
+09:43:42.344 STDOUT tofu:             ]
+09:43:42.344 STDOUT tofu:         }
+09:43:42.344 STDOUT tofu:       + response_export_values = {
+09:43:42.344 STDOUT tofu:           + "assignments" = "value[].{id: id, principalId: principalId, roleDefinitionId: roleDefinitionId}"
+09:43:42.344 STDOUT tofu:         }
+09:43:42.344 STDOUT tofu:       + url                    = "roleManagement/directory/roleAssignments"
+09:43:42.344 STDOUT tofu:     }
+09:43:42.344 STDOUT tofu:   # data.msgraph_resource.au_role_eligibilities will be read during apply
+09:43:42.344 STDOUT tofu:   # (config will be reloaded to verify a check block)
+09:43:42.344 STDOUT tofu:  <= data "msgraph_resource" "au_role_eligibilities" {
+09:43:42.344 STDOUT tofu:       + id                     = "roleManagement/directory/roleEligibilitySchedules"
+09:43:42.344 STDOUT tofu:       + output                 = {
+09:43:42.344 STDOUT tofu:           + eligibilities = []
+09:43:42.344 STDOUT tofu:         }
+09:43:42.344 STDOUT tofu:       + query_parameters       = {
+09:43:42.344 STDOUT tofu:           + "$filter" = [
+09:43:42.344 STDOUT tofu:               + "directoryScopeId eq '/administrativeUnits/f2cf1dab-f208-445a-b678-6562f63ef2cb'",
+09:43:42.344 STDOUT tofu:             ]
+09:43:42.344 STDOUT tofu:         }
+09:43:42.344 STDOUT tofu:       + response_export_values = {
+09:43:42.344 STDOUT tofu:           + "eligibilities" = "value[].{id: id, principalId: principalId, roleDefinitionId: roleDefinitionId}"
+09:43:42.344 STDOUT tofu:         }
+09:43:42.344 STDOUT tofu:       + url                    = "roleManagement/directory/roleEligibilitySchedules"
+09:43:42.344 STDOUT tofu:     }
+09:43:42.344 STDOUT tofu: Plan: 0 to add, 0 to change, 0 to destroy.
+09:43:42.344 STDOUT tofu: ─────────────────────────────────────────────────────────────────────────────
+09:43:42.344 STDOUT tofu: Note: You didn't use the -out option to save this plan, so OpenTofu can't
+09:43:42.344 STDOUT tofu: guarantee to take exactly these actions if you run "tofu apply" now.
+09:43:42.744 STDOUT tofu: Releasing state lock. This may take a few moments...
+======================================== outcome
+Outcome:    success
+======================================== debug log
+2026-11-12T09:43:40.344Z [WARN]  ValidateProviderConfig from "registry.opentofu.org/hashicorp/azuread" changed the config value, but that value is unused
+2026-11-12T09:43:41.074Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 09:43:41 [DEBUG] ============================ Begin AzureAD Request ============================
+Request ID: d6facc25-a56e-9057-6268-31bb649da5f2
+
+GET /v1.0/roleManagement/directory/roleAssignments/5wuT_mJe20eRr5jDpJo4sVHBpyKOVMlIg-Mn3WV7oxSrHc_yCPJaRLZ4ZWL2PvLL-2 HTTP/1.1
+Host: graph.microsoft.com
+User-Agent: HashiCorp Terraform/1.13.0 (+https://www.terraform.io) Terraform Plugin SDK/2.40.1 terraform-provider-azuread/dev HashiCorp/go-azure-sdk (Go-http-Client/1.1 MicrosoftGraph-directoryroleassignment/v1.0) pid-222c6c49-1b0a-5959-a213-6608f9eb8820
+Accept: application/json; charset=utf-8; IEEE754Compatible=false
+Content-Type: application/json; charset=utf-8
+Odata-Maxversion: 4.0
+Odata-Version: 4.0
+Accept-Encoding: gzip
+
+
+============================= End AzureAD Request =============================: timestamp=2026-11-12T09:43:41.073Z
+2026-11-12T09:43:41.262Z [INFO]  provider.terraform-provider-azuread: 2026/11/12 09:43:41 [DEBUG] ============================ Begin AzureAD Response ===========================
+GET https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments/5wuT_mJe20eRr5jDpJo4sVHBpyKOVMlIg-Mn3WV7oxSrHc_yCPJaRLZ4ZWL2PvLL-2
+Request ID: d6facc25-a56e-9057-6268-31bb649da5f2
+
+HTTP/2.0 200 OK
+Cache-Control: no-cache
+Client-Request-Id: 118419c0-2769-4054-92bb-8298553592ab
+Content-Type: application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8
+Date: Thu, 12 Nov 2026 09:43:41 GMT
+Odata-Version: 4.0
+Request-Id: 118419c0-2769-4054-92bb-8298553592ab
+Strict-Transport-Security: max-age=31536000
+Vary: Accept-Encoding
+X-Ms-Ags-Diagnostic: {"ServerInfo":{"DataCenter":"West US","Slice":"E","Ring":"4","ScaleUnit":"005","RoleInstance":"SJ1PEPF00000A8C"}}
+X-Ms-Resource-Unit: 1
+
+{"@odata.context":"https://graph.microsoft.com/v1.0/$metadata#roleManagement/directory/roleAssignments/$entity","id":"5wuT_mJe20eRr5jDpJo4sVHBpyKOVMlIg-Mn3WV7oxSrHc_yCPJaRLZ4ZWL2PvLL-2","principalId":"22a7c151-548e-48c9-83e3-27dd657ba314","principalOrganizationId":"<TENANT_ID>","directoryScopeId":"/administrativeUnits/f2cf1dab-f208-445a-b678-6562f63ef2cb","roleDefinitionId":"fe930be7-5e62-47db-91af-98c3a49a38b1"}
+============================= End AzureAD Response ============================: timestamp=2026-11-12T09:43:41.261Z
+2026-11-12T09:43:41.694Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/12 09:43:41 [DEBUG] Live traffic: {"request":{"headers":{"Accept":"application/json","Authorization":"REDACTED","User-Agent":"HashiCorp Terraform/1.13.0 (+https://www.terraform.io) terraform-provider-msgraph/v0.6.0 pid-222c6c49-1b0a-5959-a213-6608f9eb8820","X-Ms-Correlation-Request-Id":"026d9942-e73f-8901-3571-7ddc22184308"},"method":"GET","url":"https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments?%24filter=directoryScopeId+eq+%27%2FadministrativeUnits%2Ff2cf1dab-f208-445a-b678-6562f63ef2cb%27","body":""},"response":{"statusCode":200,"headers":{"Cache-Control":"no-cache","Client-Request-Id":"2aa7e661-37db-489c-89e6-80781273ec84","Content-Type":"application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8","Date":"Thu, 12 Nov 2026 09:43:40 GMT","Odata-Version":"4.0","Request-Id":"2aa7e661-37db-489c-89e6-80781273ec84","Strict-Transport-Security":"max-age=31536000","Vary":"Accept-Encoding","X-Ms-Ags-Diagnostic":"{\"ServerInfo\":{\"DataCenter\":\"West US\",\"Slice\":\"E\",\"Ring\":\"4\",\"ScaleUnit\":\"001\",\"RoleInstance\":\"BY1PEPF000115E7\"}}","X-Ms-Resource-Unit":"1"},"body":"{\"@odata.context\":\"https://graph.microsoft.com/v1.0/$metadata#roleManagement/directory/roleAssignments\",\"value\":[{\"id\":\"5wuT_mJe20eRr5jDpJo4sVHBpyKOVMlIg-Mn3WV7oxSrHc_yCPJaRLZ4ZWL2PvLL-2\",\"principalId\":\"22a7c151-548e-48c9-83e3-27dd657ba314\",\"principalOrganizationId\":\"<TENANT_ID>\",\"directoryScopeId\":\"/administrativeUnits/f2cf1dab-f208-445a-b678-6562f63ef2cb\",\"roleDefinitionId\":\"fe930be7-5e62-47db-91af-98c3a49a38b1\"}]}"}}
+2026-11-12T09:43:42.334Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/12 09:43:42 [DEBUG] Live traffic: {"request":{"headers":{"Accept":"application/json","Authorization":"REDACTED","User-Agent":"HashiCorp Terraform/1.13.0 (+https://www.terraform.io) terraform-provider-msgraph/v0.6.0 pid-222c6c49-1b0a-5959-a213-6608f9eb8820","X-Ms-Correlation-Request-Id":"026d9942-e73f-8901-3571-7ddc22184308"},"method":"GET","url":"https://graph.microsoft.com/v1.0/roleManagement/directory/roleEligibilitySchedules?%24filter=directoryScopeId+eq+%27%2FadministrativeUnits%2Ff2cf1dab-f208-445a-b678-6562f63ef2cb%27","body":""},"response":{"statusCode":200,"headers":{"Cache-Control":"private","Client-Request-Id":"476e101b-40de-4845-9ff5-7b7d5f7d2a4c","Content-Type":"application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8","Date":"Thu, 12 Nov 2026 09:43:41 GMT","Odata-Version":"4.0","Request-Id":"476e101b-40de-4845-9ff5-7b7d5f7d2a4c","Strict-Transport-Security":"max-age=31536000","Vary":"Accept-Encoding","X-Ms-Ags-Diagnostic":"{\"ServerInfo\":{\"DataCenter\":\"West US\",\"Slice\":\"E\",\"Ring\":\"4\",\"ScaleUnit\":\"001\",\"RoleInstance\":\"BY1PEPF000115E7\"}}"},"body":"{\"@odata.context\":\"https://graph.microsoft.com/v1.0/$metadata#roleManagement/directory/roleEligibilitySchedules\",\"value\":[]}"}}

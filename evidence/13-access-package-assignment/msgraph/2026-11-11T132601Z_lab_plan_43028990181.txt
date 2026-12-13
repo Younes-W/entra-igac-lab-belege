@@ -1,0 +1,66 @@
+Resource:   13-access-package-assignment
+Provider:   msgraph
+Account:    lab
+Command:    plan
+Expected:   No changes. Request state changed from submitted to delivered in the background, but state is only a computed output, not part of the body, so no drift expected.
+Debug:      true
+Time (UTC): 2026-11-11T13:25:37Z
+Commit:     da38ca48b9fa012f3aaa97a525d0e6cc778b75e3
+Run:        https://github.com/Younes-W/entra-igac-lab/actions/runs/43028990181
+terragrunt version v1.2.1
+======================================== init
+13:25:44.181 INFO   Downloading OpenTofu/Terraform configurations from /home/runner/work/entra-igac-lab/entra-igac-lab/infra/catalog/units/13-access-package-assignment/msgraph into ./.terragrunt-cache/YFyskRUuSeVwcyrlSDiMvht5rSk/FNOVrkxqnTeXOeAaEOOfiwcGYYA
+13:25:44.234 STDOUT tofu: Initializing the backend...
+13:25:45.095 STDOUT tofu: Successfully configured the backend "azurerm"! OpenTofu will automatically
+13:25:45.095 STDOUT tofu: use this backend unless the backend configuration changes.
+13:25:45.290 STDOUT tofu: Initializing provider plugins...
+13:25:45.290 STDOUT tofu: - Reusing previous version of microsoft/msgraph from the dependency lock file
+13:25:45.307 STDOUT tofu: - Detected previously-installed microsoft/msgraph v0.6.0 in the shared cache directory
+13:25:45.307 STDOUT tofu: - Using microsoft/msgraph v0.6.0 from the shared cache directory
+13:25:45.307 STDOUT tofu: OpenTofu has been successfully initialized!
+13:25:45.307 STDOUT tofu: You may now begin working with OpenTofu. Try running "tofu plan" to see
+13:25:45.307 STDOUT tofu: any changes that are required for your infrastructure. All OpenTofu commands
+13:25:45.307 STDOUT tofu: should now work.
+13:25:45.307 STDOUT tofu: If you ever set or change modules or backend configuration for OpenTofu,
+13:25:45.307 STDOUT tofu: rerun this command to reinitialize your working directory. If you forget, other
+13:25:45.307 STDOUT tofu: commands will detect it and remind you to do so if necessary.
+======================================== versions
+OpenTofu v1.13.2
+on linux_amd64
++ provider registry.opentofu.org/microsoft/msgraph v0.6.0
+======================================== plan
+13:25:49.764 STDOUT tofu: msgraph_resource.policy: Refreshing state... [id=d2252485-7f2f-4fa2-b47d-d17bd2566500]
+13:25:50.570 STDOUT tofu: msgraph_resource.request: Refreshing state... [id=afad7454-bf41-4927-a175-a21705f622ac]
+13:25:51.079 STDOUT tofu: Note: Objects have changed outside of OpenTofu
+13:25:51.080 STDOUT tofu: OpenTofu detected the following changes made outside of OpenTofu since the
+13:25:51.080 STDOUT tofu: last "tofu apply" which may have affected this plan:
+13:25:51.080 STDOUT tofu:   # msgraph_resource.request has changed
+13:25:51.080 STDOUT tofu:   ~ resource "msgraph_resource" "request" {
+13:25:51.080 STDOUT tofu:         id                      = "afad7454-bf41-4927-a175-a21705f622ac"
+13:25:51.080 STDOUT tofu:       ~ output                  = {
+13:25:51.080 STDOUT tofu:           ~ state  = "submitted" -> "delivered"
+13:25:51.080 STDOUT tofu:           ~ status = "Accepted" -> "Fulfilled"
+13:25:51.080 STDOUT tofu:         }
+13:25:51.080 STDOUT tofu:         # (6 unchanged attributes hidden)
+13:25:51.080 STDOUT tofu:         # (1 unchanged block hidden)
+13:25:51.080 STDOUT tofu:     }
+13:25:51.080 STDOUT tofu: Unless you have made equivalent changes to your configuration, or ignored the
+13:25:51.080 STDOUT tofu: relevant attributes using ignore_changes, the following plan may include
+13:25:51.080 STDOUT tofu: actions to undo or respond to these changes.
+13:25:51.080 STDOUT tofu: ─────────────────────────────────────────────────────────────────────────────
+13:25:51.080 STDOUT tofu: Changes to Outputs:
+13:25:51.080 STDOUT tofu:   ~ request    = {
+13:25:51.080 STDOUT tofu:       ~ state  = "submitted" -> "delivered"
+13:25:51.080 STDOUT tofu:       ~ status = "Accepted" -> "Fulfilled"
+13:25:51.080 STDOUT tofu:     }
+13:25:51.080 STDOUT tofu: You can apply this plan to save these new output values to the OpenTofu
+13:25:51.080 STDOUT tofu: state, without changing any real infrastructure.
+13:25:51.080 STDOUT tofu: ─────────────────────────────────────────────────────────────────────────────
+13:25:51.080 STDOUT tofu: Note: You didn't use the -out option to save this plan, so OpenTofu can't
+13:25:51.080 STDOUT tofu: guarantee to take exactly these actions if you run "tofu apply" now.
+======================================== outcome
+Outcome:    success
+======================================== debug log
+2026-11-11T13:25:50.541Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 13:25:50 [DEBUG] Live traffic: {"request":{"headers":{"Accept":"application/json","Authorization":"REDACTED","User-Agent":"HashiCorp Terraform/1.13.0 (+https://www.terraform.io) terraform-provider-msgraph/v0.6.0 pid-222c6c49-1b0a-5959-a213-6608f9eb8820","X-Ms-Correlation-Request-Id":"30fab918-b8e2-a548-721b-0342b7abd88e"},"method":"GET","url":"https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/assignmentPolicies/d2252485-7f2f-4fa2-b47d-d17bd2566500","body":""},"response":{"statusCode":200,"headers":{"Cache-Control":"private","Client-Request-Id":"37a8315a-d273-43dc-b61e-9535b707d8d4","Content-Type":"application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8","Date":"Wed, 11 Nov 2026 13:25:50 GMT","Odata-Version":"4.0","Request-Id":"37a8315a-d273-43dc-b61e-9535b707d8d4","Strict-Transport-Security":"max-age=31536000","Vary":"Accept-Encoding","X-Ms-Ags-Diagnostic":"{\"ServerInfo\":{\"DataCenter\":\"East US 2\",\"Slice\":\"E\",\"Ring\":\"5\",\"ScaleUnit\":\"012\",\"RoleInstance\":\"BN5PEPF0004DB0E\"}}"},"body":"{\"@odata.context\":\"https://graph.microsoft.com/v1.0/$metadata#identityGovernance/entitlementManagement/assignmentPolicies/$entity\",\"id\":\"d2252485-7f2f-4fa2-b47d-d17bd2566500\",\"displayName\":\"IGAC Lab Direct Assignment Policy\",\"description\":\"Policy for administrator direct assignments managed by OpenTofu\",\"allowedTargetScope\":\"notSpecified\",\"createdDateTime\":\"2026-11-11T12:50:22.813Z\",\"modifiedDateTime\":\"2026-11-11T12:50:22.843Z\",\"automaticRequestSettings\":null,\"reviewSettings\":null,\"specificAllowedTargets\":[],\"expiration\":{\"endDateTime\":null,\"duration\":null,\"type\":\"noExpiration\"},\"requestorSettings\":{\"enableTargetsToSelfAddAccess\":false,\"enableTargetsToSelfUpdateAccess\":false,\"enableTargetsToSelfRemoveAccess\":false,\"allowCustomAssignmentSchedule\":true,\"enableOnBehalfRequestorsToAddAccess\":false,\"enableOnBehalfRequestorsToUpdateAccess\":false,\"enableOnBehalfRequestorsToRemoveAccess\":false,\"onBehalfRequestors\":[]},\"requestApprovalSettings\":{\"isApprovalRequiredForAdd\":false,\"isApprovalRequiredForUpdate\":false,\"isRequestorJustificationRequired\":false,\"stages\":[]},\"notificationSettings\":{\"isAssignmentNotificationDisabled\":false},\"questions@odata.context\":\"https://graph.microsoft.com/v1.0/$metadata#identityGovernance/entitlementManagement/assignmentPolicies('d2252485-7f2f-4fa2-b47d-d17bd2566500')/questions\",\"questions\":[],\"customExtensionStageSettings\":[]}"}}
+2026-11-11T13:25:51.055Z [DEBUG] provider.terraform-provider-msgraph_v0.6.0: 2026/11/11 13:25:51 [DEBUG] Live traffic: {"request":{"headers":{"Accept":"application/json","Authorization":"REDACTED","User-Agent":"HashiCorp Terraform/1.13.0 (+https://www.terraform.io) terraform-provider-msgraph/v0.6.0 pid-222c6c49-1b0a-5959-a213-6608f9eb8820","X-Ms-Correlation-Request-Id":"30fab918-b8e2-a548-721b-0342b7abd88e"},"method":"GET","url":"https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/assignmentRequests/afad7454-bf41-4927-a175-a21705f622ac","body":""},"response":{"statusCode":200,"headers":{"Cache-Control":"private","Client-Request-Id":"89a58a79-aa1b-4c34-8958-188a05aaa040","Content-Type":"application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8","Date":"Wed, 11 Nov 2026 13:25:50 GMT","Odata-Version":"4.0","Request-Id":"89a58a79-aa1b-4c34-8958-188a05aaa040","Strict-Transport-Security":"max-age=31536000","Vary":"Accept-Encoding","X-Ms-Ags-Diagnostic":"{\"ServerInfo\":{\"DataCenter\":\"East US 2\",\"Slice\":\"E\",\"Ring\":\"5\",\"ScaleUnit\":\"012\",\"RoleInstance\":\"BN5PEPF0004DB0E\"}}"},"body":"{\"@odata.context\":\"https://graph.microsoft.com/v1.0/$metadata#identityGovernance/entitlementManagement/assignmentRequests/$entity\",\"id\":\"afad7454-bf41-4927-a175-a21705f622ac\",\"requestType\":\"adminAdd\",\"state\":\"delivered\",\"status\":\"Fulfilled\",\"createdDateTime\":\"2026-11-11T13:17:17.303Z\",\"completedDateTime\":\"2026-11-11T13:20:13.04Z\",\"justification\":null,\"parameters\":null,\"schedule\":{\"startDateTime\":null,\"recurrence\":null,\"expiration\":{\"endDateTime\":null,\"duration\":null,\"type\":\"notSpecified\"}},\"answers\":[],\"customExtensionCalloutInstances\":[]}"}}
+2026-11-11T13:25:51.060Z [WARN]  Provider "registry.opentofu.org/microsoft/msgraph" produced an unexpected new value for msgraph_resource.request during refresh.
